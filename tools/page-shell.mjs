@@ -160,6 +160,7 @@ ${shareCard}
     </div>
     <p class="footer-note">${footerNote}</p>
   </footer>
+${_dyn ? '<script src="/js/cp-stick.js" data-sub="saju" defer></script>' : ''}
 <script src="/js/pwa.js" defer></script>
 
 </div>
