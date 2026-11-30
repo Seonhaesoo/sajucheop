@@ -1,12 +1,9 @@
 {
-  "seq": 37,
-  "type": "viral",
-  "date": "2026-11-27",
-  "slug": "demo-myeongsikcheop",
-  "title": "우리 집 오늘 운세, 한 화면에",
+  "seq": 38,
+  "type": "hook",
+  "date": "2026-11-30",
+  "slug": "hook-supporter",
+  "title": "나를 키워주는 사람의 일간",
   "cards": 7,
-  "en": {
-    "title": "Your zodiac animal might be wrong",
-    "cards": 7
-  }
+  "en": null
 }
