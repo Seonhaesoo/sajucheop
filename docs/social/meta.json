@@ -1,9 +1,12 @@
 {
-  "seq": 38,
-  "type": "hook",
-  "date": "2026-11-30",
-  "slug": "hook-supporter",
-  "title": "나를 키워주는 사람의 일간",
+  "seq": 39,
+  "type": "edu",
+  "date": "2026-12-03",
+  "slug": "chung",
+  "title": "충(沖)이 떴다고 무서워하지 마세요",
   "cards": 7,
-  "en": null
+  "en": {
+    "title": "A clash day is not a bad day",
+    "cards": 7
+  }
 }
