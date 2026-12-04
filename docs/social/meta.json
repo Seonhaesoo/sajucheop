@@ -1,12 +1,12 @@
 {
-  "seq": 39,
-  "type": "edu",
-  "date": "2026-12-03",
-  "slug": "chung",
-  "title": "충(沖)이 떴다고 무서워하지 마세요",
+  "seq": 40,
+  "type": "viral",
+  "date": "2026-12-04",
+  "slug": "demo-test",
+  "title": "생일 없이 네 일간을 맞혀보겠습니다",
   "cards": 7,
   "en": {
-    "title": "A clash day is not a bad day",
+    "title": "Which of the ten natures are you?",
     "cards": 7
   }
 }
