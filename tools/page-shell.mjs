@@ -102,7 +102,7 @@ export function shell(o) {
     ? `\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600;700&display=swap">`
     : '';
   const jaStyle = lang === 'ja' ? `\n  <style>:root{--serif:'Noto Serif JP','Noto Serif KR',serif;--sans:'Noto Sans JP','Noto Sans KR',sans-serif}</style>` : '';
-  const _dyn = lang === 'ko' && !o.noDyn && !/\/(about|terms|privacy)/.test(String(o.canonical || '')) ? `<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box">${dynBanner('saju')}</div>` : '';
+  const _dyn = lang === 'ko' && !o.noDyn && !/\/(about|terms|privacy)/.test(String(o.canonical || '')) ? `<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box">${dynBanner('sajucheop')}</div>` : '';
   const _mid = _dyn ? midInsert(o.body, _dyn) : null;
   return `<!doctype html>
 <html lang="${lang}">
