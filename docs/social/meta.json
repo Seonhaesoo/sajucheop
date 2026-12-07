@@ -1,12 +1,9 @@
 {
-  "seq": 40,
-  "type": "viral",
-  "date": "2026-12-04",
-  "slug": "demo-test",
-  "title": "생일 없이 네 일간을 맞혀보겠습니다",
+  "seq": 41,
+  "type": "hook",
+  "date": "2026-12-07",
+  "slug": "hook-spouse-branch",
+  "title": "배우자 자리로 보는 내가 만날 사람",
   "cards": 7,
-  "en": {
-    "title": "Which of the ten natures are you?",
-    "cards": 7
-  }
+  "en": null
 }
