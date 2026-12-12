@@ -59,6 +59,20 @@
     .hj-find label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
     .hj-find input { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
     .hj-find .hj-chips { margin-bottom: 0; }
+    .hj-list { list-style: none; margin: 4px 0 12px !important; padding: 0 !important; }
+    .hj-list li { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; margin: 0 !important; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .hj-list li[hidden] { display: none; }
+    .hj-c { font-family: 'Noto Serif KR', serif; font-size: 30px; line-height: 1.1; text-align: center; color: var(--ink); }
+    .hj-list b { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .hj-edu { display: inline-block; margin-left: 5px; padding: 0 4px; border: 1px solid var(--seal); border-radius: 4px; font-size: 10.5px; font-style: normal; line-height: 1.5; color: var(--seal); vertical-align: 1px; }
+    .hj-list small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.5; color: var(--faint); }
+    .hj-rs span + span::before { content: ' · '; }
+    .hj-rs em { font-style: normal; } .hj-rs em::before { content: ' ('; } .hj-rs em::after { content: ')'; }
+    .hj-list .hj-el { font-size: 12.5px; padding: 2px 9px; }
+    .hj-f { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
+    .hj-f button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: #FFFDF9; color: var(--ink); cursor: pointer; }
+    .hj-f button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .hj-go { display: block; margin: 4px 0 26px; padding: 13px; border-radius: 14px; background: var(--ink); color: #fff !important; text-align: center; font-weight: 700; font-size: 14.5px; text-decoration: none !important; }
     @media (max-width: 480px) { .hj-grid { grid-template-columns: repeat(4, 1fr); } .hj-table td.h { font-size: 22px; } }
   </style><style>
     .pick { margin: 10px 0 16px; padding: 14px 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }

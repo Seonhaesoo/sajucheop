@@ -21,7 +21,7 @@ import { KO_MEAN, EXCLUDE } from './hanja-names-ko.mjs';
 const SITE = 'https://sajucheop.com';
 const DOCS = path.join(ROOT_DIR, 'docs');
 const PUBLISHED = '2026-09-18';
-const REVISED = '2026-11-09';   /* 이번 빌드에서 글 영역이 바뀐 페이지의 수정일 — 내용을 또 고치면 그날로 바꾼다(글이 그대로인 페이지는 예전 날짜 유지). 2026-11-09: 허브에 이름 풀이 안내 */
+const REVISED = '2026-12-13';   /* 이번 빌드에서 글 영역이 바뀐 페이지의 수정일 — 내용을 또 고치면 그날로 바꾼다(글이 그대로인 페이지는 예전 날짜 유지). 2026-11-09: 허브에 이름 풀이 안내 · 2026-12-13: 음 페이지 표를 카드 목록으로, 안내문을 목록 아래로 */
 export const UNIHAN_VER = 'Unicode 18.0, 2026년 7월';
 export const EL_HAN = { 목: '木', 화: '火', 토: '土', 금: '金', 수: '水' };
 export const EL_ORDER = ['목', '화', '토', '금', '수'];
@@ -129,7 +129,9 @@ const meanWords = (m) => m.split(/[·,\s]+/).filter(Boolean);
 const inTheme = (x, t) => (t.whole || []).includes(x.mean) || meanWords(x.mean).some((w) => t.exact.includes(w) || (t.suffix || []).some((s) => w.length > s.length && w.endsWith(s)));
 
 /* ---------- 수정일 — 글 영역이 이전 빌드와 같으면 그 파일의 날짜 그대로. 다른 음 바둑판과 맨 아래 도구 단추(ga-cta)는 길잡이라 글 영역으로 치지 않는다 ---------- */
-const contentKey = (html) => { const a = html.indexOf('<article'), b = html.indexOf('</article>'); return html.slice(a, b).replace(/<div class="hj-grid">[\s\S]*?<\/div>/g, '').replace(/<div class="ga-cta">[\s\S]*?<\/a>\s*<\/div>/g, '').replace(/\s+/g, ' ').trim(); };
+/* 2026-12-13 글자 표를 카드 목록으로 바꾸면서 비교를 '글자(낱말) 묶음'으로 — 배치·태그만 바뀌면 날짜를 올리지 않는다.
+ * 오행 거르기 단추(hj-f)·이름 짓기 단추(hj-go)·옛 표 머리줄·쿠팡 배너(셸이 넣음)는 길잡이라 뺀다 */
+const contentKey = (html) => { const a = html.indexOf('<article'), b = html.indexOf('</article>'); return html.slice(a, b).replace(/<div class="hj-grid">[\s\S]*?<\/div>/g, '').replace(/<div class="ga-cta">[\s\S]*?<\/a>\s*<\/div>/g, '').replace(/<div class="hj-f"[\s\S]*?<\/div>/g, '').replace(/<a class="hj-go"[\s\S]*?<\/a>/g, '').replace(/<tr><th>[\s\S]*?<\/tr>/g, '').replace(/<aside class="cp-box[\s\S]*?<\/aside>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).sort().join(' '); };
 function modifiedFor(url, body) {
   const file = path.join(DOCS, url.slice(1), 'index.html');
   if (!fs.existsSync(file)) return REVISED;
@@ -170,6 +172,20 @@ const STYLE = `<style>
     .hj-find label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
     .hj-find input { display: block; width: 100%; box-sizing: border-box; margin-top: 5px; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
     .hj-find .hj-chips { margin-bottom: 0; }
+    .hj-list { list-style: none; margin: 4px 0 12px !important; padding: 0 !important; }
+    .hj-list li { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; margin: 0 !important; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+    .hj-list li[hidden] { display: none; }
+    .hj-c { font-family: 'Noto Serif KR', serif; font-size: 30px; line-height: 1.1; text-align: center; color: var(--ink); }
+    .hj-list b { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .hj-edu { display: inline-block; margin-left: 5px; padding: 0 4px; border: 1px solid var(--seal); border-radius: 4px; font-size: 10.5px; font-style: normal; line-height: 1.5; color: var(--seal); vertical-align: 1px; }
+    .hj-list small { display: block; margin-top: 1px; font-size: 12px; line-height: 1.5; color: var(--faint); }
+    .hj-rs span + span::before { content: ' · '; }
+    .hj-rs em { font-style: normal; } .hj-rs em::before { content: ' ('; } .hj-rs em::after { content: ')'; }
+    .hj-list .hj-el { font-size: 12.5px; padding: 2px 9px; }
+    .hj-f { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
+    .hj-f button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: #FFFDF9; color: var(--ink); cursor: pointer; }
+    .hj-f button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .hj-go { display: block; margin: 4px 0 26px; padding: 13px; border-radius: 14px; background: var(--ink); color: #fff !important; text-align: center; font-weight: 700; font-size: 14.5px; text-decoration: none !important; }
     @media (max-width: 480px) { .hj-grid { grid-template-columns: repeat(4, 1fr); } .hj-table td.h { font-size: 22px; } }
   </style>`;
 function write(url, o) {
@@ -210,7 +226,9 @@ function sylPage(g) {
   const alsoRead = g.items.filter((x) => x.other.length);
   const one = n === 1, only = g.items[0];
   const H = (a, b) => P(g.s, a, b);   /* 이 페이지의 한자는 전부 g.s 로 읽히니 조사도 g.s 를 따른다 */
-  const rows = g.items.map((x) => `<tr id="h-${x.h}"><td class="h">${x.h}${x.edu ? '<small>교육용</small>' : ''}</td><td><b>${esc(x.mean)} ${x.dict}</b>${x.dict !== g.s ? `<small>이름 첫소리에선 '${g.s}'</small>` : ''}${x.other.length ? `<small>${x.other.map((r) => `'${r}'`).join('·')}로도 읽음</small>` : ''}<small>${radLabel(x.rad)}</small></td><td>${strokeCell(x)}</td><td>${elTag(x.el)}</td></tr>`).join('\n        ');
+  /* 2026-12-13 휴대폰에서 칸이 좁던 4칸 표 → 한 줄 카드(큰 한자 · 뜻·음 · 부수·원획 · 자원오행) + 자원오행 거르기 */
+  const rows = g.items.map((x) => `<li id="h-${x.h}" data-el="${x.el}"><span class="hj-c">${x.h}</span><div><b>${esc(x.mean)} ${x.dict}</b>${x.edu ? '<i class="hj-edu">교육용</i>' : ''}${x.dict !== g.s ? `<small>이름 첫소리에선 '${g.s}'</small>` : ''}${x.other.length ? `<small>${x.other.map((r) => `'${r}'`).join('·')}로도 읽음</small>` : ''}<small class="hj-rs"><span>${radLabel(x.rad)}</span><span>${strokeCell(x).replace(/<small>/, '<em>').replace(/<\/small>/, '</em>')}</span></small></div>${elTag(x.el)}</li>`).join('\n        ');
+  const filt = byEl.length > 1 ? `<div class="hj-f" role="group" aria-label="자원오행으로 거르기"><button type="button" data-el="" aria-pressed="true">전체 ${n}</button>${byEl.map((x) => `<button type="button" data-el="${x.e}" aria-pressed="false">${EL_HAN[x.e]} ${x.list.length}</button>`).join('')}</div>` : '';
   const listText = han(g.items);
   const title = `이름 한자 '${g.s}' — ${g.items.slice(0, 6).map((x) => x.h).join('·')} 뜻·원획·자원오행`;
   const desc = `이름에 쓰는 '${g.s}' 한자 ${n}자(${g.items.slice(0, 8).map((x) => `${x.h} ${x.mean}`).join(', ')}…)의 뜻과 원획, 자원오행을 한 표로. 모두 인명용 한자이고, '${g.s}'의 발음오행은 ${soundEl}(${EL_HAN[soundEl]})입니다.`;
@@ -265,14 +283,16 @@ function sylPage(g) {
   <article class="guide-article">
     <div class="ga-overline"><a href="${rel}naming/hanja/" style="color: inherit; text-decoration: none;">이름 한자 사전</a> · ${g.s}</div>
     <h1 class="ga-title">이름 한자 '${g.s}' —<br>${n}자의 뜻·원획·자원오행</h1>
-    <div class="hj-meta"><span>발음오행 <b>${soundEl}(${EL_HAN[soundEl]})</b></span><span>자리 <b>${POS_KO[g.pos]}</b></span><span>느낌 <b>${G_KO[g.g]}</b></span><span>한자 <b>${n}자</b></span><span>교육용 기초한자 <b>${edu.length}자</b></span></div>
-    <p class="ga-lead">'${g.s}' 음은 이름에 ${g.pop >= 3 ? '아주 자주' : g.pop === 2 ? '자주' : '종종'} 쓰여요. 같은 '${g.s}' 음이라도 어떤 한자를 고르느냐에 따라 뜻과 획수, 자원오행이 달라져요. 아래 ${n}자는 모두 대법원 인명용 한자(교육용 기초한자 포함)에 드는 글자예요.${dictNote.length ? ` 사전 음이 ${dictNote.map((d) => `'${d}'`).join('·')}인 글자는 이름 첫소리에서 두음법칙에 따라 '${g.s}' 음으로 읽어요.` : ''}</p>
     <div class="ga-body">
       <h2>'${g.s}' 한자 ${n}자</h2>
-      <table class="hj-table">
-        <tr><th>한자</th><th>뜻·음 / 부수</th><th>원획</th><th>자원오행</th></tr>
+      ${filt}
+      <ul class="hj-list">
         ${rows}
-      </table>
+      </ul>
+      ${filt ? `<script>(function(){var f=document.querySelector('.hj-f');if(!f)return;var li=document.querySelectorAll('.hj-list li');f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-el');[].forEach.call(f.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});[].forEach.call(li,function(l){l.hidden=!!v&&l.getAttribute('data-el')!==v;});});})();</script>` : ''}
+      <a class="hj-go" href="${rel}naming/">내 사주에 맞는 오행으로 이름 짓기 →</a>
+      <div class="hj-meta"><span>발음오행 <b>${soundEl}(${EL_HAN[soundEl]})</b></span><span>자리 <b>${POS_KO[g.pos]}</b></span><span>느낌 <b>${G_KO[g.g]}</b></span><span>한자 <b>${n}자</b></span><span>교육용 기초한자 <b>${edu.length}자</b></span></div>
+      <p class="ga-lead">'${g.s}' 음은 이름에 ${g.pop >= 3 ? '아주 자주' : g.pop === 2 ? '자주' : '종종'} 쓰여요. 같은 '${g.s}' 음이라도 어떤 한자를 고르느냐에 따라 뜻과 획수, 자원오행이 달라져요. 위 ${n}자는 모두 대법원 인명용 한자(교육용 기초한자 포함)에 드는 글자예요.${dictNote.length ? ` 사전 음이 ${dictNote.map((d) => `'${d}'`).join('·')}인 글자는 이름 첫소리에서 두음법칙에 따라 '${g.s}' 음으로 읽어요.` : ''}</p>
       <p>${eduText}${alsoText}</p>
       <h2>자원오행으로 고르기</h2>
       <p>${elText}</p>

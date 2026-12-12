@@ -630,15 +630,18 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 }
 .pillar .p-gap { height: 8px; }
 
+/* 2026-12-13 정보 줄 → 꼬리표 */
 .myeongsik-foot {
-  margin-top: 16px;
-  padding: 14px 4px 0;
+  margin-top: 14px;
+  padding: 12px 0 0;
   border-top: 1px solid var(--dark-line);
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
 }
-.myeongsik-foot div { font-size: 11px; color: var(--dark-muted); }
+.myeongsik-foot span, .myeongsik-foot a { font-size: 12.5px; line-height: 1.4; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--dark-muted); text-decoration: none; white-space: nowrap; }
 .myeongsik-foot b { color: var(--dark-text); font-weight: 700; }
+.myeongsik-foot a { color: var(--el-hwa-d); font-weight: 700; }
 
 /* 오행 글자색 — 다크 카드 */
 .el-d-목 { color: var(--el-mok-d); }
@@ -899,7 +902,9 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   border-bottom: 1px solid var(--hairline);
 }
 .doc-header .brand { text-decoration: none; color: inherit; flex: none; }
-.doc-nav { display: flex; gap: 18px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+/* 2026-12-13 휴대폰에서 로고와 메뉴가 붙어 '사주첩사주 보기'로 보이던 것 — 사이를 띄우고, 넘치는 메뉴는 옆으로 밀어 보게 끝을 흐리게 */
+.doc-header { gap: 16px; }
+.doc-nav { display: flex; gap: 18px; min-width: 0; overflow-x: auto; scrollbar-width: none; padding-right: 22px; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
 .doc-nav::-webkit-scrollbar { display: none; }
 @media (max-width: 400px) { .doc-nav { gap: 12px; } }
 .doc-nav a { font-size: 13px; color: var(--muted); white-space: nowrap; flex: none; }
@@ -2927,3 +2932,18 @@ body .cp-dyn.cp-dyn .cp-h { display: flex; align-items: center; gap: 6px; margin
 body .cp-dyn.cp-dyn .cp-h::before { content: '광고'; font-size: 11px; font-weight: 700; color: #8a6d1f; border: 1px solid #e3c77a; border-radius: 4px; padding: 0 5px; line-height: 1.5; }
 body .cp-dyn.cp-dyn .cp-dyn-slot { min-height: 200px; }
 body .cp-dyn.cp-dyn .cp-note { color: #777; }
+
+/* 2026-12-13 결과 화면 — 한눈에 보는 나 · 이어서 보기 네 칸 */
+.glance { margin: 12px 20px 0; padding: 14px 18px 6px; }
+.glance .lab { font-size: 12px; font-weight: 700; color: var(--seal); letter-spacing: .04em; }
+.glance .gl-r { display: grid; grid-template-columns: 84px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); font-size: 14px; line-height: 1.55; color: var(--ink-body); }
+.glance .gl-r:last-child { border-bottom: 0; }
+.glance .gl-r > b { font-size: 12.5px; font-weight: 500; color: var(--muted); padding-top: 1px; }
+.glance strong { color: var(--ink); font-weight: 700; }
+.go-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 20px 0; }
+.go-grid:empty, .glance:empty { display: none; }
+.go-t { position: relative; display: block; text-align: left; font: inherit; padding: 12px 40px 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; cursor: pointer; }
+.go-t:hover { background: #FBF7EE; }
+.go-t b { display: block; font-size: 14.5px; font-weight: 700; }
+.go-t span { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
+.go-t i { position: absolute; right: 12px; top: 12px; font-style: normal; font-family: var(--serif); font-size: 19px; color: var(--seal); }

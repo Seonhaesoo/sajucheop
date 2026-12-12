@@ -591,14 +591,30 @@
     var iljuIdx = -1;
     for (var k = 0; k < 60; k++) if (k % 10 === p.day.stem && k % 12 === p.day.branch) { iljuIdx = k; break; }
     var iljuName = M.ganjiName(p.day.stem, p.day.branch);
-    var iljuLink = (window.ILJU_SLUGS && iljuIdx >= 0)
-      ? '<div>일주 <b><a href="ilju/' + window.ILJU_SLUGS[iljuIdx] + '/" style="color: var(--seal);">' + iljuName.kor + '일주 사전 →</a></b> · <b><a href="2027/ilju/' + window.ILJU_SLUGS[iljuIdx] + '/" style="color: var(--seal);">2027년 운세 →</a></b></div>'
-      : '';
+    /* 2026-12-13 명식 아래 정보 줄 — 한 줄에 몰려 글자가 엉키던 것을 꼬리표 넷으로. 2027년 운세 링크는 아래 '이어서 보기'로 옮김 */
+    var iljuSlug = (window.ILJU_SLUGS && iljuIdx >= 0) ? window.ILJU_SLUGS[iljuIdx] : '';
     $('#r-foot').innerHTML =
-      '<div>일간 <b>' + me.kor + me.el + ' ' + me.han + EL_HAN[me.el] + '</b></div>' +
-      '<div>강약 <b>' + r.strength.label + '</b></div>' +
-      '<div>계절 <b>' + (r.season ? r.season.name + ' · ' + r.season.wang : '─') + '</b></div>' +
-      iljuLink;
+      '<span>일간 <b>' + me.kor + me.el + ' ' + me.han + EL_HAN[me.el] + '</b></span>' +
+      '<span><b>' + r.strength.label + '</b></span>' +
+      '<span>' + (r.season ? r.season.name + '생 · <b>' + r.season.wang + '</b>' : '계절 ─') + '</span>' +
+      (iljuSlug ? '<a href="ilju/' + iljuSlug + '/">' + iljuName.kor + '일주 사전 →</a>' : '<span>' + iljuName.kor + '일주</span>');
+
+    /* 한눈에 보는 나 — 아래 일간 풀이·오행 균형에 있는 말을 세 줄로 모은 것(새 해석 없음) */
+    var ilganT = I.ilganText(me.han);
+    var EL_WORD = { '목': '나무', '화': '불', '토': '흙', '금': '쇠', '수': '물' };
+    var elMin = Math.min.apply(null, EL_ORDER.map(function (e) { return r.elements[e]; }));
+    var lowEls = EL_ORDER.filter(function (e) { return r.elements[e] === elMin; });
+    var lowText = lowEls.map(function (e) { return '<strong>' + EL_HAN[e] + ' ' + EL_WORD[e] + '</strong>'; }).join(' · ');
+    $('#r-glance').innerHTML =
+      '<div class="lab">한눈에 보는 나</div>' +
+      '<div class="gl-r"><b>나는</b><span><strong>' + ilganT.title + '</strong></span></div>' +
+      '<div class="gl-r"><b>두드러진 기운</b><span>' + I.elementHeadline(r) + '</span></div>' +
+      '<div class="gl-r"><b>' + (elMin === 0 ? '비어 있는 기운' : '가장 적은 기운') + '</b><span>' + lowText + (elMin === 0 ? ' — 하나도 없어요' : ' — ' + elMin + '개') + '</span></div>';
+    $('#r-go').innerHTML =
+      '<a class="go-t" href="' + (iljuSlug ? '2027/ilju/' + iljuSlug + '/' : '2027/') + '"><i>未</i><b>2027년 내 운세</b><span>' + iljuName.kor + '일주의 정미년</span></a>' +
+      '<button type="button" class="go-t" data-go="daeun"><i>運</i><b>10년 대운</b><span>지금 어느 운에 있나</span></button>' +
+      '<button type="button" class="go-t" data-go="gunghap"><i>緣</i><b>궁합 보기</b><span>상대에게 링크 보내기</span></button>' +
+      '<button type="button" class="go-t" data-go="today"><i id="go-today-han">日</i><b>오늘의 운세</b><span id="go-today-sub">오늘 나와 맞는지</span></button>';
 
     /* 오행 바 */
     var counts = r.elements;
@@ -1764,6 +1780,7 @@
     $('#tt-ganji').innerHTML =
       '<span class="el-' + st.el + '">' + st.han + '</span><span class="el-' + br.el + '">' + br.han + '</span>';
     $('#tt-sub').textContent = g.kor + '일 · ' + f.theme.title;
+    if ($('#go-today-sub')) { $('#go-today-sub').textContent = g.kor + '일 · ' + f.theme.title; $('#go-today-han').textContent = br.han; }
 
     /* 오늘의 운세 화면 */
     $('#t-date').textContent = t.m + '월 ' + t.d + '일 ' + WEEKDAYS[t.w];
@@ -3123,6 +3140,13 @@
     });
     $('#btn-to-daeun').addEventListener('click', function () { showView('daeun'); });
     $('#btn-to-today').addEventListener('click', function () { showView('today'); });
+    $('#r-go').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-go]');
+      if (!b) return;
+      var go = b.getAttribute('data-go');
+      track('result_go_' + go);
+      if (go === 'gunghap') makeGunghapLink(); else showView(go);
+    });
     $('#btn-share-today').addEventListener('click', shareToday);
     $('#btn-share-today2').addEventListener('click', shareToday);
     $('#btn-to-calendar').addEventListener('click', function () { showView('calendar'); });
