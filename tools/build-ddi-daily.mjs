@@ -186,7 +186,7 @@ function ddiPage(day, a, kind) {
     </div>
   </article>`;
   write(url.slice(1), shell({
-    rel, title, desc, canonical: SITE + url, nav: NAV(rel), extraHead: STYLE + `\n  <script defer src="${rel}js/fortune-card.js"></script>\n  <script defer src="${rel}js/push.js"></script>`, ogTitle: `${label}의 ${D.animal}띠 운세 ${f.score}점`,
+    rel, title, desc, canonical: SITE + url, nav: NAV(rel), extraHead: STYLE + (kind === 'tomorrow' ? NOINDEX_G : '') + `\n  <script defer src="${rel}js/fortune-card.js"></script>\n  <script defer src="${rel}js/push.js"></script>`, ogTitle: `${label}의 ${D.animal}띠 운세 ${f.score}점`,
     jsonld: [breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: `${label}의 띠별 운세`, url: SITE + base }, { name: `${D.animal}띠`, url: SITE + url }]),
       { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: iso(day.y, day.m, day.d), dateModified: iso(day.y, day.m, day.d), inLanguage: 'ko', author: { '@type': 'Organization', name: '사주첩' }, publisher: { '@type': 'Organization', name: '사주첩' }, mainEntityOfPage: SITE + url }],
     body
@@ -224,8 +224,11 @@ function indexPage(day, kind, items) {
       <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>내 사주로 ${label} 점수 보기</span></a>
     </div>
   </article>`;
-  write(base.slice(1), shell({ rel, title, desc, canonical: SITE + base, nav: NAV(rel), extraHead: STYLE + `\n  <script defer src="${rel}js/push.js"></script>`, jsonld: breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: `${label}의 띠별 운세`, url: SITE + base }]), body }));
+  write(base.slice(1), shell({ rel, title, desc, canonical: SITE + base, nav: NAV(rel), extraHead: STYLE + (kind === 'tomorrow' ? NOINDEX_G : '') + `\n  <script defer src="${rel}js/push.js"></script>`, jsonld: breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: `${label}의 띠별 운세`, url: SITE + base }]), body }));
 }
+
+/* 내일 운세는 다음 날 오늘 운세와 겹치고 90일 조회 3회뿐(2026-12-12) — 구글에만 빼고 사이트맵에서도 뺀다. 네이버·링크는 그대로 */
+const NOINDEX_G = '\n  <meta name="googlebot" content="noindex, follow">';
 
 /* ---------- 실행 ---------- */
 const today = kstToday();
@@ -239,7 +242,7 @@ for (const [kind, dt] of [['today', today], ['tomorrow', tmr]]) {
   /* 아침 알림용 요약 — push-worker 가 구독자가 고른 시간마다 읽어 띠마다 한 통씩 보낸다(docs/js/push.js 로 구독). 오늘·내일을 함께 두어 봇이 늦은 새벽에도 어제 것이 가지 않게 한다. 링크는 받는 날의 /today/ */
   pushDays[iso(dt.y, dt.m, dt.d)] = items.map((it) => ({ slug: it.slug, name: it.name, score: it.score, title: `오늘의 ${it.name} 운세 ${it.score}점 · ${it.grade}`, body: `${it.one}. 행운의 시간 ${it.lucky.hour}, 색 ${it.lucky.color}`, url: `${SITE}/today/ddi/${it.slug}/` }));
   const base = kind === 'today' ? '/today/ddi/' : '/tomorrow/ddi/';
-  urls.push(base, ...items.map((it) => it.url));
+  if (kind === 'today') urls.push(base, ...items.map((it) => it.url));
 }
 fs.writeFileSync(path.join(DOCS, 'today', 'ddi', 'push.json'), JSON.stringify({ date: iso(today.y, today.m, today.d), made: new Date().toISOString(), items: pushDays[iso(today.y, today.m, today.d)], days: pushDays }, null, 1));
 const lastmod = iso(today.y, today.m, today.d);
