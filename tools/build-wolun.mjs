@@ -119,6 +119,7 @@ const [CY, CM] = currentSolarMonth(today);
 const LIST = [];
 for (let y = CY, m = CM; ; [y, m] = nextMonth(y, m)) { LIST.push([y, m]); if (y === today.y + 1 && m === 12) break; }
 const monthUrl = (y, m) => `/wolun/${monthKey(y, m)}/`;
+const HOME_DATA = {};
 
 /* ---------- 달 페이지 ---------- */
 function monthPage(y, m) {
@@ -153,6 +154,8 @@ function monthPage(y, m) {
   const ranked = signs.slice().sort((x, z) => z.score - x.score || x.b - z.b);
   const top = ranked.slice(0, 3), low = ranked.slice(-3).reverse();
   const grid = signs.map((s) => `<a href="#${s.D.slug}" class="${s.tone}"><b>${s.D.han}</b>${name(s.b)} <i>${s.score}</i></a>`).join('');
+  /* 2026-12-13 첫 화면 '오늘의 나'에 이번 달 내 운세 한 줄(js/wolun-data.js) — 이번 달·다음 달만 */
+  if (Object.keys(HOME_DATA).length < 2) HOME_DATA[monthKey(y, m)] = { m, r: range, s: signs.map((x) => x.score), g: M.STEMS.map((x, si) => { const sip = M.sipseongOf(si, S.stem); return sip + ', ' + MONTH_SIP[sip] + ' 달'; }) };
   const dm = M.STEMS.map((x, s) => { const sip = M.sipseongOf(s, S.stem); return `<li><a href="${rel}guide/ilgan-${ILGAN_SLUG[s]}.html"><b>${x.kor}${x.el}(${x.han})</b></a> 일간: ${sip}, ${MONTH_SIP[sip]} 달</li>`; }).join('\n        ');
   const [py, pm] = prevMonth(y, m), [ny, nm] = nextMonth(y, m);
   const hasPrev = fs.existsSync(path.join(DOCS, 'wolun', monthKey(py, pm), 'index.html')) || LIST.some(([a, c]) => a === py && c === pm);
@@ -257,6 +260,7 @@ function hub(months) {
 }
 
 const months = LIST.map(([y, m]) => monthPage(y, m));
+fs.writeFileSync(path.join(DOCS, 'js', 'wolun-data.js'), '/* 이번 달·다음 달 띠 점수와 일간 한 줄 — tools/build-wolun.mjs 가 매일 생성. 첫 화면 \'오늘의 나\'가 쓴다 */\nwindow.WOLUN = ' + JSON.stringify({ cur: monthKey(CY, CM), months: HOME_DATA }) + ';\n');
 hub(months);
 fs.writeFileSync(path.join(DOCS, 'sitemap-wolun.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
   .concat(urls.map((u) => `  <url><loc>${u.loc}</loc><lastmod>${u.lastmod}</lastmod></url>`)).concat(['</urlset>', '']).join('\n'));

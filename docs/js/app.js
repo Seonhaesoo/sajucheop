@@ -348,11 +348,37 @@
       var chip = $('#resume-chip');
       if (chip) chip.hidden = true;
       track('me_today_view', { score: f.score });
+      renderMeMonth(r);
       return true;
     } catch (e) {
       if (window.console) console.error(e);
       return false;
     }
+  }
+
+  /* 2026-12-13 '오늘의 나' 아래 이번 달 내 운세 한 줄 — 띠 점수(월운 페이지와 같은 값)와 일간이 이달 천간을 맞는 십성.
+   * 자료는 js/wolun-data.js(build-wolun.mjs 가 매일 생성). 누르면 월운 페이지의 내 띠 칸으로 */
+  var WOL_SLUG = ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig'];
+  var WOL_DDI = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+  function renderMeMonth(r) {
+    var box = $('#me-today');
+    if (!box) return;
+    if (!window.WOLUN) {
+      if (renderMeMonth.loading) return;
+      renderMeMonth.loading = true;
+      var sc = document.createElement('script'); sc.src = 'js/wolun-data.js'; sc.onload = function () { renderMeMonth(r); }; document.head.appendChild(sc);
+      return;
+    }
+    var W = window.WOLUN, mo = W.months && W.months[W.cur];
+    if (!mo) return;
+    var yb = r.pillars.year.branch, ds = r.pillars.day.stem, st = M.STEMS[ds];
+    var a = box.querySelector('.mt-month') || document.createElement('a');
+    a.className = 'mt-month';
+    a.href = 'wolun/' + W.cur + '/#' + WOL_SLUG[yb];
+    a.innerHTML = '<span class="mt-m-over">' + mo.m + '월 내 운세 <small>' + mo.r + '</small></span>' +
+      '<span class="mt-m-line"><b>' + WOL_DDI[yb] + '띠 ' + mo.s[yb] + '점</b> · ' + st.kor + st.el + ' 일간은 ' + mo.g[ds] + '</span><i aria-hidden="true">→</i>';
+    if (!a.parentNode) { var btns = box.querySelector('.mt-btns'); box.insertBefore(a, btns); }
+    a.onclick = function () { track('me_month_click', { m: W.cur }); };
   }
 
   /* 저장된 나로 계산한 뒤 then() — 결과·오늘·이번 주·궁합 링크 */

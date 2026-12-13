@@ -2984,3 +2984,9 @@ body .cp-dyn.cp-dyn .cp-note { color: #777; }
 .me-today .mt-foot { margin: 9px 0 0; font-size: 11.5px; color: #A99E8C; text-align: center; }
 .me-today .mt-other { padding: 0; border: 0; background: none; color: #CFC5B4; font: inherit; text-decoration: underline; cursor: pointer; }
 body.invite-mode .me-today { display: none !important; }
+/* 이번 달 내 운세 한 줄 (app.js renderMeMonth, js/wolun-data.js) */
+.me-today .mt-month { position: relative; display: flex; flex-direction: column; gap: 3px; margin: 0 0 12px; padding: 10px 30px 10px 12px; border-radius: 12px; background: rgba(224,176,74,.12); border: 1px solid rgba(224,176,74,.28); color: #F3EDE0; text-decoration: none; }
+.me-today .mt-m-over { font-size: 12px; font-weight: 700; color: #E0B04A; }
+.me-today .mt-m-over small { font-weight: 400; color: #A99E8C; margin-left: 4px; }
+.me-today .mt-m-line { font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
+.me-today .mt-month i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; color: #E0B04A; }
