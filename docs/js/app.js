@@ -320,6 +320,70 @@
     toast('사주를 먼저 입력하면 오늘 운세를 볼 수 있어요.');
   }
 
+  /* ---------- 오늘의 나 (2026-12-13) — 사주를 본 적 있는 사람이 다시 오면 첫 화면 맨 위에 오늘 점수·한 줄 ----------
+   * 다시 오는 사람이 한국어 방문자의 9%뿐이었다. 저장된 '나'로 조용히 계산만 하고(결과 화면으로 넘기지 않음),
+   * 누르면 그때 결과·오늘·이번 주·궁합 링크로 간다. 계산 이벤트(saju_compute)는 누를 때만 남는다 */
+  function profileInput(p) {
+    return { year: p.year, month: p.month, day: p.day, hour: p.unknownTime ? 12 : p.hour, minute: p.unknownTime ? 0 : p.minute,
+      unknownTime: !!p.unknownTime, gender: p.gender || 'F', applySolarTime: p.applySolarTime !== false };
+  }
+
+  function renderMeToday(p) {
+    var box = $('#me-today');
+    if (!box || !p || !p.year) return false;
+    try {
+      var r = M.compute(profileInput(p));
+      var t = todayDateParts();
+      var info = M.todayInfo(r, t.y, t.m, t.d);
+      var idx60 = M._internals.dayPillarIndex(M._internals.daysFromCivil(t.y, t.m, t.d) + M._internals.JDN_EPOCH);
+      var f = I.todayFortune(r, info, idx60);
+      var st = stemLabel(info.pillar.stem), br = branchLabel(info.pillar.branch);
+      var g = M.ganjiName(info.pillar.stem, info.pillar.branch);
+      $('#mt-name').textContent = (p.name ? p.name + ' 님 · ' : '') + t.m + '월 ' + t.d + '일 ' + WEEKDAYS[t.w] + ' · ' + g.kor + '일';
+      $('#mt-ganji').innerHTML = '<span class="el-d-' + st.el + '">' + st.han + '</span><span class="el-d-' + br.el + '">' + br.han + '</span>';
+      $('#mt-score').textContent = f.score;
+      $('#mt-weather').textContent = f.weather;
+      $('#mt-line').textContent = f.theme.title + ' — ' + f.weatherLine + '.';
+      box.hidden = false;
+      var chip = $('#resume-chip');
+      if (chip) chip.hidden = true;
+      track('me_today_view', { score: f.score });
+      return true;
+    } catch (e) {
+      if (window.console) console.error(e);
+      return false;
+    }
+  }
+
+  /* 저장된 나로 계산한 뒤 then() — 결과·오늘·이번 주·궁합 링크 */
+  function openMine(to) {
+    var p = bookSelf() || loadProfile();
+    if (!p) return;
+    track('me_today_click', { to: to });
+    fillFormFromProfile(p);
+    state.quietCompute = true;
+    runCompute();
+    state.quietCompute = false;
+    if (!state.result) return;
+    if (to === 'today') showView('today');
+    else if (to === 'weekly') openWeekly();
+    else if (to === 'gunghap') makeGunghapLink();
+  }
+
+  /* '#go=result|today' — 하위 페이지의 바로 사주 입력칸(js/quick-saju.js)이 남긴 생일로 바로 계산 */
+  function openQuickGo(go) {
+    var q = null;
+    try { q = JSON.parse(localStorage.getItem('sajucheop.quick.v1') || 'null'); localStorage.removeItem('sajucheop.quick.v1'); } catch (e) { /* 무시 */ }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
+    if (!q || !q.year || Date.now() - (q.ts || 0) > 30 * 60 * 1000) return false;
+    fillFormFromProfile(q);
+    runCompute();
+    if (!state.result) return false;
+    track('quick_arrive', { go: go });
+    if (go === 'today') showView('today');
+    return true;
+  }
+
   function renderResumeChip() {
     var chip = $('#resume-chip');
     var p = loadProfile();
@@ -3226,6 +3290,15 @@
     $('#cal-prev').addEventListener('click', function () { moveMonth(-1); });
     $('#cal-next').addEventListener('click', function () { moveMonth(1); });
     $('#btn-ics').addEventListener('click', downloadIcs);
+    $('#mt-main').addEventListener('click', function () { openMine('today'); });
+    $('#mt-today').addEventListener('click', function () { openMine('today'); });
+    $('#mt-weekly').addEventListener('click', function () { openMine('weekly'); });
+    $('#mt-gunghap').addEventListener('click', function () { openMine('gunghap'); });
+    $('#mt-other').addEventListener('click', function () {
+      track('me_today_click', { to: 'other' });
+      $('#me-today').hidden = true;
+      $('#saju-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     $('#rc-go').addEventListener('click', function () {
       var p = loadProfile();
       if (!p) return;
@@ -3323,6 +3396,8 @@
     location.replace('naming/');
   } else if (state.pairView) {
     showView('gunghap');
+  } else if (/^#go=(result|today)$/.test(location.hash)) {
+    if (!openQuickGo(location.hash.slice(4))) { showView('home'); renderMeToday(savedProfile); }
   } else if (location.hash === '#ranking') {
     openRanking();
   } else if (location.hash === '#weekly') {
@@ -3331,6 +3406,7 @@
     openToday();
   } else {
     showView(location.hash === '#taegil' ? 'taegil' : 'home');
+    if (location.hash !== '#taegil' && !state.invite) renderMeToday(savedProfile);
   }
 
   /* 디버그·검증용 최소 노출 */

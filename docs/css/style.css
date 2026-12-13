@@ -2947,3 +2947,40 @@ body .cp-dyn.cp-dyn .cp-note { color: #777; }
 .go-t b { display: block; font-size: 14.5px; font-weight: 700; }
 .go-t span { display: block; margin-top: 2px; font-size: 12px; color: var(--muted); }
 .go-t i { position: absolute; right: 12px; top: 12px; font-style: normal; font-family: var(--serif); font-size: 19px; color: var(--seal); }
+
+/* 바로 사주 입력칸 — 하위 페이지 (tools/page-shell.mjs quickBox, js/quick-saju.js) 2026-12-13 */
+.quick-saju { margin: 22px 0; padding: 18px 16px 14px; background: var(--dark-card, #221D17); color: #F3EDE0; border-radius: 16px; }
+.quick-saju .qs-over { margin: 0; font-size: 11.5px; letter-spacing: 2px; color: #E0B04A; font-weight: 700; }
+.quick-saju .qs-title { margin: 4px 0 4px; font-family: var(--serif); font-size: 19px; line-height: 1.4; color: #F3EDE0; border: 0; padding: 0; }
+.quick-saju .qs-sub { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: #CFC5B4; word-break: keep-all; }
+.quick-saju form { display: grid; gap: 8px; margin: 0; }
+.quick-saju .qs-row { display: grid; gap: 6px; }
+.quick-saju .qs-date { grid-template-columns: 1.3fr 1fr 1fr; }
+.quick-saju .qs-two { grid-template-columns: 1fr 1.3fr; }
+.quick-saju select { width: 100%; min-width: 0; height: 42px; padding: 0 8px; border-radius: 10px; border: 1px solid rgba(243,237,224,.18); background: rgba(243,237,224,.08); color: #F3EDE0; font: inherit; font-size: 14.5px; }
+.quick-saju select option { color: #211C15; }
+.quick-saju .qs-seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 3px; background: rgba(243,237,224,.08); border-radius: 11px; }
+.quick-saju .qs-seg label { position: relative; margin: 0; cursor: pointer; }
+.quick-saju .qs-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.quick-saju .qs-seg span { display: block; text-align: center; padding: 8px 0; border-radius: 8px; font-size: 13.5px; color: #CFC5B4; }
+.quick-saju .qs-seg input:checked + span { background: #F3EDE0; color: #211C15; font-weight: 700; }
+.quick-saju .qs-seg input:focus-visible + span { outline: 2px solid #E0B04A; }
+.quick-saju .qs-btn { height: 48px; margin-top: 2px; border: 0; border-radius: 12px; background: #E0B04A; color: #211C15; font: inherit; font-size: 15.5px; font-weight: 700; cursor: pointer; }
+.quick-saju .qs-note { margin: 8px 0 0; font-size: 11.5px; color: #A99E8C; text-align: center; }
+
+/* 오늘의 나 — 첫 화면, 저장된 사주가 있을 때 (index.html #me-today) 2026-12-13 */
+.me-today { margin: 0 0 14px; padding: 14px 14px 12px; background: var(--dark-card, #221D17); color: #F3EDE0; border-radius: 18px; }
+.me-today .mt-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 12px; color: #A99E8C; }
+.me-today .mt-over { color: #E0B04A; font-weight: 700; letter-spacing: 1.5px; }
+.me-today .mt-main { display: flex; align-items: center; gap: 14px; width: 100%; margin: 10px 0 12px; padding: 0; background: none; border: 0; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.me-today .mt-ganji { display: flex; flex-direction: column; font-family: var(--serif); font-size: 30px; line-height: 1.15; font-weight: 700; padding: 4px 10px; border-radius: 12px; background: rgba(243,237,224,.07); }
+.me-today .mt-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.me-today .mt-score { font-size: 15px; color: #CFC5B4; }
+.me-today .mt-score b { font-size: 30px; color: #E0B04A; font-weight: 700; margin-right: 1px; }
+.me-today .mt-line { font-size: 13.5px; line-height: 1.55; color: #F3EDE0; word-break: keep-all; }
+.me-today .mt-btns { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; }
+.me-today .mt-btn { height: 40px; padding: 0 6px; border-radius: 10px; border: 1px solid rgba(243,237,224,.18); background: rgba(243,237,224,.06); color: #F3EDE0; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.me-today .mt-primary { background: #E0B04A; border-color: #E0B04A; color: #211C15; font-weight: 700; }
+.me-today .mt-foot { margin: 9px 0 0; font-size: 11.5px; color: #A99E8C; text-align: center; }
+.me-today .mt-other { padding: 0; border: 0; background: none; color: #CFC5B4; font: inherit; text-decoration: underline; cursor: pointer; }
+body.invite-mode .me-today { display: none !important; }

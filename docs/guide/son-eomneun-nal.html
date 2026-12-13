@@ -62,7 +62,20 @@
 <h2>'손'은 누구인가</h2>
       <p>손없는날의 '손'은 민속에서 날짜에 따라 네 방위를 옮겨 다니며 사람의 일을 훼방 놓는다고 믿은 존재입니다. 손해를 뜻하는 損 자를 붙여 적기도 합니다. 옛사람들은 이사를 하거나 먼 길을 떠날 때 그날 손이 머무는 방향으로 움직이면 탈이 난다고 여겼습니다. 그런데 음력 9·10일, 19·20일, 29·30일에는 손이 하늘로 올라가 땅 위에 없다고 보았습니다. 어느 방향으로 움직여도 괜찮은 날, 곧 손 없는 날이 된 까닭입니다.</p>
 
-      <h2>손은 어디에 있나 — 날짜별 방위</h2>
+      <section class="quick-saju" aria-label="바로 사주 보기">
+    <p class="qs-over">바로 보기</p>
+    <h2 class="qs-title">내 사주 바로 보기</h2>
+    <p class="qs-sub">생년월일만 넣으면 명식표와 오행, 오늘 운세까지 바로 나와요.</p>
+    <form data-go="result" action="/" onsubmit="return false;">
+      <div class="qs-row qs-seg"><label><input type="radio" name="cal" value="solar" checked><span>양력</span></label><label><input type="radio" name="cal" value="lunar"><span>음력</span></label></div>
+      <div class="qs-row qs-date"><select name="y" aria-label="태어난 해"></select><select name="m" aria-label="월"></select><select name="d" aria-label="일"></select></div>
+      <div class="qs-row qs-two"><div class="qs-seg"><label><input type="radio" name="g" value="F" checked><span>여성</span></label><label><input type="radio" name="g" value="M"><span>남성</span></label></div><select name="t" aria-label="태어난 시간"><option value="">시간 모름</option></select></div>
+      <button type="submit" class="qs-btn">내 사주 보기</button>
+    </form>
+    <p class="qs-note">입력한 생일은 이 기기에만 남고 어디로도 보내지 않아요.</p>
+  </section>
+  <script src="/js/quick-saju.js" defer></script>
+<h2>손은 어디에 있나 — 날짜별 방위</h2>
       <p>손의 자리는 음력 날짜의 끝자리로 정해집니다. 이틀씩 한 방위에 머물며 동쪽에서 시작해 시계 방향으로 돌고, 끝자리가 9와 0인 이틀은 하늘로 올라갑니다.</p>
       <table>
         <tr><th>음력 날짜</th><th>손이 있는 방위</th><th>이날 피한다고 여긴 이동</th></tr>
@@ -74,7 +87,9 @@
       </table>
       <p>이 표에서 원래 풍습의 논리가 드러납니다. 피해야 할 것은 손이 있는 방향으로 옮기는 일이지, 손없는날이 아닌 날 전부가 아닙니다. 지금 집에서 볼 때 새집이 서쪽이라면 손이 서쪽에 있는 음력 5·6일, 15·16일, 25·26일만 피해도 풍습의 뜻은 지킨 셈입니다. 날짜 선택지가 좁을 때 알아 두면 쓸모 있는 해석입니다.</p>
 
-      <h2>손없는날 계산하는 법</h2>
+      
+<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"sajucheop","template":"carousel","width":String(w),"height":"200"});})();</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
+<h2>손없는날 계산하는 법</h2>
       <p>계산은 두 단계면 끝납니다. 양력 날짜를 음력으로 바꾸고, 음력 날짜의 끝자리가 9나 0인지 봅니다. 음력 변환은 <a href="../lunar/">음력 기념일 변환</a>이나 <a href="../manse/">만세력</a>에서 할 수 있습니다. 사주는 절기를 따르지만 손없는날은 음력 날짜를 따르니, 두 달력을 헷갈리지 않아야 합니다. 절기력과 음력의 차이는 <a href="jeolgi.html">사주의 새해는 입춘</a>에 정리했습니다.</p>
       <p>음력 한 달은 30일인 큰달과 29일인 작은달이 있습니다. 큰달에는 손없는날이 여섯 번, 작은달에는 30일이 없어 다섯 번 옵니다. 양력으로 옮기면 달마다 들어오는 수가 조금씩 다릅니다. 사주첩이 계산한 2026년 가을의 실제 날짜는 다음과 같습니다.</p>
       <table>
@@ -94,9 +109,7 @@
       </table>
       <p>2026년 음력 7월은 29일까지만 있는 작은달이라 7월 30일이 없습니다. 음력 9월도 작은달이어서 양력 11월의 손없는날은 8일·17일·18일·27일·28일 다섯 번뿐입니다. 표에서 눈여겨볼 점이 하나 더 있습니다. 천간은 열흘마다 돌아오기 때문에, 한 음력 달 안의 손없는날은 9·19·29일이 같은 천간, 10·20·30일이 그다음 천간으로 고정됩니다. 음력 8월과 9월의 손없는날이 모두 병(丙)일이나 정(丁)일인 이유입니다. 날마다 달라지는 것은 지지이니, 사주로 날짜를 거를 때는 지지만 보면 됩니다.</p>
 
-      
-<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"sajucheop","template":"carousel","width":String(w),"height":"200"});})();</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
-<h2>이사 날짜 고르기 — 따라 하는 다섯 단계</h2>
+      <h2>이사 날짜 고르기 — 따라 하는 다섯 단계</h2>
       <ol>
         <li><strong>1단계, 움직일 수 있는 기간부터 정한다.</strong> 계약 만료일, 잔금일, 새집 입주 가능일, 아이의 학기처럼 바꾸기 어려운 날짜를 먼저 적고 이사가 가능한 기간을 정합니다. 날짜의 뼈대는 계약이 정하고, 손없는날은 그 안에서 고르는 기준입니다.</li>
         <li><strong>2단계, 그 기간의 손없는날을 표시한다.</strong> <a href="../son/">손없는날 달력</a>에서 해당 달을 열면 날짜와 음력, 일진이 한 표에 나옵니다.</li>

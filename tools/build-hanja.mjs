@@ -131,7 +131,7 @@ const inTheme = (x, t) => (t.whole || []).includes(x.mean) || meanWords(x.mean).
 /* ---------- 수정일 — 글 영역이 이전 빌드와 같으면 그 파일의 날짜 그대로. 다른 음 바둑판과 맨 아래 도구 단추(ga-cta)는 길잡이라 글 영역으로 치지 않는다 ---------- */
 /* 2026-12-13 글자 표를 카드 목록으로 바꾸면서 비교를 '글자(낱말) 묶음'으로 — 배치·태그만 바뀌면 날짜를 올리지 않는다.
  * 오행 거르기 단추(hj-f)·이름 짓기 단추(hj-go)·옛 표 머리줄·쿠팡 배너(셸이 넣음)는 길잡이라 뺀다 */
-const contentKey = (html) => { const a = html.indexOf('<article'), b = html.indexOf('</article>'); return html.slice(a, b).replace(/<div class="hj-grid">[\s\S]*?<\/div>/g, '').replace(/<div class="ga-cta">[\s\S]*?<\/a>\s*<\/div>/g, '').replace(/<div class="hj-f"[\s\S]*?<\/div>/g, '').replace(/<a class="hj-go"[\s\S]*?<\/a>/g, '').replace(/<tr><th>[\s\S]*?<\/tr>/g, '').replace(/<aside class="cp-box[\s\S]*?<\/aside>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).sort().join(' '); };
+const contentKey = (html) => { const a = html.indexOf('<article'), b = html.indexOf('</article>'); return html.slice(a, b).replace(/<section class="quick-saju"[\s\S]*?<\/section>/g, '').replace(/<div class="hj-grid">[\s\S]*?<\/div>/g, '').replace(/<div class="ga-cta">[\s\S]*?<\/a>\s*<\/div>/g, '').replace(/<div class="hj-f"[\s\S]*?<\/div>/g, '').replace(/<a class="hj-go"[\s\S]*?<\/a>/g, '').replace(/<tr><th>[\s\S]*?<\/tr>/g, '').replace(/<aside class="cp-box[\s\S]*?<\/aside>/g, '').replace(/<script>[\s\S]*?<\/script>/g, '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).sort().join(' '); };
 function modifiedFor(url, body) {
   const file = path.join(DOCS, url.slice(1), 'index.html');
   if (!fs.existsSync(file)) return REVISED;

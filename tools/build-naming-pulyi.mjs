@@ -478,7 +478,7 @@ const body = `
 function P(word, a, b) { return ((word.charCodeAt(word.length - 1) - 0xAC00) % 28) ? a : b; }
 
 /* ---------- 수정일 — 글 영역(스크립트 제외)이 이전 빌드와 같으면 예전 날짜 ---------- */
-const contentKey = (html) => { const a = html.indexOf('<article'), b = html.indexOf('</article>'); return html.slice(a, b).replace(/<script[\s\S]*?<\/script>/g, '').replace(/\s+/g, ' ').trim(); };
+const contentKey = (html) => { const a = html.indexOf('<article'), b = html.indexOf('</article>'); return html.slice(a, b).replace(/<section class="quick-saju"[\s\S]*?<\/section>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace(/\s+/g, ' ').trim(); };
 const file = path.join(DOCS, URL.slice(1), 'index.html');
 let modified = REVISED;
 if (fs.existsSync(file)) {

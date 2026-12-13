@@ -63,7 +63,20 @@
       <p>60갑자는 천간 열 개와 지지 열두 개를 한 칸씩 짝지어 만듭니다. 갑자(甲子)에서 출발해 을축, 병인으로 나아가면, 천간이 한 바퀴를 도는 열 칸 동안 지지는 열 개만 쓰이고 두 개가 남습니다. 갑자부터 계유(癸酉)까지 열 칸에서 짝을 얻지 못한 지지는 술(戌)과 해(亥)입니다.</p>
       <p>이 열 칸 묶음을 순(旬)이라 하고, 순마다 남는 두 지지를 공망이라 부릅니다. 정식 이름은 순중공망(旬中空亡)이고 줄여서 순공(旬空)이라고도 합니다. 하늘 글자가 내려앉지 못한 땅이니 비어 있다고 본 것입니다. 60갑자에는 순이 여섯 개 있으므로 공망도 여섯 가지이고, 공망 두 글자는 늘 이웃한 지지입니다. 일본의 산명학(算命學)에서 말하는 천중살(天中殺)도 같은 원리에서 나온 이름입니다.</p>
 
-      <h2>내 공망 찾는 법 — 여섯 순 표</h2>
+      <section class="quick-saju" aria-label="바로 사주 보기">
+    <p class="qs-over">바로 보기</p>
+    <h2 class="qs-title">내 사주 바로 보기</h2>
+    <p class="qs-sub">생년월일만 넣으면 명식표와 오행, 오늘 운세까지 바로 나와요.</p>
+    <form data-go="result" action="/" onsubmit="return false;">
+      <div class="qs-row qs-seg"><label><input type="radio" name="cal" value="solar" checked><span>양력</span></label><label><input type="radio" name="cal" value="lunar"><span>음력</span></label></div>
+      <div class="qs-row qs-date"><select name="y" aria-label="태어난 해"></select><select name="m" aria-label="월"></select><select name="d" aria-label="일"></select></div>
+      <div class="qs-row qs-two"><div class="qs-seg"><label><input type="radio" name="g" value="F" checked><span>여성</span></label><label><input type="radio" name="g" value="M"><span>남성</span></label></div><select name="t" aria-label="태어난 시간"><option value="">시간 모름</option></select></div>
+      <button type="submit" class="qs-btn">내 사주 보기</button>
+    </form>
+    <p class="qs-note">입력한 생일은 이 기기에만 남고 어디로도 보내지 않아요.</p>
+  </section>
+  <script src="/js/quick-saju.js" defer></script>
+<h2>내 공망 찾는 법 — 여섯 순 표</h2>
       <p>기본은 <strong>일주가 속한 순</strong>으로 찾는 것입니다. 내 일주가 아래 표의 어느 줄에 있는지 보면 오른쪽 칸이 공망입니다. 태어난 해의 기둥인 년주로도 같은 방법으로 찾아 함께 참고하는데, 둘 가운데 어느 쪽을 더 무겁게 보는지는 학파마다 다릅니다.</p>
       <table>
         <tr><th>순</th><th>속한 간지</th><th>공망</th></tr>
@@ -92,7 +105,9 @@
       </ul>
       <p>공망은 풀리기도 합니다. 공망 글자가 명식이나 운에서 다른 글자와 합(合)이나 충(沖)을 이루면 비어 있던 자리가 움직여 채워진다고 보고, 이를 해공(解空)이라 부릅니다. 어떤 글자끼리 합과 충이 되는지는 <a href="hapchung.html">천간합과 충</a>에서 확인할 수 있습니다.</p>
 
-      <h2>운에서 공망이 들 때 — 2026년·2027년 예</h2>
+      
+<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"sajucheop","template":"carousel","width":String(w),"height":"200"});})();</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
+<h2>운에서 공망이 들 때 — 2026년·2027년 예</h2>
       <p>대운이나 세운의 지지가 내 공망 글자와 같으면 공망운이라 부릅니다. 옛 풀이는 이 시기에 벌인 일이 헛돌기 쉽다고 경계했습니다. 오늘날에는 이 시기를 <strong>결과보다 준비와 정리에 힘을 싣는 시기</strong>로 읽는 편이 합리적입니다.</p>
       <ul>
         <li><strong>2026년 병오년</strong>과 <strong>2027년 정미년</strong>은 세운 지지가 오와 미입니다. 공망이 오·미인 갑신순 일주, 곧 갑신·을유·병술·정해·무자·기축·경인·신묘·임진·계사 일주는 두 해 연속 공망운을 지납니다. 계약이나 큰 결정은 한 번 더 검토하고, 새로 벌이기보다 기반을 다지는 데 쓰기 좋은 두 해입니다.</li>
@@ -100,9 +115,7 @@
         <li>10년 단위 <a href="daeun.html">대운</a>의 지지가 공망이면, 그 10년은 일이 늦게 여물거나 겉보다 속으로 쌓이는 시기로 봅니다.</li>
       </ul>
 
-      
-<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(){var s=document.currentScript,w=Math.min(680,Math.max(280,(s.parentNode&&s.parentNode.clientWidth)||680));new PartnersCoupang.G({"id":1019568,"trackingCode":"AF3659962","subId":"sajucheop","template":"carousel","width":String(w),"height":"200"});})();</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
-<h2>흔한 오해 바로잡기</h2>
+      <h2>흔한 오해 바로잡기</h2>
       <ul>
         <li><strong>"공망이 있으면 인생이 텅 빈다"?</strong> 60갑자의 모든 일주에는 공망 두 글자가 있습니다. 누구에게나 적용되는 셈법이고, 공망 글자가 명식에 아예 없는 사람도 많습니다.</li>
         <li><strong>"공망 해에는 아무것도 하면 안 된다"?</strong> 공망운은 멈춤 신호가 아니라 속도 조절 신호입니다. 준비·공부·정리처럼 결과가 늦게 와도 되는 일에는 오히려 잘 맞습니다.</li>

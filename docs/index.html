@@ -158,6 +158,24 @@
       </button>
     </div>
 
+    <!-- 오늘의 나 — 사주를 한 번 본 사람이 다시 오면 첫 화면에 바로 (2026-12-13) -->
+    <div class="me-today rise" id="me-today" hidden>
+      <div class="mt-head"><span class="mt-over">오늘의 나</span><span class="mt-name" id="mt-name"></span></div>
+      <button type="button" class="mt-main" id="mt-main">
+        <span class="mt-ganji" id="mt-ganji" aria-hidden="true"></span>
+        <span class="mt-body">
+          <span class="mt-score"><b id="mt-score"></b>점 · <span id="mt-weather"></span></span>
+          <span class="mt-line" id="mt-line"></span>
+        </span>
+      </button>
+      <div class="mt-btns">
+        <button type="button" class="mt-btn mt-primary" id="mt-today">오늘 운세 자세히</button>
+        <button type="button" class="mt-btn" id="mt-weekly">이번 주 운세</button>
+        <button type="button" class="mt-btn" id="mt-gunghap">친구와 궁합</button>
+      </div>
+      <p class="mt-foot">내일 아침이면 새 점수로 바뀌어요 · <button type="button" class="mt-other" id="mt-other">다른 사람 사주 보기</button></p>
+    </div>
+
     <div class="resume-chip rise" id="resume-chip" hidden>
       <div class="rc-info">
         <b id="rc-name"></b>

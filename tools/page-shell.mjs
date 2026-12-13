@@ -75,7 +75,56 @@ function midInsert(body, html) {
   return null;
 }
 
+/* 바로 사주 입력칸 (2026-12-13) — 입력칸 없는 페이지로 들어온 방문자는 사주까지 1~2%만 갔다(첫 화면은 40%).
+ * 많이 들어오는 한국어 페이지에 생일 입력칸을 페이지 앞쪽(두 번째 구역 앞)에 넣는다. js/quick-saju.js 가 받아 첫 화면으로 보낸다.
+ * go: result(사주 결과) | today(내 사주로 오늘 운세). o.quick=false 로 끈다, o.quick={title,sub,go} 로 문구를 바꾼다 */
+const QUICK_RULES = [
+  [/^\/naming\/pulyi\//, null],   /* 자체 계산기가 있는 페이지 */
+  [/^\/naming\/hanja\//, { go: 'result', title: '이름 한자, 부족한 오행부터 보세요', sub: '생일만 넣으면 내 사주에서 비어 있는 오행이 나와요. 그 오행의 한자를 고르면 돼요.' }],
+  [/^\/naming\//, { go: 'result', title: '내 사주에 부족한 오행부터 확인하세요', sub: '생일만 넣으면 채우면 좋은 오행이 나와요. 이름에 넣을 기운을 고를 때 기준이 돼요.' }],
+  [/^\/2027\//, { go: 'result', title: '띠 말고, 내 생일로 보는 2027년', sub: '띠 운세는 같은 해에 태어난 모두에게 같아요. 생일을 넣으면 내 사주 기준으로 2027년 흐름과 대운이 나와요.' }],
+  [/^\/(today|tomorrow)\/ddi\//, { go: 'today', title: '띠 말고, 내 사주로 보는 오늘 운세', sub: '생일을 넣으면 내 일간 기준 오늘 점수와 시간대별 흐름이 나와요.' }],
+  [/^\/wolun\//, { go: 'today', title: '이달 띠 운세 말고, 내 사주로 보는 오늘', sub: '생일을 넣으면 오늘 점수와 이번 달 좋은 날 달력이 내 사주 기준으로 나와요.' }],
+  [/^\/ddi-gunghap\//, { go: 'result', title: '띠 궁합 말고, 생일로 보는 진짜 궁합', sub: '내 사주를 먼저 보면 궁합 링크를 보낼 수 있어요. 상대가 생일을 넣으면 두 사람 궁합이 열려요.' }],
+  [/^\/(ilju|guide|jeolgi|day|son)\//, { go: 'result', title: '내 사주 바로 보기', sub: '생년월일만 넣으면 명식표와 오행, 오늘 운세까지 바로 나와요.' }],
+];
+function quickBox(q) {
+  const ym = '<select name="y" aria-label="태어난 해"></select><select name="m" aria-label="월"></select><select name="d" aria-label="일"></select>';
+  return `<section class="quick-saju" aria-label="바로 사주 보기">
+    <p class="qs-over">바로 보기</p>
+    <h2 class="qs-title">${q.title}</h2>
+    <p class="qs-sub">${q.sub}</p>
+    <form data-go="${q.go}" action="/" onsubmit="return false;">
+      <div class="qs-row qs-seg"><label><input type="radio" name="cal" value="solar" checked><span>양력</span></label><label><input type="radio" name="cal" value="lunar"><span>음력</span></label></div>
+      <div class="qs-row qs-date">${ym}</div>
+      <div class="qs-row qs-two"><div class="qs-seg"><label><input type="radio" name="g" value="F" checked><span>여성</span></label><label><input type="radio" name="g" value="M"><span>남성</span></label></div><select name="t" aria-label="태어난 시간"><option value="">시간 모름</option></select></div>
+      <button type="submit" class="qs-btn">${q.go === 'today' ? '내 오늘 운세 보기' : '내 사주 보기'}</button>
+    </form>
+    <p class="qs-note">입력한 생일은 이 기기에만 남고 어디로도 보내지 않아요.</p>
+  </section>
+  <script src="/js/quick-saju.js" defer></script>`;
+}
+function quickFor(o) {
+  if (o.quick === false || (o.lang || 'ko') !== 'ko' || o.noindex) return null;
+  const p = String(o.canonical || '').replace(/^https?:\/\/[^/]+/, '');
+  const rule = QUICK_RULES.find(([re]) => re.test(p));
+  if (rule && rule[1] === null) return null;
+  if (!rule && !o.quick) return null;
+  return { ...(rule ? rule[1] : { go: 'result', title: '내 사주 바로 보기', sub: '생년월일만 넣으면 명식표와 오행, 오늘 운세까지 바로 나와요.' }), ...(typeof o.quick === 'object' ? o.quick : {}) };
+}
+/* 두 번째 구역(<section, 없으면 <h2) 바로 앞 — 첫 구역을 읽은 뒤 바로 보이게. 자리가 없으면 본문 끝 */
+function insertQuick(body, html) {
+  const s = String(body || '');
+  for (const re of [/<section\b/g, /<h2\b/g]) {
+    const at = [...s.matchAll(re)].map((m) => m.index);
+    if (at.length >= 2) return s.slice(0, at[1]) + html + '\n' + s.slice(at[1]);
+  }
+  return s + '\n' + html;
+}
+
 export function shell(o) {
+  const _q = quickFor(o);
+  if (_q) o = { ...o, body: insertQuick(o.body, quickBox(_q)) };
   const lang = o.lang || 'ko';
   const foreign = lang === 'en' || lang === 'ja';
   const brand = foreign ? 'Sajucheop' : '사주첩';
