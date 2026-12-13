@@ -908,7 +908,7 @@ const robots = fs.readFileSync(robotsPath, 'utf8');
 if (!robots.includes('sitemap-2027.xml')) fs.writeFileSync(robotsPath, robots.trimEnd() + '\nSitemap: https://sajucheop.com/sitemap-2027.xml\n');
 
 /* 허브 페이지용 슬러그·점수 */
-fs.writeFileSync(path.join(DOCS, 'js', 'ny2027-slugs.js'), '/* 2027 띠 slug·점수 — tools/build-2027.mjs 가 생성 */\nwindow.NY2027_DDI = ' + JSON.stringify(DDI.map((d) => d.slug)) + ';\nwindow.NY2027_SCORE = ' + JSON.stringify(SCORES) + ';\n');
+fs.writeFileSync(path.join(DOCS, 'js', 'ny2027-slugs.js'), '/* 2027 띠 slug·점수 — tools/build-2027.mjs 가 생성 */\nwindow.NY2027_DDI = ' + JSON.stringify(DDI.map((d) => d.slug)) + ';\nwindow.NY2027_SCORE = ' + JSON.stringify(SCORES) + ';\nwindow.NY2027_ONE = ' + JSON.stringify(DDI.map((d) => DDI_ONE[d.slug] || '')) + ';\n');   /* NY2027_ONE — 허브 '가족 2027 운세'(js/family2027.js)의 띠 한 줄 */
 /* 오늘·내일의 띠별 운세(build-ddi-daily.mjs — 매일 봇이 돌림)의 '2027년 ○띠 운세' 상자용 요약. 이 파일도 커밋한다 */
 fs.writeFileSync(path.join(ROOT_DIR, 'tools', 'ny2027-ddi.json'), JSON.stringify(DDI.map((d, b) => ({ slug: d.slug, animal: d.animal, score: SCORES[b], tail: ddiTail(d.slug), ...monthPickShort(b), years: yearsOf(b) })), null, 1) + '\n');
 warnings.forEach((w) => console.warn('경고: ' + w));
