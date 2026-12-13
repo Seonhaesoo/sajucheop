@@ -371,15 +371,28 @@
   }
 
   /* '#go=result|today' — 하위 페이지의 바로 사주 입력칸(js/quick-saju.js)이 남긴 생일로 바로 계산 */
+  /* 꿈첩 '이 꿈 꾼 오늘, 내 운세는?'은 다른 도메인이라 저장소를 같이 못 쓴다 — 생일을 '#go=today&b=YYYYMMDD&c=s|l&g=F|M&t=HHMM&from=dream' 로 싣고 온다.
+   * # 뒤는 서버로 가지 않고, 읽자마자 아래 replaceState 로 주소에서 지운다 */
+  function quickFromHash() {
+    var m = /[#&]b=(\d{4})(\d{2})(\d{2})(&|$)/.exec(location.hash);
+    if (!m) return null;
+    var p = {};
+    location.hash.slice(1).split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
+    var y = +m[1], mo = +m[2], d = +m[3], lunar = p.c === 'l', t = /^(\d{2})(\d{2})$/.exec(p.t || '');
+    if (y < 1900 || mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+    return { name: '', year: y, month: mo, day: d, hour: t ? +t[1] : 12, minute: t ? +t[2] : 0, unknownTime: !t, gender: p.g === 'M' ? 'M' : 'F',
+      applySolarTime: true, calMode: lunar ? 'lunar' : 'solar', lunar: lunar ? { y: y, m: mo, d: d, leap: false } : null, ts: Date.now(), from: String(p.from || '').slice(0, 12) };
+  }
+
   function openQuickGo(go) {
-    var q = null;
-    try { q = JSON.parse(localStorage.getItem('sajucheop.quick.v1') || 'null'); localStorage.removeItem('sajucheop.quick.v1'); } catch (e) { /* 무시 */ }
+    var q = quickFromHash();
+    try { if (!q) q = JSON.parse(localStorage.getItem('sajucheop.quick.v1') || 'null'); localStorage.removeItem('sajucheop.quick.v1'); } catch (e) { /* 무시 */ }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
     if (!q || !q.year || Date.now() - (q.ts || 0) > 30 * 60 * 1000) return false;
     fillFormFromProfile(q);
     runCompute();
     if (!state.result) return false;
-    track('quick_arrive', { go: go });
+    track('quick_arrive', { go: go, from: q.from || 'sub' });
     if (go === 'today') showView('today');
     return true;
   }
@@ -3396,8 +3409,8 @@
     location.replace('naming/');
   } else if (state.pairView) {
     showView('gunghap');
-  } else if (/^#go=(result|today)$/.test(location.hash)) {
-    if (!openQuickGo(location.hash.slice(4))) { showView('home'); renderMeToday(savedProfile); }
+  } else if (/^#go=(result|today)(&|$)/.test(location.hash)) {
+    if (!openQuickGo(location.hash.match(/^#go=(\w+)/)[1])) { showView('home'); renderMeToday(savedProfile); }
   } else if (location.hash === '#ranking') {
     openRanking();
   } else if (location.hash === '#weekly') {
