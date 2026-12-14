@@ -1,12 +1,9 @@
 {
-  "seq": 43,
-  "type": "viral",
-  "date": "2026-12-11",
-  "slug": "demo-tojeong",
-  "title": "토정비결이 미신이 아니라 수학?",
+  "seq": 44,
+  "type": "hook",
+  "date": "2026-12-14",
+  "slug": "hook-red-flags",
+  "title": "사주 보러 가서 이 말 들으면 거르세요",
   "cards": 7,
-  "en": {
-    "title": "Saju vs. BaZi vs. Western astrology",
-    "cards": 7
-  }
+  "en": null
 }
