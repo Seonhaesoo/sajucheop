@@ -80,6 +80,14 @@ jobs:
         if: steps.gate.outputs.go == '1'
         run: node tools/build-wolun.mjs
 
+      - name: 네이버 쇼핑커넥트 상품 목록 (구글 시트 → docs/js/nshop-items.json)
+        if: steps.gate.outputs.go == '1'
+        continue-on-error: true
+        env:
+          NAVER_CLIENT_ID: ${{ secrets.NAVER_CLIENT_ID }}
+          NAVER_CLIENT_SECRET: ${{ secrets.NAVER_CLIENT_SECRET }}
+        run: node tools/build-nshop.mjs
+
       - name: RSS 피드·사이트맵 색인 갱신 (네이버 서치어드바이저 등록용)
         if: steps.gate.outputs.go == '1'
         run: node tools/build-feeds.mjs
