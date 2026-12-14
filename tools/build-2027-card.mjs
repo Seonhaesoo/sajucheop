@@ -30,13 +30,13 @@ const GREET = [
 ];
 
 const faqList = [
-  ['만든 카드는 어디에 저장되나요?', '카드는 이 화면 안에서만 그려지고 서버로 보내지지 않습니다. "이미지 저장"을 누르거나 카드 그림을 길게 눌러 휴대폰에 저장하세요.'],
-  ['카톡으로 바로 보낼 수 있나요?', '휴대폰에서 "보내기"를 누르면 공유 창이 열려 카카오톡·문자로 그림을 보낼 수 있습니다. 공유 창이 안 열리는 앱에서는 그림을 저장한 뒤 보내 주세요.'],
-  ['띠 운세 한 줄은 무엇을 기준으로 하나요?', `2027년 정미년의 천간·지지와 각 띠가 맺는 합·충 관계로 본 한 해의 흐름입니다. 띠는 입춘 기준이라 1월생·2월 초생은 앞 해 띠일 수 있어요. 자세한 풀이는 띠별 2027 운세 페이지에 있습니다.`],
-  ['2027년은 왜 붉은 양의 해인가요?', '2027년은 정미(丁未)년입니다. 천간 정(丁)은 오행으로 불(火)이라 붉은색, 지지 미(未)는 양이어서 "붉은 양의 해"라고 부릅니다.'],
+  ['만든 카드는 어디에 저장되나요?', '이 화면에서만 그려지고 서버로 가지 않아요. "이미지 저장"을 누르거나 그림을 길게 눌러 저장하세요.'],
+  ['카톡으로 바로 보낼 수 있나요?', '휴대폰에서 "보내기"를 누르면 카카오톡·문자로 바로 보낼 수 있어요. 공유 창이 안 뜨면 저장한 뒤 보내 주세요.'],
+  ['띠 운세 한 줄은 어떻게 정했나요?', '2027년 정미년과 각 띠가 맞는지(합), 부딪히는지(충)를 보고 한 해 흐름을 한 줄로 줄였어요. 자세한 풀이는 띠별 2027 운세에 있어요.'],
+  ['2027년은 왜 붉은 양의 해인가요?', '2027년은 정미(丁未)년이에요. 정(丁)은 불이라 붉은색, 미(未)는 양이라서 "붉은 양의 해"라고 불러요.'],
 ];
 
-const ddiRows = DDI.map((d, b) => `<tr><td><a href="${rel}2027/ddi/${d.slug}/">${d.animal}띠</a></td><td>${SCORE[b]}점</td><td>${esc(ONE[b] || '')}</td></tr>`).join('\n');
+const ddiTiles = DDI.map((d, b) => `<a href="${rel}2027/ddi/${d.slug}/"><span class="nyc-dh"><b>${d.han} ${d.animal}띠</b><em class="${SCORE[b] >= 85 ? 'hi' : SCORE[b] < 70 ? 'lo' : ''}">${SCORE[b]}점</em></span><span class="nyc-one">${esc(ONE[b] || '')}</span></a>`).join('');
 const opts = DDI.map((d, b) => `<option value="${b}">${d.animal}띠</option>`).join('');
 
 const STYLE = `
@@ -53,9 +53,14 @@ const STYLE = `
     .nyc-share { background: #fff; color: var(--ink); border: 1px solid var(--line-soft); }
     .nyc-ex { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
     .nyc-ex button { width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--line-soft); border-radius: 12px; background: #fff; font: inherit; font-size: 14.5px; line-height: 1.5; cursor: pointer; color: var(--ink-body); }
-    .nyc-tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
-    .nyc-tbl th, .nyc-tbl td { padding: 9px 6px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; line-height: 1.55; }
-    .nyc-tbl td:first-child { white-space: nowrap; font-weight: 700; } .nyc-tbl td:nth-child(2) { white-space: nowrap; }
+    .nyc-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; }
+    .nyc-chips span { font-size: 12.5px; padding: 4px 11px; border: 1px solid var(--line-soft); border-radius: 999px; background: #fff; color: var(--ink-body); }
+    .nyc-ddi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+    .nyc-ddi a { display: block; padding: 11px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: #fff; text-decoration: none; color: var(--ink); }
+    .nyc-dh { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; margin-bottom: 4px; }
+    .nyc-dh b { font-size: 14.5px; } .nyc-dh em { font-style: normal; font-size: 12px; font-weight: 700; padding: 1px 7px; border-radius: 99px; background: #F4EEE3; color: #7A6A55; }
+    .nyc-dh em.hi { background: #E4F1E8; color: #2C6A45; } .nyc-dh em.lo { background: #FCE9E3; color: #8E3A2A; }
+    .nyc-one { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 12.5px; line-height: 1.5; color: var(--ink-body); }
     @media (max-width: 480px) { .nyc-form label { grid-template-columns: 76px 1fr; } }
   </style>`;
 
@@ -65,7 +70,8 @@ const body = `
   <article class="guide-article">
     <div class="ga-overline"><a href="${rel}2027/" style="color: inherit; text-decoration: none;">2027 정미년 운세</a> · 카드</div>
     <h1 class="ga-title">2027 신년 인사 카드 만들기</h1>
-    <p class="ga-lead">받는 분 띠를 고르고 인사말을 적으면 <strong>새해 카드 그림</strong>이 바로 만들어져요. 그 띠의 2027년 운세 한 줄도 함께 넣을 수 있어요. 카드는 이 화면에서만 그려지고 어디에도 저장되지 않습니다.</p>
+    <p class="ga-lead">받는 분 띠를 고르고 인사말만 적으세요. 그 띠의 2027년 운세 한 줄이 들어간 새해 카드가 바로 나와요.</p>
+    <p class="nyc-chips"><span>🐑 <b>띠별 운세 한 줄</b></span><span>💬 <b>카톡으로 보내기</b></span><span>🔒 서버에 안 남아요</span></p>
 
     <div class="ga-body">
     <form id="nyc-form" class="nyc-form" autocomplete="off">
@@ -85,11 +91,9 @@ const body = `
     <p class="form-microcopy">위 인사말을 누르면 인사말 칸에 들어가요. 44자까지 쓸 수 있어요.</p>
 
     <h2>띠별 2027년 한 줄 운세</h2>
-    <p>카드에 들어가는 한 줄이에요. 띠 이름을 누르면 월별 흐름과 좋은 달·조심할 달까지 볼 수 있어요.</p>
-    <div style="overflow-x:auto"><table class="nyc-tbl"><thead><tr><th>띠</th><th>점수</th><th>2027년 한 줄</th></tr></thead><tbody>
-${ddiRows}
-    </tbody></table></div>
-    <p class="callout">띠는 입춘(2월 4일 무렵) 기준이라, 1월생·2월 초생은 앞 해 띠일 수 있어요. 생년월일로 정확히 보려면 <a href="${rel}">사주첩 첫 화면</a>에서 내 사주로 2027년을 보세요.</p>
+    <p>카드에 들어가는 한 줄이에요. 누르면 월별 흐름까지 볼 수 있어요.</p>
+    <div class="nyc-ddi">${ddiTiles}</div>
+    <p class="form-microcopy">띠는 입춘(2월 4일쯤)에 바뀌어요. 1월생·2월 초생은 앞 해 띠일 수 있어요.</p>
 
     <h2>자주 묻는 질문</h2>
     ${faqList.map(([q, a]) => `<h3>${esc(q)}</h3>\n    <p>${esc(a)}</p>`).join('\n    ')}
