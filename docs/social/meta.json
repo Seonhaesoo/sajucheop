@@ -1,9 +1,12 @@
 {
-  "seq": 44,
-  "type": "hook",
-  "date": "2026-12-14",
-  "slug": "hook-red-flags",
-  "title": "사주 보러 가서 이 말 들으면 거르세요",
+  "seq": 45,
+  "type": "edu",
+  "date": "2026-12-16",
+  "slug": "ohaeng-missing",
+  "title": "\"너 사주에 물이 없대\" 그 말의 진짜 뜻",
   "cards": 7,
-  "en": null
+  "en": {
+    "title": "\"You have no Water.\" What that means",
+    "cards": 7
+  }
 }
