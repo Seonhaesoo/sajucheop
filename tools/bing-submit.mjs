@@ -9,7 +9,7 @@ import fs from 'node:fs';
 const KEY = (process.env.BING_API_KEY || '').trim();
 const DRY = process.argv.includes('--dry');
 const API = 'https://ssl.bing.com/webmaster/api.svc/json';
-const SITES = ['https://sajucheop.com/', 'https://dream.sajucheop.com/', 'http://saengil.sajucheop.com/', 'https://donpyo.com/', 'https://bodyzip.com/'];
+const SITES = ['https://sajucheop.com/', 'https://dream.sajucheop.com/', 'https://saengil.sajucheop.com/', 'https://donpyo.com/', 'https://bodyzip.com/'];
 const PER_DAY = 100;
 
 const get = async (u) => { try { const r = await fetch(u, { headers: { 'user-agent': 'sajucheop-bing-submit' } }); return r.ok ? await r.text() : ''; } catch (e) { return ''; } };

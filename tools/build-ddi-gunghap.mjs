@@ -11,7 +11,7 @@ const { M } = loadEngine();
 
 const SITE = 'https://sajucheop.com';
 const DOCS = path.join(ROOT_DIR, 'docs');
-const SAENGIL = 'http://saengil.sajucheop.com';
+const SAENGIL = 'https://saengil.sajucheop.com';
 const PUBLISHED = '2026-09-08';
 const MODIFIED_TXT = '2026-10-03';   /* 본문 문장 다듬기(번역투) — dateModified·사이트맵 lastmod */
 const MODIFIED_DDI = '2026-10-03';   /* 띠별 12장 — 제목을 검색어 그대로(질문+답), 한눈에 상자, 자주 묻는 질문 */

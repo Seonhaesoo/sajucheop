@@ -12,7 +12,7 @@
 
 개인정보: 입력한 생년월일시는 서버로 보내지 않고 기기의 브라우저 안에서만 계산한다. 궁합 공유 링크의 정보는 주소 끝(#) 조각에만 담겨 서버에 남지 않는다. 방문 통계는 Google 애널리틱스, 운영비는 Google 애드센스 광고.
 
-자매 사이트: 꿈첩 https://dream.sajucheop.com (상황별 꿈해몽 사전) · 생일첩 http://saengil.sajucheop.com (날짜별 생일·나이·띠·음력) · 타로첩 https://tarot.sajucheop.com
+자매 사이트: 꿈첩 https://dream.sajucheop.com (상황별 꿈해몽 사전) · 생일첩 https://saengil.sajucheop.com (날짜별 생일·나이·띠·음력) · 타로첩 https://tarot.sajucheop.com
 
 ## 2. 계산 방법 (코드 기준)
 

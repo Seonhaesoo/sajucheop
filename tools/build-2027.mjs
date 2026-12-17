@@ -28,7 +28,7 @@ const MODIFIED_DDI_INDEX = '2026-11-16';   /* 인덱스 /2027/ddi/ 만 — 점�
 const MODIFIED_ILJU = '2026-10-03';   /* 일주 60장 본문(ilju-data) 문장 다듬기 2026-10-03 */   /* 일주 60장은 본문이 그대로라 수정일도 그대로(사이트맵 lastmod 같음) */
 const Y = YEAR.y, YS = YEAR.stem, YB = YEAR.branch; /* 丁=3, 未=7 */
 const BIRTH_FROM = 1945, BIRTH_TO = 2010;
-const SAENGIL = 'http://saengil.sajucheop.com';
+const SAENGIL = 'https://saengil.sajucheop.com';
 
 /* ---------- 지지 관계표 (ddi-data.mjs 와 같은 값) ---------- */
 const YUKHAP = { 0: 1, 1: 0, 2: 11, 11: 2, 3: 10, 10: 3, 4: 9, 9: 4, 5: 8, 8: 5, 6: 7, 7: 6 };

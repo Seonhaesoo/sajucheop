@@ -15,7 +15,7 @@ const WOLUN = makeWolun({ M, I });
 const wolunUrl = (day) => { const [wy, wm] = WOLUN.currentSolarMonth(day); return { url: `wolun/${monthKey(wy, wm)}/`, m: wm }; };
 const SITE = 'https://sajucheop.com';
 const DOCS = path.join(ROOT_DIR, 'docs');
-const SAENGIL = 'http://saengil.sajucheop.com';
+const SAENGIL = 'https://saengil.sajucheop.com';
 const WD = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
 const WD_SHORT = ['일', '월', '화', '수', '목', '금', '토'];
 /* 카드용 등급 — 점수 구간 */

@@ -71,7 +71,7 @@ function aboutPage() {
 
       <h2>함께 운영하는 사이트</h2>
       <ul>
-        <li><a href="http://saengil.sajucheop.com/">생일 사전</a>: 1940년부터 오늘까지 날짜별 생일·나이·띠·음력</li>
+        <li><a href="https://saengil.sajucheop.com/">생일 사전</a>: 1940년부터 오늘까지 날짜별 생일·나이·띠·음력</li>
         <li><a href="https://dream.sajucheop.com/">꿈해몽</a>: 상징과 상황별 꿈 풀이</li>
         <li><a href="https://tarot.sajucheop.com/">타로</a>: 78장 카드의 뜻과 뽑기</li>
       </ul>
