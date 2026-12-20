@@ -23,7 +23,9 @@
     f.setAttribute('data-ready', '1');
     var p = saved();
     var lunar = !!(p && p.calMode === 'lunar' && p.lunar);
-    var y = p ? (lunar ? p.lunar.y : p.year) : 1990, m = p ? (lunar ? p.lunar.m : p.month) : 1, d = p ? (lunar ? p.lunar.d : p.day) : 1;
+    /* 2026-12-20 저장된 생일이 없으면 주소의 출생연도(/2027/ddi/horse/1978/ 등)를 먼저 골라 둔다 — 그 해 태어난 사람이 대부분 */
+    var py = /\/((?:19|20)\d\d)\/?$/.exec(location.pathname), pageY = py && +py[1] >= 1930 && +py[1] <= new Date().getFullYear() - 1 ? +py[1] : 0;
+    var y = p ? (lunar ? p.lunar.y : p.year) : (pageY || 1990), m = p ? (lunar ? p.lunar.m : p.month) : 1, d = p ? (lunar ? p.lunar.d : p.day) : 1;
     var thisYear = new Date().getFullYear();
     var years = []; for (var i = thisYear; i >= 1930; i--) years.push([i, i + '년']);
     opts(f.elements.y, years, y);

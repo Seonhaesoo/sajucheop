@@ -565,7 +565,7 @@ DDI.forEach((d, b) => {
     <div class="ga-overline"><a href="${rel2}2027/" style="color: inherit; text-decoration: none;">2027 정미년 운세</a> · <a href="${rel2}2027/ddi/${d.slug}/" style="color: inherit; text-decoration: none;">${d.animal}띠</a> · ${y}년생</div>
     ${hero('2 0 2 7 · 丁未年', `${st.han}${br.han}`, `${y}년생 ${COLOR[g.s]} ${d.animal}띠 — ${ganjiKor}년생 · ${d.animal}띠 ${score}점`, `<span class="ny-tag">세는나이 ${age}세</span>` + relBadge(d.rel) + (d.samjae ? `<span class="ny-tag warn">${d.samjae}</span>` : ''))}
     <h1 class="ga-title">${yy}년생 ${d.animal}띠 2027년 운세 —<br>${S.plain}</h1>
-    <div class="ny-meta"><span>연주 <b>${ganjiKor}(${st.han}${br.han})</b></span><span>연간 <b>${st.kor}${st.el}</b></span><span>2027년 <b>세는나이 ${age}세 · 만 ${age - 2}~${age - 1}세</b></span><span>띠 관계 <b>${R.label} · ${score}점</b></span></div>
+    <div class="ny-meta"><span>연주 <b>${ganjiKor}(${st.han}${br.han})</b></span><span>연간 <b>${st.kor}${st.el}</b></span><span>2027년 <b>세는나이 ${age}세 · 만 ${age - 2}~${age - 1}세</b></span><span>띠 관계 <b>${R.label} · ${score}점</b></span><span class="ny-good">좋은 달 <b>${ms.good}</b></span><span>조심할 달 <b>${ms.bad}</b></span></div>
     <p class="ga-meta">사주첩 · 2027 신년운세 · ${d.animal}띠 ${y}년생</p>
     <p class="ga-lead">${y}년에 태어난 ${d.animal}띠는 연주가 ${ganjiKor}(${st.han}${br.han}), 오행 색으로는 ${COLOR[g.s]} ${d.animal}입니다. ${josa(`태어난 해의 천간 ${st.kor}${st.el}(${st.han})이`)} 2027년의 정화(丁火)를 어떻게 맞느냐에 따라 같은 띠라도 이 해가 달라집니다.</p>
 

@@ -286,9 +286,18 @@ function sylPage(g) {
     <div class="ga-body">
       <h2>'${g.s}' 한자 ${n}자</h2>
       ${filt}
-      <ul class="hj-list">
+      <ul class="hj-list" data-s="${g.s}" data-rel="${rel}">
         ${rows}
       </ul>
+      <script>/* 2026-12-20 한자를 누르면 그 한자로 이름 풀이(/naming/pulyi/#s=&n=&nh=) — 글 영역 비교(contentKey)에서 빠지도록 안내·스타일도 스크립트로 */
+(function(){var L=document.querySelector('.hj-list');if(!L)return;var S=L.getAttribute('data-s')||'',R=L.getAttribute('data-rel')||'/';
+var st=document.createElement('style');st.textContent='.hj-list li{cursor:pointer}.hj-tip{margin:0 0 4px!important;font-size:12.5px!important;color:var(--muted)!important}.hj-try{grid-column:1/-1;margin:8px 0 2px;padding:12px;border-radius:12px;background:#FBF3E6;border:1px solid #E8D5B5;cursor:default}.hj-try p{margin:0 0 8px!important;font-size:14px!important;font-weight:600;color:var(--ink)!important}.hj-try .r{display:grid;grid-template-columns:56px 1fr auto;gap:6px}.hj-try input{min-width:0;min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:9px;font:16px inherit;background:#fff}.hj-try button{min-height:42px;padding:0 14px;border:0;border-radius:9px;background:#2A2420;color:#F3EDE0;font-weight:700;font-size:14px;cursor:pointer}.hj-try small{display:block;margin-top:6px;font-size:12px;color:var(--faint)}';document.head.appendChild(st);
+var tip=document.createElement('p');tip.className='hj-tip';tip.textContent='한자를 누르면 그 한자로 이름 풀이를 바로 볼 수 있어요.';L.parentNode.insertBefore(tip,L);
+var f=document.createElement('form');f.className='hj-try';f.setAttribute('novalidate','');f.innerHTML='<p></p><div class="r"><input name="s" maxlength="1" placeholder="성" aria-label="성"><input name="n" maxlength="2" placeholder="이름 2자" aria-label="이름"><button type="submit">이름 풀이</button></div><small></small>';
+var jb=function(w){var c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172?c%28:0},ro=function(w){var b=jb(w);return b&&b!==8?'으로':'로'},iga=function(w){return jb(w)?'이':'가'};var ev=function(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(x){}};
+L.addEventListener('click',function(e){if(e.target.closest('.hj-try'))return;var li=e.target.closest('li');if(!li)return;var h=li.id.slice(2),rd=(li.querySelector('b').textContent||'').trim();f.h=h;f.rd=rd.slice(-1);f.querySelector('p').textContent=h+'('+rd+')'+ro(rd)+' 이름 풀어 보기';f.querySelector('small').textContent="'"+S+"'"+iga(S)+" 들어간 이름을 적으면 획수·음양·81수리로 풀어 드려요.";if(f.parentNode!==li){li.appendChild(f);ev('hanja_try',{h:h})}f.elements.s.focus()});
+f.addEventListener('submit',function(e){e.preventDefault();var s=f.elements.s.value.trim(),n=f.elements.n.value.trim(),sm=f.querySelector('small');if(!/^[가-힣]$/.test(s)||!/^[가-힣]{1,2}$/.test(n)){sm.textContent='성 1자와 이름 1~2자를 한글로 적어 주세요.';return}var i=n.indexOf(S);if(i<0)i=n.indexOf(f.rd);if(i<0){sm.textContent="이름에 '"+S+"'"+iga(S)+" 들어가야 이 한자를 넣을 수 있어요.";return}var nh=n.length===1?f.h:(i===0?f.h+',':','+f.h);ev('hanja_try_go',{h:f.h});location.href=R+'naming/pulyi/#s='+encodeURIComponent(s)+'&n='+encodeURIComponent(n)+'&nh='+encodeURIComponent(nh)});
+})();</script>
       ${filt ? `<script>(function(){var f=document.querySelector('.hj-f');if(!f)return;var li=document.querySelectorAll('.hj-list li');f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-el');[].forEach.call(f.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});[].forEach.call(li,function(l){l.hidden=!!v&&l.getAttribute('data-el')!==v;});});})();</script>` : ''}
       <a class="hj-go" href="${rel}naming/">내 사주에 맞는 오행으로 이름 짓기 →</a>
       <div class="hj-meta"><span>발음오행 <b>${soundEl}(${EL_HAN[soundEl]})</b></span><span>자리 <b>${POS_KO[g.pos]}</b></span><span>느낌 <b>${G_KO[g.g]}</b></span><span>한자 <b>${n}자</b></span><span>교육용 기초한자 <b>${edu.length}자</b></span></div>
