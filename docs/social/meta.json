@@ -1,12 +1,9 @@
 {
-  "seq": 46,
-  "type": "viral",
-  "date": "2026-12-18",
-  "slug": "demo-manse",
-  "title": "만세력이 이렇게 예뻐도 되나요",
+  "seq": 47,
+  "type": "hook",
+  "date": "2026-12-21",
+  "slug": "hook-love-style",
+  "title": "일간별 연애 스타일, 내 얘기 맞음?",
   "cards": 7,
-  "en": {
-    "title": "The 24 solar terms behind your chart",
-    "cards": 7
-  }
+  "en": null
 }
