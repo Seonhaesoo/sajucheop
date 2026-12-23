@@ -1,9 +1,12 @@
 {
-  "seq": 47,
-  "type": "hook",
-  "date": "2026-12-21",
-  "slug": "hook-love-style",
-  "title": "일간별 연애 스타일, 내 얘기 맞음?",
+  "seq": 48,
+  "type": "edu",
+  "date": "2026-12-23",
+  "slug": "ilgan-intro",
+  "title": "내 사주의 주인공은 따로 있습니다",
   "cards": 7,
-  "en": null
+  "en": {
+    "title": "Your chart has one main character",
+    "cards": 7
+  }
 }
