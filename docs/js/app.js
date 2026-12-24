@@ -415,8 +415,13 @@
     try { if (!q) q = JSON.parse(localStorage.getItem('sajucheop.quick.v1') || 'null'); localStorage.removeItem('sajucheop.quick.v1'); } catch (e) { /* 무시 */ }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
     if (!q || !q.year || Date.now() - (q.ts || 0) > 30 * 60 * 1000) return false;
+    /* 2026-12-24 생일첩·꿈첩에서 온 생일은 남의 생일일 수 있다 — 저장된 내 사주가 있으면 덮지 않고 보기만 하고, 입력 폼도 내 정보로 되돌린다 */
+    var mine = q.from ? (bookSelf() || loadProfile()) : null;
     fillFormFromProfile(q);
+    state.quietCompute = !!mine;
     runCompute();
+    state.quietCompute = false;
+    if (mine) fillFormFromProfile(mine);
     if (!state.result) return false;
     track('quick_arrive', { go: go, from: q.from || 'sub' });
     if (go === 'today') showView('today');

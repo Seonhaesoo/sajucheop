@@ -126,7 +126,7 @@ function ddiPage(day, a, kind) {
   <article class="guide-article">
     <div class="ga-overline"><a href="${rel}${kind}/ddi/" style="color: inherit; text-decoration: none;">${label}의 띠별 운세</a> · <a href="${rel}day/${iso(day.y, day.m, day.d)}/" style="color: inherit; text-decoration: none;">${day.m}월 ${day.d}일 일진</a></div>
     <h1 class="ga-title">${label}의 ${D.animal}띠 운세 —<br>${day.m}월 ${day.d}일 ${WD[day.w]}</h1>
-    <p class="ga-meta">일진 ${day.g.kor}(${day.g.han})일 · ${day.lun ? `음력 ${day.lun.leap ? '윤' : ''}${day.lun.m}월 ${day.lun.d}일` : ''}${day.lun && day.lun.son ? ' · <b style="color: var(--seal);">손없는날</b>' : ''} · 매일 자정 갱신</p>
+    <p class="ga-meta">일진 ${day.g.kor}(${day.g.han})일 · ${day.lun ? `음력 ${day.lun.leap ? '윤' : ''}${day.lun.m}월 ${day.lun.d}일` : ''}${day.lun && day.lun.son ? ' · <b style="color: var(--seal);">손없는날</b>' : ''} · 매일 아침 갱신</p>
     <div class="td-hero">
       <div class="td-over">${D.animal}띠 · ${label}</div>
       <div class="td-han">${D.han} · ${day.g.han}</div>
@@ -201,13 +201,13 @@ function indexPage(day, kind, items) {
   const ny = NY2027.slice().sort((x, y) => y.score - x.score);
   const dn = I.daysFromCivil(day.y, day.m, day.d), dream = DREAMS[((dn % DREAMS.length) + DREAMS.length) % DREAMS.length];
   const title = `${label}의 띠별 운세 — ${day.m}월 ${day.d}일 12띠 점수와 한 줄 흐름`;
-  const desc = `${dateTxt} ${label}의 띠별 운세. 일진 ${day.g.kor}(${day.g.han})일 기준으로 쥐띠부터 돼지띠까지 12띠 점수, 총운·재물·애정·일·건강, 출생연도별 한 줄. 매일 자정 갱신.`;
+  const desc = `${dateTxt} ${label}의 띠별 운세. 일진 ${day.g.kor}(${day.g.han})일 기준으로 쥐띠부터 돼지띠까지 12띠 점수, 총운·재물·애정·일·건강, 출생연도별 한 줄. 매일 아침 갱신.`;
   const rows = sorted.map((it) => `<tr><td><a href="${rel}${kind}/ddi/${DDI[it.i].slug}/">${DDI[it.i].animal}띠</a></td><td class="sc">${it.score}점</td><td>${it.one}</td><td>${it.rels.map((r) => REL[r].label).join('·') || '무난'}</td></tr>`).join('\n        ');
   const body = `
   <article class="guide-article">
     <div class="ga-overline">${label}의 띠별 운세</div>
     <h1 class="ga-title">${label}의 띠별 운세 —<br>${day.m}월 ${day.d}일 ${WD[day.w]}</h1>
-    <p class="ga-meta">일진 ${day.g.kor}(${day.g.han})일 · ${day.st.kor}${day.st.el}의 기운 · 매일 자정 갱신</p>
+    <p class="ga-meta">일진 ${day.g.kor}(${day.g.han})일 · ${day.st.kor}${day.st.el}의 기운 · 매일 아침 갱신</p>
     <p class="ga-lead">${label}의 일진은 ${day.g.kor}(${day.g.han})일입니다. ${josa(`지지 ${day.br.kor}(${day.br.han})와`)} 내 띠의 지지가 합인지 충인지, 천간 ${day.st.kor}(${day.st.han})의 오행이 내 띠에게 무엇으로 드는지로 열두 띠의 하루를 읽습니다. 가장 순한 띠는 <b>${DDI[sorted[0].i].animal}띠</b>(${sorted[0].score}점), 한 템포 쉬어 갈 띠는 <b>${DDI[sorted[11].i].animal}띠</b>(${sorted[11].score}점)입니다.</p>
     <div class="push-box" data-push><p class="push-text"><b>🔔 매일 내가 정한 시간에 내 띠 운세를 알림으로 받기</b></p></div>
     <div class="ga-body">

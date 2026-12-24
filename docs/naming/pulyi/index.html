@@ -441,6 +441,19 @@
     var pickIn = function (box, want) { if (!want) return; var hit = null; Array.prototype.forEach.call(box.querySelectorAll('button.np-chip'), function (b) { if (b.querySelector('b').textContent === want) hit = b; }); if (hit) hit.click(); else if (/^\d+$/.test(want)) { var inp = box.querySelector('.manual input'); if (inp) { inp.value = want; inp.dispatchEvent(new Event('input')); } } };
     pickIn($('#np-sur-pick'), p.sh);
     (p.nh || '').split(',').forEach(function (w, i) { pickIn($('#np-c' + i), w); });
+    /* 2026-12-24 한자 목록에서 온 주소(sh 없음) — 후보가 하나뿐이면 골라 두고, 남은 글자나 결과가 바로 보이게 내려간다 */
+    if (!p.sh) {
+      var need = null;
+      [$('#np-sur-pick'), $('#np-c0'), $('#np-c1')].forEach(function (bx, i) {
+        if (i > p.n.slice(0, 2).length || (i ? picked.c[i - 1] : picked.sur)) return;
+        var bs = bx.querySelectorAll('button.np-chip');
+        if (bs.length === 1) bs[0].click(); else if (!need) need = bx;
+      });
+      run(true);
+      if (need) msg('한자를 고르고 이름 풀이를 누르세요.');
+      setTimeout(function () { (need || $('#np-out')).scrollIntoView({ block: need ? 'center' : 'start' }); }, 60);
+      return;
+    }
     run(true);
   })();
 })();
