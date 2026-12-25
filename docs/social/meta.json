@@ -1,12 +1,12 @@
 {
-  "seq": 48,
-  "type": "edu",
-  "date": "2026-12-23",
-  "slug": "ilgan-intro",
-  "title": "내 사주의 주인공은 따로 있습니다",
+  "seq": 49,
+  "type": "viral",
+  "date": "2026-12-25",
+  "slug": "demo-lunar",
+  "title": "엄마 음력 생신, 올해도 까먹을 뻔",
   "cards": 7,
   "en": {
-    "title": "Your chart has one main character",
+    "title": "Yin or Yang? How your nature moves",
     "cards": 7
   }
 }
