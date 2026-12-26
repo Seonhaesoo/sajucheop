@@ -5,6 +5,7 @@
  *    링크      쇼핑커넥트에서 복사한 링크(naver.me/… 등 네이버 주소만 받는다)   — 필수
  *    상품 이름  사이트에 보일 이름                                             — 필수(없으면 그 줄은 뺀다)
  *    분류      선물 / 출산 / 태교 … 페이지의 data-nshop 값과 같으면 그 페이지에 먼저 나온다. 비우면 어디든
+ *    할인율·가격날짜  확장이 상품 페이지에서 읽은 값. 가격은 읽은 날에서 7일까지만 보인다
  *    사진·가격  비워 두면 네이버 쇼핑 검색 API로 채운다(NAVER_CLIENT_ID / NAVER_CLIENT_SECRET 있을 때)
  *    메모      무시
  *  스마트스토어 상품 페이지는 자동 접속을 막아서(429) 열지 않는다. naver.me 는 넘겨주는 주소(Location)만 본다.
@@ -49,7 +50,7 @@ async function productNo(u) {   /* naver.me 가 넘겨주는 주소에서 상품
   try {
     const r = await fetch(u, { method: 'HEAD', redirect: 'manual' });
     const loc = r.headers.get('location') || '';
-    const m = loc.match(/products\/(\d+)/) || decodeURIComponent(loc).match(/products\/(\d+)/);
+    const m = decodeURIComponent(loc).match(/(?:products\/|channelProductNo=)(\d+)/);
     return m ? m[1] : '';
   } catch { return ''; }
 }
@@ -60,7 +61,7 @@ async function search(name, no) {
     const r = await fetch('https://openapi.naver.com/v1/search/shop.json?display=10&query=' + encodeURIComponent(name), { headers: { 'X-Naver-Client-Id': ID, 'X-Naver-Client-Secret': SECRET } });
     if (!r.ok) { console.log('검색 API', r.status); return null; }
     const j = await r.json(); const L = j.items || [];
-    const hit = (no && L.find((x) => String(x.link).includes(no) || String(x.productId) === no)) || L[0];
+    const hit = no && L.find((x) => String(x.link).includes(no) || String(x.productId) === no);   /* 번호가 같은 상품만 — 비슷한 이름의 다른 상품 가격을 쓰지 않게 */
     return hit ? { img: hit.image, p: num(hit.lprice) } : null;
   } catch { return null; }
 }
@@ -80,7 +81,7 @@ async function main() {
   const rows = parseCsv(csv); if (!rows.length) { console.log('nshop: 빈 시트'); return; }
   const head = rows[0].map((h) => h.replace(/\s/g, ''));
   const col = (...names) => head.findIndex((h) => names.some((n) => h.includes(n)));
-  const cL = col('링크', 'link', 'url'), cN = col('이름', '상품', 'name'), cC = col('분류', 'cat'), cI = col('사진', '이미지', 'img', 'image'), cP = col('가격', 'price');
+  const cL = col('링크', 'link', 'url'), cN = col('이름', '상품', 'name'), cC = col('분류', 'cat'), cI = col('사진', '이미지', 'img', 'image'), cP = head.findIndex((h) => h === '가격' || h === 'price'), cR = col('할인율'), cD = col('가격날짜');
   if (cL < 0) { console.log('nshop: "링크" 칸이 없음'); return; }
   const items = [], seen = new Set(), today = new Date().toISOString().slice(0, 10);
   for (const r of rows.slice(1)) {
@@ -92,17 +93,17 @@ async function main() {
     const prev = oldBy.get(u) || {};
     const it = { u, n, c: clean(cC >= 0 ? r[cC] : '', 10) };
     let img = cI >= 0 && okImg(r[cI]) ? r[cI] : '';
-    let p = cP >= 0 ? num(r[cP]) : 0;
-    if ((!img || !p) && ID) {   /* API 있으면 매일 가격·사진을 새로 */
+    let p = cP >= 0 ? num(r[cP]) : 0, rate = cR >= 0 ? num(r[cR]) : 0, pd = cD >= 0 && /^\d{4}-\d\d-\d\d$/.test(r[cD]) ? r[cD] : '';
+    if (rate > 95) rate = 0;
+    if (ID) {   /* API 있으면 매일 가격·사진을 새로 */
       const no = prev.no || (await productNo(u));
       const s = await search(n, no);
-      if (s) { if (!img && okImg(s.img)) img = s.img; if (!p) p = s.p; }
+      if (s) { if (!img && okImg(s.img)) img = s.img; if (s.p) { if (s.p !== p) rate = 0; p = s.p; pd = today; } }
       if (no) it.no = no;
     }
     if (!img && prev.n === n) img = prev.img || '';
-    if (!p && prev.n === n && !ID) p = prev.p || 0;
     if (img) it.img = img;
-    if (p) it.p = p;
+    if (p) { it.p = p; if (rate) it.r = rate; if (pd) it.pd = pd; }
     items.push(it);
     if (items.length >= MAX) break;
   }
