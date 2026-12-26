@@ -53,7 +53,7 @@
     if (!L.length) return;
     css(); box.textContent = ''; box.classList.add('nshop');
     var h = el('p', 'nshop-h'); h.appendChild(el('span', 'nshop-ad', '광고')); h.appendChild(document.createTextNode('네이버 쇼핑 추천 상품')); box.appendChild(h);
-    var g = el('div', 'nshop-g'), day = '';
+    var g = el('div', 'nshop-g');
     L.forEach(function (x) {
       var a = el('a', 'nshop-i'); a.href = x.u; a.target = '_blank'; a.rel = 'sponsored nofollow noopener';
       var im = el('div', 'nshop-im');
@@ -62,13 +62,12 @@
       if (fresh(x)) {
         var pr = el('div', 'nshop-p'); if (x.r > 0) pr.appendChild(el('span', 'nshop-r', x.r + '%'));
         pr.appendChild(document.createTextNode(' ')); pr.appendChild(el('span', '', Number(x.p).toLocaleString('ko-KR') + '원')); t.appendChild(pr);
-        if (!day || x.pd < day) day = x.pd;
       }
       a.appendChild(im); a.appendChild(t);
       a.addEventListener('click', function () { track('nshop_click', { item_name: x.n, item_category: x.c || '', where: where }); });
       g.appendChild(a);
     });
-    box.appendChild(g); box.appendChild(el('p', 'nshop-note', NOTE + (day ? ' 가격은 ' + (+day.slice(5, 7)) + '월 ' + (+day.slice(8, 10)) + '일 기준이라 달라질 수 있어요.' : ''))); box.hidden = false;
+    box.appendChild(g); box.appendChild(el('p', 'nshop-note', NOTE)); box.hidden = false;
     track('nshop_view', { item_category: cat, where: where });
   }
   fetch(SRC).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
