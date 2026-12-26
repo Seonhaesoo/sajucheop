@@ -23,7 +23,7 @@
   function css() {
     if (document.getElementById('nshop-css')) return;
     var s = document.createElement('style'); s.id = 'nshop-css';
-    s.textContent = '.nshop{margin:28px 0;padding:14px;border:1px solid #E7E1D6;border-radius:14px;background:#FBF9F5}' +
+    s.textContent = '.nshop{box-sizing:border-box;max-width:720px;margin:28px auto;padding:14px;border:1px solid #E7E1D6;border-radius:14px;background:#FBF9F5}' +
       '.nshop .nshop-h{margin:0 0 10px;font-size:14px;font-weight:700;color:#3A332B;display:flex;align-items:center;gap:6px}' +
       '.nshop-ad{font-size:11px;font-weight:700;color:#03A94D;border:1px solid #9BDDB6;background:#EEF9F2;border-radius:5px;padding:1px 6px}' +
       '.nshop-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
