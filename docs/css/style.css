@@ -944,6 +944,7 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
   font-weight: 600;
   margin: 22px 0 8px;
 }
+.ga-body p, .ga-body li { overflow-wrap: anywhere; }   /* 1·3·5·6… 처럼 띄어쓰기 없는 긴 줄이 화면 밖으로 나가던 것 (2026-12-26) */
 .ga-body p {
   font-size: 14.5px;
   line-height: 1.85;

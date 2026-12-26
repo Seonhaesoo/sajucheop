@@ -64,6 +64,7 @@ const STYLE = `<style>
     .kn-more { margin-top: 12px; font: inherit; font-weight: 700; font-size: 13px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); cursor: pointer; }
     #kn-count { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
     .el-목 { background: var(--el-mok); } .el-화 { background: var(--el-hwa); } .el-토 { background: var(--el-to); } .el-금 { background: var(--el-geum); } .el-수 { background: var(--el-su); }
+    @media (max-width: 340px) { .kn-table th, .kn-table td { padding-left: 3px !important; padding-right: 3px !important; overflow-wrap: anywhere; } }
     .kn-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
     .kn-table th, .kn-table td { padding: 7px 6px; border-bottom: 1px solid var(--line-soft); text-align: left; vertical-align: top; }
     .kn-table th { font-size: 12px; color: var(--muted); font-weight: 500; }
