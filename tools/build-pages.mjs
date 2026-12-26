@@ -561,11 +561,15 @@ function buildTermIndex() {
   const title = '24절기 날짜와 시각 — 절기 뜻·순서·풍습, 사주의 달이 바뀌는 순간';
   const desc = `${Y0}년·${Y1}년 24절기의 정확한 시각(KST)과 스물네 절기의 뜻·순서·대략 날짜를 한 표로. 입춘·경칩·청명 등 열두 절이 드는 시각마다 사주의 월주가 바뀌고, 절기마다 풍습과 먹는 음식이 이어집니다.`;
   const ORDER24 = ['소한', '대한', '입춘', '우수', '경칩', '춘분', '청명', '곡우', '입하', '소만', '망종', '하지', '소서', '대서', '입추', '처서', '백로', '추분', '한로', '상강', '입동', '소설', '대설', '동지'];
-  const SEASON = (i) => (i < 2 ? '겨울' : i < 8 ? '봄' : i < 14 ? '여름' : i < 20 ? '가을' : '겨울');
   const cur = yearTerms(Y0);
+  /* 다음 절기 카드와 철마다 여섯 칸 (2026-12-26). 카드는 방문한 날 기준으로 브라우저가 다시 고른다 */
+  const YF = today.m === 12 ? Y1 : Y0, tileTerms = yearTerms(YF), now = `${today.y}-${pad(today.m)}-${pad(today.d)}`;
+  const ahead = [Y0, Y1].flatMap((y) => yearTerms(y).map((t) => ({ y, n: t.name, d: `${t.y}-${pad(t.m)}-${pad(t.d)}`, t: `${pad(t.hh)}:${pad(t.mm)}`, u: `${rel}jeolgi/${t.y}/${t.slug}/` }))).filter((t) => t.d >= now).sort((a, b) => (a.d < b.d ? -1 : 1));
+  const nx = ahead[0], WDAY = (d) => '일월화수목금토'[new Date(d + 'T00:00:00Z').getUTCDay()];
+  const tiles = [['봄', 2, 8, 'sp'], ['여름', 8, 14, 'su'], ['가을', 14, 20, 'fa'], ['겨울', 20, 26, 'wi']].map(([w, a, b, k]) => `<div class="jt jt-${k}"><b>${w}</b><div>${ORDER24.concat(ORDER24.slice(0, 2)).slice(a, b).map((name) => { const t = tileTerms.find((x) => x.name === name); return `<a href="${rel}jeolgi/${t.y}/${t.slug}/">${name}<small>${t.m}월 ${t.d}일</small></a>`; }).join('')}</div></div>`).join('\n      ');
   const termRows = ORDER24.map((name, i) => {
     const t = TERMS.find((x) => x.name === name), c = cur.find((x) => x.slug === t.slug);
-    return `<tr><td><b><a href="${rel}jeolgi/${c.y}/${t.slug}/">${t.name}</a></b> <span class="dp-han term">${t.han}</span></td><td>${SEASON(i)}</td><td>${t.kind === '절' ? '<span class="son">절</span>' : '중기'}</td><td>${t.approx[0]}월 ${t.approx[1]}일쯤</td><td>${t.desc.split(/(?<=[.다요])\s/)[0]}</td></tr>`;
+    return `<tr><td><b><a href="${rel}jeolgi/${c.y}/${t.slug}/">${t.name}</a></b> <span class="dp-han term">${t.han}</span></td><td>${t.kind === '절' ? '<span class="son">절</span>' : '중기'}</td><td>${t.desc.split(/(?<=[.다요])\s/)[0]}</td></tr>`;
   }).join('\n        ');
   const faq = [
     ['24절기는 어떻게 정해지나요?', '태양이 하늘을 도는 길(황도)을 15도씩 스물네 칸으로 나누고, 태양이 각 칸에 들어서는 순간을 절기로 삼습니다. 그래서 절기는 양력 날짜와 거의 맞고, 해마다 하루쯤만 앞뒤로 움직입니다. 음력과는 관계가 없습니다.'],
@@ -576,17 +580,30 @@ function buildTermIndex() {
   const body = `
   <article class="guide-article">
     <div class="ga-overline">절기</div>
-    <h1 class="ga-title">24절기 —<br>날짜와 시각</h1>
-    <p class="ga-meta">${termSource(yearTerms(Y0).concat(yearTerms(Y1)))} · 한국 시간</p>
-    <p class="ga-lead">사주는 음력도 양력도 아닌 절기력을 씁니다. 열두 절(節)이 드는 시각에 월주가 바뀌고, 입춘에는 년주까지 바뀝니다. 연도를 누르면 24절기 전체 표가 열립니다.</p>
+    <h1 class="ga-title">24절기</h1>
+    <a class="jt-next" id="jt-next" href="${nx.u}"><small>다음 절기</small><b>${nx.n}</b><span>${+nx.d.slice(5, 7)}월 ${+nx.d.slice(8)}일 ${WDAY(nx.d)}요일 ${nx.t}</span></a>
+    <script type="application/json" id="jt-data">${JSON.stringify(ahead.map((t) => [t.n, t.d, t.t, t.u]))}</script>
+    <script>
+(function () {
+  var L = JSON.parse(document.getElementById('jt-data').textContent), n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; }, t = n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate());
+  var x = L.filter(function (a) { return a[1] >= t; })[0], box = document.getElementById('jt-next'); if (!x) return;
+  var d = x[1].split('-'), left = Math.round((Date.UTC(+d[0], d[1] - 1, +d[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+  box.href = x[3]; box.querySelector('b').textContent = x[0];
+  box.querySelector('small').textContent = left === 0 ? '오늘은' : '다음 절기 · ' + (left === 1 ? '내일' : left + '일 뒤');
+  box.querySelector('span').textContent = +d[1] + '월 ' + +d[2] + '일 ' + '일월화수목금토'[new Date(+d[0], d[1] - 1, +d[2]).getDay()] + '요일 ' + x[2];
+})();
+    </script>
     <div class="ga-body">
+      <h2>${YF}년 절기 날짜</h2>
+      ${tiles}
+      <p class="jt-key">이름을 누르면 드는 시각과 뜻, 먹는 음식이 나와요.</p>
       <ul class="dp-list">
         ${years}
       </ul>
-      <h2>24절기 한눈에 — 순서·뜻·대략 날짜</h2>
-      <p>한 해는 소한에서 시작해 동지로 끝납니다. 절기마다 뜻과 풍습, 먹는 음식은 이름을 누르면 올해 페이지에서 볼 수 있습니다.</p>
+      <h2>스물네 절기의 뜻</h2>
+      <p>사주는 열두 절(節)이 드는 시각에 달이 바뀌고, 입춘에는 해까지 바뀌어요. 날짜와 시각은 ${termSource(yearTerms(Y0).concat(yearTerms(Y1)))}, 한국 시간입니다.</p>
       <div class="tw"><table class="dp-table">
-        <tr><th>절기</th><th>계절</th><th>구분</th><th>날짜</th><th>뜻</th></tr>
+        <tr><th>절기</th><th>구분</th><th>뜻</th></tr>
         ${termRows}
       </table></div>
       <h2>자주 묻는 질문</h2>

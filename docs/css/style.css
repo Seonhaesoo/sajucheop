@@ -53,6 +53,7 @@ body {
   color: var(--ink);
   font-family: var(--sans);
   line-height: 1.5;
+  word-break: keep-all; overflow-wrap: break-word;   /* 낱말 가운데서 줄이 끊기지 않게 (2026-12-26) */
   -webkit-font-smoothing: antialiased;
 }
 
@@ -3115,3 +3116,16 @@ body.invite-mode .me-today { display: none !important; }
 .g2-out dl { margin: 0; }
 .g2-out dt { padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14.5px; font-weight: 700; color: var(--ink); }
 .g2-out dd { margin: 4px 0 12px; font-size: 14.5px; line-height: 1.7; color: var(--ink-body); word-break: keep-all; overflow-wrap: anywhere; }
+html:lang(ja) body { word-break: normal; overflow-wrap: anywhere; }   /* 일본어는 띄어쓰기가 없다 */
+/* 24절기 — 다음 절기 카드, 철마다 여섯 칸 (2026-12-26) */
+.jt-next { display: block; margin: 14px 0 6px; padding: 14px 18px; background: var(--seal); color: #F6F1E8; border-radius: 14px; text-decoration: none; }
+.jt-next small { display: block; font-size: 13px; color: #FBE3C4; }
+.jt-next b { margin-right: 10px; font-family: var(--serif); font-size: 26px; line-height: 1.4; }
+.jt-next span { font-size: 15px; }
+.jt { display: flex; gap: 10px; margin: 10px 0; padding: 10px; border-radius: 14px; }
+.jt > b { flex: none; width: 34px; align-self: center; text-align: center; font-family: var(--serif); font-size: 16px; }
+.jt > div { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.jt a { display: block; padding: 8px 2px; border-radius: 10px; background: #fff; color: var(--ink) !important; font-size: 15px; font-weight: 700; line-height: 1.35; text-align: center; text-decoration: none !important; }
+.jt small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.jt-sp { background: #E6EFD9; } .jt-su { background: #D9EAE6; } .jt-fa { background: #F6E3CB; } .jt-wi { background: #E1E6EF; }
+.jt-key { margin: 6px 0 0 !important; font-size: 13px !important; color: var(--muted) !important; }

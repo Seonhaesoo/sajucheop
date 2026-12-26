@@ -234,7 +234,7 @@ list.forEach((e, i) => {
     <div class="ga-overline">60일주 사전</div>
     <h1 class="ga-title">일주(日柱) 60가지 —<br>내가 태어난 날의 두 글자</h1>
     <p class="ga-meta">사주첩 서재 · 일간 10 × 일지 12의 조합 60</p>
-    <p class="ga-lead">사주의 주인공은 일간이지만, 그 일간이 어떤 자리에 앉았는지가 사람의 결을 정합니다. 같은 갑목이라도 물 위(갑자)와 바위 위(갑신)는 전혀 다른 나무가 됩니다. 60가지 일주를 일간별로 묶었습니다. 내 일주는 <a href="${rel}">생일만 넣으면 10초</a> 만에 확인할 수 있습니다.</p>
+    <p class="ga-lead">태어난 날의 두 글자로 성격을 읽어요. 같은 나무라도 물 위에 선 나무(갑자)와 바위 위에 선 나무(갑신)는 다르거든요. 내 일주는 <a href="${rel}">생일만 넣으면</a> 나와요.</p>
     <div class="ga-body">
       ${groups}
       <p class="callout"><a href="${rel}guide/ilgan.html">일간이란</a> · <a href="${rel}guide/jijanggan.html">지장간이란</a> · <a href="${rel}guide/sipseong.html">십성 한눈에</a></p>
