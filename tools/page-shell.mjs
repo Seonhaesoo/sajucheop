@@ -37,7 +37,7 @@ export function brandSvg() {
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dynBanner } from './coupang.mjs';
+import { dynBanner, AD_TURN } from './coupang.mjs';
 const OG_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'docs', 'og');
 const OG_FILES = new Set(fs.existsSync(OG_DIR) ? fs.readdirSync(OG_DIR).filter((f) => f.endsWith('.jpg')).map((f) => f.slice(0, -4)) : []);
 const OG_BY_PATH = [['/2027/ilju/', '2027-ilju'], ['/2027/', '2027'], ['/wolun/', 'wolun'], ['/ddi-gunghap/', 'ddi-gunghap'], ['/gunghap/', 'gunghap'], ['/today/ddi/', 'today-ddi'], ['/tomorrow/ddi/', 'today-ddi'],
@@ -183,6 +183,7 @@ export function shell(o) {
   ${lang === 'en' ? '<meta property="og:locale" content="en_US">' : lang === 'ja' ? '<meta property="og:locale" content="ja_JP">' : ''}
   <meta name="twitter:card" content="summary_large_image">
   ${o.extraHead || ''}
+${_dyn ? AD_TURN : ''}
 </head>
 <body>
 <div class="app doc">
@@ -209,7 +210,7 @@ ${shareCard}
     </div>
     <p class="footer-note">${footerNote}</p>
   </footer>
-${_dyn ? '<script src="/js/cp-stick.js" data-sub="sajucheop" defer></script>' : ''}
+${_dyn ? '<script src="/js/cp-stick.js" data-sub="sajucheop" defer></script>\n<script src="/js/nshop.js" defer></script>' : ''}
 <script src="/js/pwa.js" defer></script>
 
 </div>
