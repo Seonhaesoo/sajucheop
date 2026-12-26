@@ -2990,3 +2990,54 @@ body.invite-mode .me-today { display: none !important; }
 .me-today .mt-m-over small { font-weight: 400; color: #A99E8C; margin-left: 4px; }
 .me-today .mt-m-line { font-size: 13.5px; line-height: 1.5; word-break: keep-all; }
 .me-today .mt-month i { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); font-style: normal; color: #E0B04A; }
+
+/* 고민별 바로 보기 — 결과 화면 (js/app.js renderWorry) 2026-12-26 */
+.worry { margin: 10px 20px 0; padding: 14px 18px 16px; }
+.worry[hidden], .worry [hidden] { display: none; }
+.worry .lab { font-size: 12px; font-weight: 700; color: var(--seal); letter-spacing: .04em; }
+.wr-btns { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.wr-btns button { min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.wr-btns button[aria-expanded="true"] { background: var(--seal); border-color: var(--seal); color: #F6F1E8; font-weight: 700; }
+.wr-out { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.wr-out h3 { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.wr-out p { margin: 0 0 12px; font-size: 14.5px; line-height: 1.7; color: var(--ink-body); word-break: keep-all; overflow-wrap: anywhere; }
+.wr-out .wr-note, .wr-out .wr-wait { font-size: 13px; color: var(--muted); }
+.wr-more { display: inline-block; padding: 4px 0; font-size: 13.5px; font-weight: 700; color: var(--seal); text-decoration: none; }
+.wr-out .wr-key { display: flex; flex-wrap: wrap; align-items: center; margin: 0 0 8px; font-size: 12px; color: var(--muted); }
+.wr-key i { width: 10px; height: 10px; margin-right: 5px; border-radius: 3px; border: 1px solid var(--line); }
+.wr-key i + i, .wr-key i:not(:first-child) { margin-left: 12px; }
+.wr-key .good, .wr-months .good { background: #E4F0E0; border-color: #BFD8B8; }
+.wr-key .warn, .wr-months .warn { background: #FBE6E1; border-color: #EDC3BA; }
+.wr-key .flat, .wr-months .flat { background: #fff; }
+.wr-months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.wr-months button { min-height: 44px; padding: 2px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.2; cursor: pointer; }
+.wr-months button small { display: block; font-size: 10.5px; color: var(--muted); }
+.wr-months button[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--seal); font-weight: 700; }
+.wr-month { margin: 12px 0 0; }
+.wr-month b { font-size: 14.5px; color: var(--ink); }
+.wr-month small { margin-left: 6px; font-size: 12px; color: var(--muted); }
+.wr-out .wr-month p { margin: 4px 0 8px; }
+@media (min-width: 700px) { .wr-months { grid-template-columns: repeat(6, 1fr); } }
+
+/* 두 사람 생일로 궁합 — /gunghap/ (js/gunghap-two.js). 입력칸 모양은 .quick-saju 를 그대로 쓴다 2026-12-26 */
+.g2 fieldset { display: grid; gap: 7px; min-width: 0; margin: 0 0 6px; padding: 0; border: 0; }
+.g2 legend { padding: 0 0 6px; font-size: 13.5px; font-weight: 700; color: #E0B04A; }
+.g2 input[type=text] { box-sizing: border-box; width: 100%; min-width: 0; height: 42px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(243,237,224,.18); background: rgba(243,237,224,.08); color: #F3EDE0; font: inherit; font-size: 16px; }
+.g2 input[type=text]::placeholder { color: #A99E8C; }
+.g2 .g2-saved { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12.5px; color: #CFC5B4; }
+.g2 .g2-saved:empty { display: none; }
+.g2 .g2-saved button { min-height: 34px; padding: 0 12px; border: 1px solid rgba(224,176,74,.5); border-radius: 999px; background: none; color: #F3EDE0; font: inherit; font-size: 13px; cursor: pointer; }
+.g2 .g2-leap { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #CFC5B4; }
+.g2 .g2-leap[hidden] { display: none; }
+.g2 .g2-msg { margin: 0; font-size: 13.5px; color: #F2B8A6; }
+.g2 .g2-msg:empty { display: none; }
+@media (min-width: 700px) { .g2 .g2-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; } .g2 .g2-pair > * { min-width: 0; } }
+.g2-out { margin: 0 0 22px; padding: 20px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+.g2-out[hidden] { display: none; }
+.g2-out .g2-names { margin: 0; text-align: center; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.g2-out .g2-score { margin: 2px 0 0; text-align: center; font-family: var(--serif); font-size: 44px; line-height: 1.2; font-weight: 700; color: var(--seal); }
+.g2-out .g2-score small { font-size: 16px; }
+.g2-out .g2-tier { margin: 0 0 14px; text-align: center; font-weight: 700; color: var(--ink); }
+.g2-out dl { margin: 0; }
+.g2-out dt { padding-top: 12px; border-top: 1px dashed var(--line); font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.g2-out dd { margin: 4px 0 12px; font-size: 14.5px; line-height: 1.7; color: var(--ink-body); word-break: keep-all; overflow-wrap: anywhere; }

@@ -724,6 +724,8 @@
       '<button type="button" class="go-t" data-go="gunghap"><i>緣</i><b>궁합 보기</b><span>상대에게 링크 보내기</span></button>' +
       '<button type="button" class="go-t" data-go="today"><i id="go-today-han">日</i><b>오늘의 운세</b><span id="go-today-sub">오늘 나와 맞는지</span></button>';
 
+    renderWorry(r, iljuSlug, iljuName.kor);
+
     /* 오행 바 */
     var counts = r.elements;
     var maxC = Math.max.apply(null, EL_ORDER.map(function (e) { return counts[e]; }).concat([1]));
@@ -774,6 +776,120 @@
       .sort(function (a, b) { return b.count - a.count; })
       .map(function (pl) { return '<span class="pill">' + pl.name + ' ' + pl.count + '</span>'; })
       .join('');
+  }
+
+  /* ---------- 고민별 바로 보기 (2026-12-26) ----------
+   * 연애·돈·일·건강·2027년 단추를 누르면 그 자리에서 답을 편다. 새 풀이는 없다 —
+   * 60일주 사전(ilju/), 일주별 2027(2027/ilju/), 띠별 2027(2027/ddi/) 페이지의 해당 문단을 누를 때만 읽어 온다.
+   * 생일·이름은 보내지 않는다(주소에는 일주·띠 이름만). 페이지를 못 읽으면 그 페이지로 가는 링크만 보여 준다. */
+  var WORRY_DOC = {};
+  function worryDoc(url) {
+    if (!WORRY_DOC[url]) {
+      WORRY_DOC[url] = fetch(url).then(function (res) {
+        if (!res.ok) throw new Error('worry ' + res.status);
+        return res.text();
+      }).then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
+      WORRY_DOC[url].catch(function () { delete WORRY_DOC[url]; });
+    }
+    return WORRY_DOC[url];
+  }
+  /* 제목이 맞는 h2 바로 아래 문단을 n개까지 */
+  function worryParas(doc, re, n) {
+    var hs = doc.querySelectorAll('.ga-body h2'), out = [];
+    for (var i = 0; i < hs.length; i++) {
+      if (!re.test(hs[i].textContent)) continue;
+      for (var el = hs[i].nextElementSibling; el && el.tagName === 'P' && out.length < n; el = el.nextElementSibling) {
+        out.push(el.textContent.replace(/\s+/g, ' ').trim());
+      }
+      break;
+    }
+    return out;
+  }
+  function worryMonths(doc) {
+    var list = [];
+    doc.querySelectorAll('.ny-months > li').forEach(function (li) {
+      var head = li.querySelector('.ny-m-head'), tag = li.querySelector('.ny-tag');
+      var m = head && /(\d+)월/.exec(head.textContent), day = head && head.querySelector('small');
+      var sip = li.querySelector('.ny-sip'), line = li.querySelector('.ny-m-line');
+      if (!m || !tag || !line) return;
+      list.push({
+        m: +m[1], next: /2028/.test(head.textContent), range: day ? day.textContent : '',
+        tone: tag.classList.contains('good') ? 'good' : tag.classList.contains('warn') || /파|원진/.test(tag.textContent) ? 'warn' : 'flat',   /* 파·원진도 그 페이지의 '조심할 달' 기준에 든다 */
+        sip: sip ? sip.textContent.split('·').pop().trim() : '', line: line.textContent.trim()
+      });
+    });
+    return list.length === 12 ? list : [];
+  }
+
+  function renderWorry(r, slug, iljuKor) {
+    var box = $('#r-worry');
+    if (!box) return;
+    box.innerHTML = '';
+    /* 어린아이에게 연애·직장 이야기는 맞지 않아 숨긴다 */
+    box.hidden = !slug || !window.fetch || !window.DOMParser || r.input.year > todayDateParts().y - 14;
+    if (box.hidden) return;
+
+    var ddi = WOL_DDI[r.pillars.year.branch] + '띠';
+    var U = { ilju: 'ilju/' + slug + '/', year: '2027/ilju/' + slug + '/', ddi: '2027/ddi/' + WOL_SLUG[r.pillars.year.branch] + '/' };
+    var me = '타고난 모습', yr = '2027년에는';
+    var ITEMS = [
+      { k: 'love', t: '연애·결혼', more: 'year', parts: [[me, 'ilju', /^연애와 배우자/, 1], [yr, 'year', /배우자·가정/, 1]] },
+      { k: 'money', t: '돈', more: 'year', parts: [[yr, 'year', /^재물운/, 2]] },
+      { k: 'work', t: '일·직장', more: 'year', parts: [[me, 'ilju', /^일과 재물/, 1], [yr, 'year', /^직장·사업운/, 1]] },
+      { k: 'health', t: '건강', more: 'ddi', parts: [[ddi + '의 2027년', 'ddi', /^건강운/, 1]], note: '몸이 불편하면 운세보다 병원이 먼저예요.' },
+      { k: 'year', t: '2027년 열두 달', more: 'year', months: true, parts: [] }
+    ];
+    box.innerHTML = '<div class="lab">요즘 뭐가 제일 궁금하세요?</div><div class="wr-btns">' +
+      ITEMS.map(function (it) { return '<button type="button" data-k="' + it.k + '" aria-expanded="false" aria-controls="r-worry-out">' + it.t + '</button>'; }).join('') +
+      '</div><div class="wr-out" id="r-worry-out" aria-live="polite" hidden></div>';
+    var out = box.querySelector('.wr-out'), open = null;
+
+    function moreLink(it) {
+      return (it.k === 'love' ? '<a class="wr-more" href="gunghap/#g2">두 사람 생일로 궁합 보기 →</a><br>' : '') +
+        '<a class="wr-more" href="' + U[it.more] + '">' + (it.more === 'ddi' ? ddi : iljuKor + '일주') + ' 2027년 운세 전체 보기 →</a>';
+    }
+    function showMonths(it, list) {
+      out.innerHTML = '<p class="wr-key"><i class="good"></i>좋은 달<i class="warn"></i>조심할 달<i class="flat"></i>무난한 달</p>' +
+        '<div class="wr-months">' + list.map(function (m, i) {
+          return '<button type="button" class="' + m.tone + '" data-i="' + i + '" aria-pressed="false">' + (m.next ? '<small>28년</small>' : '') + m.m + '월</button>';
+        }).join('') + '</div><div class="wr-month"></div>' + moreLink(it);
+      function pick(i) {
+        var m = list[i];
+        out.querySelectorAll('.wr-months button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+        out.querySelector('.wr-month').innerHTML = '<b>' + G.escapeHtml((m.next ? '2028년 ' : '') + m.m + '월 · ' + m.sip) + '</b><small>' + G.escapeHtml(m.range) + '</small><p>' + G.escapeHtml(m.line) + '</p>';
+      }
+      out.querySelector('.wr-months').addEventListener('click', function (e) {
+        var b = e.target.closest('button');
+        if (b) pick(+b.getAttribute('data-i'));
+      });
+      pick(0);
+    }
+
+    box.querySelector('.wr-btns').addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      var k = b.getAttribute('data-k'), it = ITEMS.filter(function (x) { return x.k === k; })[0];
+      open = open === k ? null : k;
+      box.querySelectorAll('.wr-btns button').forEach(function (x) { x.setAttribute('aria-expanded', x.getAttribute('data-k') === open ? 'true' : 'false'); });
+      out.hidden = !open;
+      if (!open) return;
+      track('result_worry', { k: k });
+      out.innerHTML = '<p class="wr-wait">불러오는 중이에요…</p>';
+      var jobs = it.months
+        ? worryDoc(U.year).then(function (d) { return worryMonths(d); })
+        : Promise.all(it.parts.map(function (p) { return worryDoc(U[p[1]]).then(function (d) { return { h: p[0], ps: worryParas(d, p[2], p[3]) }; }); }));
+      jobs.then(function (got) {
+        if (open !== k) return;
+        if (it.months && got.length) { showMonths(it, got); return; }
+        var rows = it.months ? [] : got.filter(function (g) { return g.ps.length; });
+        if (!rows.length) throw new Error('worry empty');
+        out.innerHTML = rows.map(function (g) {
+          return '<h3>' + g.h + '</h3>' + g.ps.map(function (t) { return '<p>' + G.escapeHtml(t) + '</p>'; }).join('');
+        }).join('') + (it.note ? '<p class="wr-note">' + it.note + '</p>' : '') + moreLink(it);
+      }).catch(function () {
+        if (open === k) out.innerHTML = '<p class="wr-wait">지금은 여기서 못 열었어요. 아래에서 볼 수 있어요.</p>' + moreLink(it);
+      });
+    });
   }
 
   /* ---------- 대운 렌더 ---------- */
