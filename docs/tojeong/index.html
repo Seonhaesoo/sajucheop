@@ -205,16 +205,29 @@
   opts = '';
   for (var m = 1; m <= 12; m++) opts += '<option value="' + m + '">' + m + '월</option>';
   selM.innerHTML = opts;
-  opts = '';
-  for (var d = 1; d <= 31; d++) opts += '<option value="' + d + '">' + d + '일</option>';
-  selD.innerHTML = opts;
+
+  /* 날짜 칸은 고른 달의 날수만큼만 — 홈 화면과 같다(음력은 29·30일, 윤달은 있는 달에서만 고른다) */
+  function lunarValid(y, m, d, leap) { return new window.KoreanLunarCalendar().setLunarDate(y, m, d, leap); }
+  function refreshDays() {
+    var y = +selY.value, m = +selM.value, lunar = calMode === 'lunar', leap = $('#tjp-leap');
+    var hasLeap = lunar && lunarValid(y, m, 1, true);
+    $('#tjp-leap-row').hidden = !hasLeap;
+    if (!hasLeap) leap.checked = false;
+    var max = lunar ? (lunarValid(y, m, 30, leap.checked) ? 30 : 29) : M._internals.daysInMonth(y, m);
+    var keep = Math.min(+selD.value || 1, max), h = '';
+    for (var d = 1; d <= max; d++) h += '<option value="' + d + '">' + d + '일</option>';
+    selD.innerHTML = h;
+    selD.value = keep;
+  }
+  refreshDays();
+  [selY, selM, $('#tjp-leap')].forEach(function (el) { el.addEventListener('change', refreshDays); });
 
   /* 양력/음력 토글 */
   document.querySelectorAll('[data-cal]').forEach(function (b) {
     b.addEventListener('click', function () {
       calMode = b.getAttribute('data-cal');
       document.querySelectorAll('[data-cal]').forEach(function (x) { x.classList.toggle('active', x === b); });
-      $('#tjp-leap-row').hidden = calMode !== 'lunar';
+      refreshDays();
     });
   });
 
@@ -245,7 +258,7 @@
     if (calMode === 'lunar') {
       var cal = new window.KoreanLunarCalendar();
       if (!cal.setLunarDate(y, m, d, $('#tjp-leap').checked)) {
-        toast('해당 음력 날짜가 존재하지 않아요. 날짜를 확인해 주세요.');
+        noResult('해당 음력 날짜가 존재하지 않아요. 날짜를 확인해 주세요.');
         return;
       }
       var s = cal.getSolarCalendar();
@@ -255,7 +268,15 @@
   }
   $('#tjp-run').addEventListener('click', computeClicked);
 
+  /* 없는 날짜면 결과 카드와 공유 버튼을 보이지 않는다 */
+  function noResult(msg) {
+    current = null; shared = null;
+    $('#tjp-result').hidden = true;
+    toast(msg);
+  }
+
   function run(birth) {
+    if (!TJ.compute(fy, birth)) { noResult('없는 날짜예요. 생년월일을 확인해 주세요.'); return; }
     current = birth; shared = null;
     $('#tjp-mine').hidden = true; $('#tjp-year-seg').hidden = false;
     render();
@@ -280,7 +301,7 @@
     });
 
     var r = TJ.compute(fy, current);
-    if (!r) { toast('괘 계산에 문제가 생겼어요. 날짜를 확인해 주세요.'); return; }
+    if (!r) { noResult('괘 계산에 문제가 생겼어요. 날짜를 확인해 주세요.'); return; }
     paint(fy, r.code, M.dayPillarOf(current.sy, current.sm, current.sd).stem, current.name);
 
     $('#tjp-note').textContent = '음력 ' + r.lunarBirth.m + '월 ' + r.lunarBirth.d + '일생 · ' + fy + '년 세는나이 ' +
