@@ -129,6 +129,13 @@ const yearStem = (yy) => ((yy - 4) % 10 + 10) % 10;
 /* 글은 '오늘'로 쓰여 있다 — 내일 페이지에서는 '내일'로 읽히게 */
 const forTomorrow = (s) => s.replace(/내일로 미루세요/g, '다음 날로 미루세요').replace(/오늘/g, '내일');
 
+/* 자정 갱신(깃허브 예약)이 새벽 4~7시까지 늦기도 한다 — 그사이 열면 며칠 운세인지 알려 주고, 새 오늘은 '내일' 쪽에 이미 있으니 그리로 보낸다 (2026-12-26) */
+function staleNote(day, kind, path) {
+  return `<p class="callout td-stale" id="td-stale" hidden></p>
+    <script>(function(){var k=new Date(Date.now()+324e5),n=k.toISOString().slice(0,10),p='${iso(day.y, day.m, day.d)}',e=document.getElementById('td-stale');if(n${kind === 'today' ? '<=' : '<'}p)return;var t=(k.getUTCMonth()+1)+'월 '+k.getUTCDate()+'일',one=Math.round((Date.parse(n)-Date.parse(p))/864e5);${kind === 'today'
+    ? `e.innerHTML='${day.m}월 ${day.d}일 운세예요. '+(one===1?'<a href="${path}"><b>오늘('+t+') 운세 보기 →</b></a>':'새 운세는 아침에 올라와요.');`
+    : `e.textContent=one===0?'날짜가 바뀌어 이제 오늘('+t+') 운세예요.':'${day.m}월 ${day.d}일 운세예요. 새 운세는 아침에 올라와요.';`}e.hidden=false;})()</script>`;
+}
 function ddiPage(day, a, kind, other) {
   const D = DDI[a], f = fortune(day, a), o = fortune(other, a), rel = '../../../', grade = dayGrade(f.score);
   const NY = NY2027[a];
@@ -146,6 +153,7 @@ function ddiPage(day, a, kind, other) {
   <article class="guide-article">
     <div class="ga-overline"><a href="${rel}${kind}/ddi/" style="color: inherit; text-decoration: none;">${label}의 띠별 운세</a> · <a href="${rel}day/${iso(day.y, day.m, day.d)}/" style="color: inherit; text-decoration: none;">${day.m}월 ${day.d}일 일진</a></div>
     <h1 class="ga-title">${label}의 ${D.animal}띠 운세 —<br>${day.m}월 ${day.d}일 ${WD[day.w]}</h1>
+    ${staleNote(day, kind, `/tomorrow/ddi/${D.slug}/`)}
     <p class="ga-meta">일진 ${day.g.kor}(${day.g.han})일 · ${day.lun ? `음력 ${day.lun.leap ? '윤' : ''}${day.lun.m}월 ${day.lun.d}일` : ''}${day.lun && day.lun.son ? ' · <b style="color: var(--seal);">손없는날</b>' : ''} · 매일 아침 갱신</p>
     <div class="td-hero">
       <div class="td-over">${D.animal}띠 · ${label}</div>
@@ -202,7 +210,7 @@ function ddiPage(day, a, kind, other) {
     </div>
 
     ${coupangBox('2027')}<div class="ga-cta">
-      <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>내 사주로 ${label} 점수 보기</span></a>
+      <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>내 사주로 ${kind === 'today' ? '오늘 점수' : '하루 운세'} 보기</span></a>
       <p class="form-microcopy" style="margin-top: 10px;">띠 운세는 태어난 해 한 글자로 보는 약식입니다. 생년월일시를 넣으면 여덟 글자로 본 ${label}의 흐름과 시간대별 점수가 나옵니다.</p>
     </div>
   </article>`;
@@ -230,6 +238,7 @@ function indexPage(day, kind, items) {
   <article class="guide-article">
     <div class="ga-overline">${label}의 띠별 운세</div>
     <h1 class="ga-title">${label}의 띠별 운세 —<br>${day.m}월 ${day.d}일 ${WD[day.w]}</h1>
+    ${staleNote(day, kind, '/tomorrow/ddi/')}
     <p class="ga-meta">일진 ${day.g.kor}(${day.g.han})일 · ${day.st.kor}${day.st.el}의 기운 · 매일 아침 갱신</p>
     <div class="td-12" role="group" aria-label="${label} 띠별 점수">${grid}</div>
     <p class="td-key"><span class="hi">가장 순한 띠</span><span class="lo">쉬어 갈 띠</span><a href="${rel}${kind === 'today' ? 'tomorrow' : 'today'}/ddi/">${kind === 'today' ? '내일 점수 보기 →' : '← 오늘 점수 보기'}</a></p>
@@ -240,13 +249,13 @@ function indexPage(day, kind, items) {
         <tr><th>띠</th><th>점수</th><th>한 줄</th><th>일진과의 관계</th></tr>
         ${rows}
       </table>
-      <p class="td-how">점수는 ${label}의 일진 ${day.g.kor}(${day.g.han})과 내 띠가 합인지 충인지, ${day.st.kor}${day.st.el}의 기운이 내 띠에 어떻게 닿는지로 매겨요.</p>
+      <p class="td-how">점수는 ${label}의 일진 ${josa(`${day.g.kor}(${day.g.han})과`)} 내 띠가 합인지 충인지, ${day.st.kor}${day.st.el}의 기운이 내 띠에 어떻게 닿는지로 매겨요.</p>
       <p class="callout"><b>2027년 띠별 운세</b>: ${ny[0].animal}띠 ${ny[0].score}점부터 ${ny[11].animal}띠 ${ny[11].score}점까지, 12띠 점수와 좋은 달·나이별 운세. <a href="${rel}2027/ddi/">보러 가기 →</a></p>
       <p class="callout"><b>${label}의 꿈해몽 · ${esc(dream.t)}</b>: ${esc(firstSent(dream.lead))} <a href="${DREAM_SITE}${dream.u}">꿈첩에서 상황별로 보기 →</a> · <a href="${DREAM_SITE}/d/">꿈해몽 사전 전체 목록</a></p>
       <p class="callout">${kind === 'today' ? `<a href="${rel}tomorrow/ddi/">내일의 띠별 운세 →</a>` : `<a href="${rel}today/ddi/">← 오늘의 띠별 운세</a>`} · <a href="${rel}${wolunUrl(day).url}">${wolunUrl(day).m}월 띠별 운세</a> · <a href="${rel}day/${iso(day.y, day.m, day.d)}/">${day.m}월 ${day.d}일 일진 (일간별 흐름)</a> · <a href="${rel}ddi-gunghap/">띠 궁합표</a> · <a href="${rel}2027/">2027년 띠별 운세</a></p>
     </div>
     ${coupangBox('2027')}<div class="ga-cta">
-      <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>내 사주로 ${label} 점수 보기</span></a>
+      <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>내 사주로 ${kind === 'today' ? '오늘 점수' : '하루 운세'} 보기</span></a>
     </div>
   </article>`;
   write(base.slice(1), shell({ rel, title, desc, canonical: SITE + base, nav: NAV(rel), extraHead: STYLE + (kind === 'tomorrow' ? NOINDEX_G : '') + `\n  <script defer src="${rel}js/push.js"></script>`, jsonld: breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: `${label}의 띠별 운세`, url: SITE + base }]), body }));

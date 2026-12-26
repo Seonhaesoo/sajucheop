@@ -39,7 +39,7 @@
   var M = window.Manseryeok, S = window.Shensha;
   if (!root || !out || !M || !S) return;
   var f = root.querySelector('form'), E = f.elements, msg = root.querySelector('.g2-msg'), T = S.T;
-  var TIMES = [['', '태어난 시간 모름'], ['00:30', '자시 23:30~01:29'], ['02:30', '축시 01:30~03:29'], ['04:30', '인시 03:30~05:29'],
+  var TIMES = [['', '태어난 시간 모름'], ['01:00', '자시 23:30~01:29'], ['02:30', '축시 01:30~03:29'], ['04:30', '인시 03:30~05:29'],
     ['06:30', '묘시 05:30~07:29'], ['08:30', '진시 07:30~09:29'], ['10:30', '사시 09:30~11:29'], ['12:30', '오시 11:30~13:29'],
     ['14:30', '미시 13:30~15:29'], ['16:30', '신시 15:30~17:29'], ['18:30', '유시 17:30~19:29'], ['20:30', '술시 19:30~21:29'],
     ['22:30', '해시 21:30~23:29']];
@@ -151,7 +151,9 @@
     if (move) { out.scrollIntoView({ behavior: 'smooth', block: 'start' }); out.focus({ preventScroll: true }); }
     try { if (window.gtag) window.gtag('event', 'sinsal_find', { saved: used ? 1 : 0 }); } catch (e) { /* 무시 */ }
   }
-  f.addEventListener('submit', function (e) { e.preventDefault(); run(true); });
+  f.addEventListener('submit', function (e) { e.preventDefault(); run(true); try { history.replaceState({ ssRun: 1 }, ''); } catch (x) { /* 무시 */ } });
+  /* 다른 페이지에 갔다가 '뒤로' 오면 칸만 되살아난다 — 결과를 봤던 자리였으면 다시 셈한다(넣은 값은 적지 않는다) */
+  window.addEventListener('pageshow', function (e) { if (!e.persisted && history.state && history.state.ssRun) setTimeout(function () { if (out.hidden) run(false); }, 60); });
   /* 첫 화면 결과에서 넘어온 사람(#me) — 이 기기에 저장된 내 사주로 바로 보여 준다 */
   if (me && location.hash === '#me') run(true);
 })();

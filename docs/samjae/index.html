@@ -224,6 +224,7 @@
   function changed() { show(0); if (+$('#sj-year').value) track('samjae_check'); }
   $('#sj-year').addEventListener('change', changed);
   $('#sj-month').addEventListener('change', changed);
+  window.addEventListener('pageshow', function (e) { if (!e.persisted) setTimeout(function () { if (+$('#sj-year').value && !document.querySelector('#sj-now .sj-state')) show(0); }, 60); });   /* '뒤로' 왔을 때 되살아난 해로 다시 */
 
   /* 이 기기에 저장된 내 사주가 있으면 바로 보여 준다 (읽기만) */
   try {
