@@ -96,7 +96,12 @@ const cards = ORDER.map((s) => {
       <h2>${esc(a.title)}</h2>
       <p>${esc(a.card)}</p>
     </a>`;
-}).join('\n');
+}).join('\n').replace(/(?=    <a class="guide-card" href="dohwasal\.html")/, `    <a class="guide-card" href="../sinsal/">
+      <div class="gc-tag">도구</div>
+      <h2>신살 찾기 — 내 사주에 무엇이 있나</h2>
+      <p>생일만 넣으면 도화살·역마살·천을귀인이 있는지 바로</p>
+    </a>
+`);
 const section = `<!-- extra:start -->
   <div class="guide-section">
     <h2>용신·궁합·신살</h2>

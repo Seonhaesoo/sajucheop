@@ -30,7 +30,7 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .td-hero { margin: 0 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
+    .td-hero { margin: 12px 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
     .td-hero .td-over { font-size: 12px; letter-spacing: 3px; color: #E0B04A; }
     .td-hero .td-han { font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 700; letter-spacing: 4px; margin: 6px 0 0; }
     .td-hero .td-score { font-size: 44px; font-weight: 700; color: #E0B04A; line-height: 1.1; margin-top: 6px; }
@@ -49,6 +49,20 @@
     .td-list li b { display: inline-block; min-width: 72px; }
     .td-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
     .td-chips a { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: inherit; background: #FFFDF9; }
+    .td-12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 14px 0 0; }
+    .td-12 a { padding: 9px 2px 8px; text-align: center; text-decoration: none; color: var(--ink); background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }
+    .td-12 small { display: block; font-size: 13px; color: var(--muted); }
+    .td-12 b { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.25; }
+    .td-12 .hi { background: var(--seal); border-color: var(--seal); color: #F6F1E8; } .td-12 .hi small { color: #FBE3C4; }
+    .td-12 .lo { background: var(--paper-deep); }
+    .td-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
+    .td-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; background: var(--paper-deep); border: 1px solid var(--line); }
+    .td-key .hi::before { background: var(--seal); border-color: var(--seal); }
+    .td-key a { margin-left: auto; padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--seal); text-decoration: none; }
+    .td-table td small { color: var(--muted); font-size: 12.5px; }
+    .td-how { font-size: 13.5px; color: var(--muted); }
+    .td-next { display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin: 14px 0 16px; padding: 10px 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+    .td-next b { white-space: nowrap; font-size: 15.5px; color: var(--seal); } .td-next span { flex: 1; color: var(--muted); } .td-next i { font-style: normal; color: var(--seal); }
     .td-chips a.on { border-color: var(--seal); color: var(--seal); font-weight: 700; }
   </style>
   <script defer src="../../js/push.js"></script>
@@ -81,25 +95,29 @@
     <div class="ga-overline">오늘의 띠별 운세</div>
     <h1 class="ga-title">오늘의 띠별 운세 —<br>12월 26일 토요일</h1>
     <p class="ga-meta">일진 갑술(甲戌)일 · 갑목의 기운 · 매일 아침 갱신</p>
-    <p class="ga-lead">오늘의 일진은 갑술(甲戌)일입니다. 지지 술(戌)과 내 띠의 지지가 합인지 충인지, 천간 갑(甲)의 오행이 내 띠에게 무엇으로 드는지로 열두 띠의 하루를 읽습니다. 가장 순한 띠는 <b>토끼띠</b>(83점), 한 템포 쉬어 갈 띠는 <b>용띠</b>(38점)입니다.</p>
+    <div class="td-12" role="group" aria-label="오늘 띠별 점수"><a href="../../today/ddi/rat/"><small>쥐띠</small><b>61</b></a><a href="../../today/ddi/ox/"><small>소띠</small><b>48</b></a><a href="../../today/ddi/tiger/"><small>호랑이띠</small><b>76</b></a><a href="../../today/ddi/rabbit/" class="hi"><small>토끼띠</small><b>83</b></a><a href="../../today/ddi/dragon/" class="lo"><small>용띠</small><b>38</b></a><a href="../../today/ddi/snake/"><small>뱀띠</small><b>53</b></a><a href="../../today/ddi/horse/"><small>말띠</small><b>81</b></a><a href="../../today/ddi/goat/"><small>양띠</small><b>40</b></a><a href="../../today/ddi/monkey/"><small>원숭이띠</small><b>75</b></a><a href="../../today/ddi/rooster/"><small>닭띠</small><b>65</b></a><a href="../../today/ddi/dog/"><small>개띠</small><b>59</b></a><a href="../../today/ddi/pig/"><small>돼지띠</small><b>64</b></a></div>
+    <p class="td-key"><span class="hi">가장 순한 띠</span><span class="lo">쉬어 갈 띠</span><a href="../../tomorrow/ddi/">내일 점수 보기 →</a></p>
     <div class="push-box" data-push><p class="push-text"><b>🔔 매일 내가 정한 시간에 내 띠 운세를 알림으로 받기</b></p></div>
     <div class="ga-body">
-      <h2>12띠 점수</h2>
+      
+<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
+<h2>점수가 높은 띠부터</h2>
       <table class="td-table">
         <tr><th>띠</th><th>점수</th><th>한 줄</th><th>일진과의 관계</th></tr>
-        <tr><td><a href="../../today/ddi/rabbit/">토끼띠</a></td><td class="sc">83점</td><td>손을 잡아 주는 날</td><td>육합</td></tr>
-        <tr><td><a href="../../today/ddi/horse/">말띠</a></td><td class="sc">81점</td><td>뜻이 모이는 날</td><td>삼합</td></tr>
-        <tr><td><a href="../../today/ddi/tiger/">호랑이띠</a></td><td class="sc">76점</td><td>뜻이 모이는 날</td><td>삼합</td></tr>
-        <tr><td><a href="../../today/ddi/monkey/">원숭이띠</a></td><td class="sc">75점</td><td>결이 맞는 날</td><td>방합</td></tr>
-        <tr><td><a href="../../today/ddi/rooster/">닭띠</a></td><td class="sc">65점</td><td>결이 맞는 날</td><td>방합·해</td></tr>
-        <tr><td><a href="../../today/ddi/pig/">돼지띠</a></td><td class="sc">64점</td><td>평온한 날</td><td>무난</td></tr>
-        <tr><td><a href="../../today/ddi/rat/">쥐띠</a></td><td class="sc">61점</td><td>평온한 날</td><td>무난</td></tr>
-        <tr><td><a href="../../today/ddi/dog/">개띠</a></td><td class="sc">59점</td><td>내 기운이 드는 날</td><td>같은 띠</td></tr>
-        <tr><td><a href="../../today/ddi/snake/">뱀띠</a></td><td class="sc">53점</td><td>거리를 둘 날</td><td>원진</td></tr>
-        <tr><td><a href="../../today/ddi/ox/">소띠</a></td><td class="sc">48점</td><td>말을 아낄 날</td><td>형</td></tr>
-        <tr><td><a href="../../today/ddi/goat/">양띠</a></td><td class="sc">40점</td><td>말을 아낄 날</td><td>형·파</td></tr>
-        <tr><td><a href="../../today/ddi/dragon/">용띠</a></td><td class="sc">38점</td><td>한 템포 쉬어 갈 날</td><td>충</td></tr>
+        <tr><td><a href="../../today/ddi/rabbit/">토끼띠</a></td><td class="sc">83점</td><td>손을 잡아 주는 날<br><small>사람이 모여요</small></td><td>육합</td></tr>
+        <tr><td><a href="../../today/ddi/horse/">말띠</a></td><td class="sc">81점</td><td>뜻이 모이는 날<br><small>배울 것이 많아요</small></td><td>삼합</td></tr>
+        <tr><td><a href="../../today/ddi/tiger/">호랑이띠</a></td><td class="sc">76점</td><td>뜻이 모이는 날<br><small>사람이 모여요</small></td><td>삼합</td></tr>
+        <tr><td><a href="../../today/ddi/monkey/">원숭이띠</a></td><td class="sc">75점</td><td>결이 맞는 날<br><small>돈이 움직여요</small></td><td>방합</td></tr>
+        <tr><td><a href="../../today/ddi/rooster/">닭띠</a></td><td class="sc">65점</td><td>결이 맞는 날<br><small>돈이 움직여요</small></td><td>방합·해</td></tr>
+        <tr><td><a href="../../today/ddi/pig/">돼지띠</a></td><td class="sc">64점</td><td>평온한 날<br><small>말이 술술 나와요</small></td><td>합충 없음</td></tr>
+        <tr><td><a href="../../today/ddi/rat/">쥐띠</a></td><td class="sc">61점</td><td>평온한 날<br><small>말이 술술 나와요</small></td><td>합충 없음</td></tr>
+        <tr><td><a href="../../today/ddi/dog/">개띠</a></td><td class="sc">59점</td><td>내 기운이 드는 날<br><small>책임이 따라요</small></td><td>같은 띠</td></tr>
+        <tr><td><a href="../../today/ddi/snake/">뱀띠</a></td><td class="sc">53점</td><td>거리를 둘 날<br><small>배울 것이 많아요</small></td><td>원진</td></tr>
+        <tr><td><a href="../../today/ddi/ox/">소띠</a></td><td class="sc">48점</td><td>말을 아낄 날<br><small>책임이 따라요</small></td><td>형</td></tr>
+        <tr><td><a href="../../today/ddi/goat/">양띠</a></td><td class="sc">40점</td><td>말을 아낄 날<br><small>책임이 따라요</small></td><td>형·파</td></tr>
+        <tr><td><a href="../../today/ddi/dragon/">용띠</a></td><td class="sc">38점</td><td>한 템포 쉬어 갈 날<br><small>책임이 따라요</small></td><td>충</td></tr>
       </table>
+      <p class="td-how">점수는 오늘의 일진 갑술(甲戌)과 내 띠가 합인지 충인지, 갑목의 기운이 내 띠에 어떻게 닿는지로 매겨요.</p>
       <p class="callout"><b>2027년 띠별 운세</b>: 말띠 95점부터 소띠 60점까지, 12띠 점수와 좋은 달·나이별 운세. <a href="../../2027/ddi/">보러 가기 →</a></p>
       <p class="callout"><b>오늘의 꿈해몽 · 배 타는 꿈</b>: 배는 인생의 항해와 재물을 실어 나르는 힘, 함께 가는 공동체를 뜻합니다. <a href="https://dream.sajucheop.com/d/ship/">꿈첩에서 상황별로 보기 →</a> · <a href="https://dream.sajucheop.com/d/">꿈해몽 사전 전체 목록</a></p>
       <p class="callout"><a href="../../tomorrow/ddi/">내일의 띠별 운세 →</a> · <a href="../../wolun/2026-12/">12월 띠별 운세</a> · <a href="../../day/2026-12-26/">12월 26일 일진 (일간별 흐름)</a> · <a href="../../ddi-gunghap/">띠 궁합표</a> · <a href="../../2027/">2027년 띠별 운세</a></p>
@@ -111,9 +129,7 @@
   </article>
 <section class="quick-saju" aria-label="바로 사주 보기">
     <p class="qs-over">바로 보기</p>
-    
-<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
-<h2 class="qs-title">띠 말고, 내 사주로 보는 오늘 운세</h2>
+    <h2 class="qs-title">띠 말고, 내 사주로 보는 오늘 운세</h2>
     <p class="qs-sub">생일을 넣으면 내 일간 기준 오늘 점수와 시간대별 흐름이 나와요.</p>
     <form data-go="today" action="/" onsubmit="return false;">
       <div class="qs-row qs-seg"><label><input type="radio" name="cal" value="solar" checked><span>양력</span></label><label><input type="radio" name="cal" value="lunar"><span>음력</span></label></div>

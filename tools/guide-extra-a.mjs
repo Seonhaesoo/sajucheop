@@ -63,7 +63,7 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 사주 풀이에 생년월일시를 넣으면 맨 위에 내 명식이 나옵니다. 년지와 일지를 확인해 위 표에서 도화 글자를 찾고, 나머지 지지와 대운 흐름, 세운 화면에 나오는 연도별 간지에 그 글자가 있는지 짚어 보세요. 날짜별 간지는 <a href="../manse/">만세력</a>에서 볼 수 있습니다.</p>
     `,
-    cta: { href: '../index.html', label: '내 사주에서 도화 찾아보기' },
+    cta: { href: '../sinsal/', label: '내 사주에 도화살 있는지 찾기' },
   },
   {
     slug: 'yeokmasal',
@@ -118,7 +118,7 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 사주 풀이의 명식에서 년지와 일지를 확인하면 내 역마 글자가 나옵니다. 세운 화면에는 작년부터 3년 뒤까지 연도별 간지가 나오니, 그 지지에 역마 글자가 오는 해를 미리 짚어 두면 이사나 이직을 계획할 때 참고가 됩니다.</p>
     `,
-    cta: { href: '../index.html', label: '내 사주에서 역마 찾아보기' },
+    cta: { href: '../sinsal/', label: '내 사주에 역마살 있는지 찾기' },
   },
   {
     slug: 'hwagaesal',
@@ -173,7 +173,7 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 사주 풀이의 명식에서 년지와 일지를 확인한 뒤 위 표로 화개 글자를 찾아보세요. 원국의 지지 네 글자에 진·술·축·미가 몇 개인지, 대운 흐름과 세운 화면의 간지에 화개 글자가 언제 오는지 함께 보면 내 사주의 창고가 어디쯤 있는지 가늠할 수 있습니다.</p>
     `,
-    cta: { href: '../index.html', label: '내 사주에서 화개 찾아보기' },
+    cta: { href: '../sinsal/', label: '내 사주에 화개살 있는지 찾기' },
   },
   {
     slug: 'goegangsal',
@@ -229,7 +229,7 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 사주 풀이의 명식에서 일주, 곧 태어난 날의 기둥을 확인하세요. 경진·경술·임진·임술(학파에 따라 무술·무진)이면 괴강 일주입니다. 표의 일주 이름을 누르면 60일주 사전에서 그 일주의 성격과 연애, 궁합 풀이를 이어서 볼 수 있습니다.</p>
     `,
-    cta: { href: '../index.html', label: '내 일주가 괴강인지 보기' },
+    cta: { href: '../sinsal/', label: '내 일주가 괴강인지 보기' },
   },
   {
     slug: 'yanginsal',
@@ -285,6 +285,6 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 사주 풀이의 명식에서 일간을 확인하고, 위 표의 양인 글자가 지지 네 자리 가운데 어디에 있는지 찾아보세요. 사주첩이 판정해 주는 신강·신약 결과를 함께 보면 그 양인이 버팀목인지, 식혀야 할 열기인지 가늠하기 쉽습니다.</p>
     `,
-    cta: { href: '../index.html', label: '내 사주에서 양인 찾아보기' },
+    cta: { href: '../sinsal/', label: '내 사주에 양인살 있는지 찾기' },
   },
 ];

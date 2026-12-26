@@ -489,32 +489,66 @@ function buildDayIndex(byMonth) {
 
 function buildSonIndex(byMonth) {
   const rel = '../';
-  const items = Object.keys(byMonth).sort().map((k) => {
-    const [y, m] = k.split('-').map(Number);
-    const sons = byMonth[k].filter((x) => x.lun && x.lun.son);
-    return `<li><b><a href="${rel}son/${k}/">${y}년 ${m}월</a></b> — ${sons.map((x) => x.d + '일').join(', ')}</li>`;
-  }).join('\n        ');
-  const title = '월별 손없는날 — 이사·개업 좋은 날 달력';
-  const desc = `${Y0}년과 ${Y1}년 매달의 손없는날을 한 번에. 음력 끝자리 9·0일을 양력으로 계산했고, 각 달의 일진표와 절기 시각도 함께 봅니다.`;
+  const YF = today.m >= 11 ? Y1 : Y0;   /* 11월부터는 다음 해를 찾는 사람이 많다 */
+  const line = (k) => `<li><b><a href="${rel}son/${k}/">${k.slice(0, 4)}년 ${+k.slice(5)}월</a></b> — ${byMonth[k].filter((x) => x.lun && x.lun.son).map((x) => x.d + '일').join(', ')}</li>`;
+  const list = (y) => `<ul class="dp-list">\n        ${Object.keys(byMonth).sort().filter((k) => k.startsWith(y + '-')).map(line).join('\n        ')}\n      </ul>`;
+  /* 첫 화면 답 (2026-12-26) — 이달부터 석 달, 요일까지. 지난 날은 아래 스크립트가 흐리게 하고 다음 날을 맨 위에 적는다 */
+  const keys = Object.keys(byMonth).sort(), at = keys.indexOf(`${today.y}-${pad(today.m)}`);
+  const near = keys.slice(at, at + 3).map((k) => `<div class="sn-m"><a href="${rel}son/${k}/">${k.startsWith(today.y + '-') ? '' : k.slice(0, 4) + '년 '}${+k.slice(5)}월</a><p>${byMonth[k].filter((x) => x.lun && x.lun.son).map((x) => `<span data-d="${iso(x.y, x.m, x.d)}"${x.w % 6 ? '' : ' class="we"'}><b>${x.d}</b>${WD[x.w][0]}</span>`).join('')}</p></div>`).join('\n      ');
+  const nx = keys.slice(at, at + 2).flatMap((k) => byMonth[k]).find((x) => x.lun && x.lun.son && iso(x.y, x.m, x.d) >= iso(today.y, today.m, today.d));
+  const title = `${YF}년 손없는날 — 이사·개업 좋은 날 월별 달력`;
+  const desc = `${YF}년 손없는날을 1월부터 12월까지 요일과 함께. 다음 손없는날이 며칠인지 바로 보이고, 음력 끝자리 9·0일을 양력으로 계산했어요. 각 달의 일진표와 절기도 함께 봅니다.`;
+  const css = `<style>
+    .sn-next { margin: 14px 0 10px; padding: 14px 18px; background: var(--seal); color: #F6F1E8; border-radius: 14px; }
+    .sn-next small { display: block; font-size: 13px; color: #FBE3C4; }
+    .sn-next b { font-family: var(--serif); font-size: 24px; line-height: 1.4; }
+    .sn-next span { margin-left: 8px; font-size: 14.5px; }
+    .sn-m { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+    .sn-m > a { flex: 0 0 62px; padding: 10px 0; font-weight: 700; font-size: 15.5px; line-height: 1.35; color: var(--seal); text-decoration: none; word-break: keep-all; }
+    .sn-m p { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 0; }
+    .sn-m span { padding: 5px 0; text-align: center; font-size: 12px; line-height: 1.35; color: var(--muted); background: #FFFDF9; border: 1px solid var(--line-soft); border-radius: 9px; }
+    .sn-m span b { display: block; font-size: 17px; color: var(--ink); }
+    .sn-m .we, .sn-m .we b { color: var(--seal); }
+    .sn-m .past { opacity: .38; }
+    .sn-key { margin: 8px 0 18px; font-size: 13px; color: var(--muted); word-break: keep-all; }
+    .sn-old summary { padding: 12px 0; cursor: pointer; font-weight: 700; }
+    .sn-go { display: flex; align-items: center; justify-content: center; min-height: 48px; margin: 0 0 6px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font-size: 15px; font-weight: 700; text-decoration: none; }
+  </style>`;
   const body = `
   <article class="guide-article">
     <div class="ga-overline">손없는날</div>
-    <h1 class="ga-title">월별 손없는날 —<br>이사·개업 좋은 날</h1>
-    <p class="ga-meta">${Y0}년 · ${Y1}년 · 음력 9·10·19·20·29·30일</p>
-    <p class="ga-lead">손없는날은 음력 끝자리가 9와 0인 날로, 열흘에 이틀꼴로 옵니다. 손(損)이 하늘로 올라가 쉬는 날이라 이사와 개업, 계약을 잡는 날로 오래 쓰여 왔습니다. 달을 누르면 날짜별 일진표와 절기까지 나옵니다.</p>
+    <h1 class="ga-title">${YF}년 손없는날</h1>
+    ${nx ? `<div class="sn-next" id="sn-next"><small>다음 손없는날</small><b>${nx.m}월 ${nx.d}일 ${WD[nx.w]}</b><span></span></div>` : ''}
+    <div id="sn-near">
+      ${near}
+    </div>
+    <p class="sn-key">붉은 숫자는 주말이에요. 달 이름을 누르면 그달의 일진과 절기까지 나와요.</p>
+    <a class="sn-go" href="${rel}taegil/">내 띠와 부딪히는 날 빼고 고르기 →</a>
+    <script>
+(function () {
+  var n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; }, t = n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()), next = null;
+  document.querySelectorAll('#sn-near [data-d]').forEach(function (e) { var d = e.getAttribute('data-d'); if (d < t) e.classList.add('past'); else if (!next) next = d; });
+  var box = document.getElementById('sn-next'); if (!box || !next) return;
+  var a = next.split('-'), left = Math.round((Date.UTC(+a[0], a[1] - 1, +a[2]) - Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) / 864e5);
+  box.querySelector('b').textContent = +a[1] + '월 ' + +a[2] + '일 ' + '일월화수목금토'[new Date(+a[0], a[1] - 1, +a[2]).getDay()] + '요일';
+  box.querySelector('span').textContent = left === 0 ? '바로 오늘이에요' : left === 1 ? '내일이에요' : left + '일 남았어요';
+})();
+    </script>
     <div class="ga-body">
-      <ul class="dp-list">
-        ${items}
-      </ul>
-      <p>모두의 손없는날이 나의 길일은 아닙니다. 내 일지와 충이 드는 날은 손없는날이어도 흔들립니다. <a href="${rel}">내 사주를 넣으면</a> 손없는날 중 나에게도 트이는 날만 골라 드립니다.</p>
-      <p>손없는날에 황도일과 내 띠·일지의 충까지 한 달력에서 보려면 <a href="${rel}taegil/">택일 달력</a>을 쓰세요.</p>
-      <p class="callout"><a href="${rel}day/">날짜별 일진</a> · <a href="${rel}jeolgi/${Y0}/">${Y0}년 절기</a> · <a href="${rel}lunar/">음력 기념일 변환</a></p>
+      <h2>${YF}년 달마다 손없는날</h2>
+      ${list(YF)}
+      <details class="sn-old"><summary>${YF === Y0 ? Y1 : Y0}년 손없는날 보기</summary>
+      ${list(YF === Y0 ? Y1 : Y0)}
+      </details>
+      <h2>손없는날이란</h2>
+      <p>음력 날짜가 9와 0으로 끝나는 날이에요. 사람을 따라다니며 방해하던 손(損)이 이날은 하늘로 올라가 쉰다고 해서, 이사나 개업 날로 오래 골라 왔어요. 이삿짐센터는 이날 예약이 먼저 차요.</p>
+      <p class="callout"><a href="${rel}guide/son-eomneun-nal.html">손없는날 계산법</a> · <a href="${rel}day/">날짜별 일진</a> · <a href="${rel}jeolgi/${YF}/">${YF}년 절기</a> · <a href="${rel}lunar/">음력 기념일 변환</a></p>
     </div>
     ${coupangBox('son')}<div class="ga-cta">
-      <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>내 사주 기준 길일 찾기</span></a>
+      <a class="btn-primary" href="${rel}taegil/"><span class="seal-dot" aria-hidden="true"></span><span>내 띠까지 넣어 날짜 고르기</span></a>
     </div>
   </article>`;
-  write('son', shell({ rel, title, desc, canonical: SITE + '/son/', nav: NAV(rel), extraHead: STYLE, jsonld: breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '월별 손없는날', url: SITE + '/son/' }]), body }));
+  write('son', shell({ rel, noMid: true, title, desc, canonical: SITE + '/son/', nav: NAV(rel), extraHead: STYLE + css, jsonld: breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '월별 손없는날', url: SITE + '/son/' }]), body }));
   addUrl('/son/', iso(today.y, today.m, today.d));
 }
 

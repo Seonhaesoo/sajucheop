@@ -100,6 +100,7 @@
             <a href="lunar/">음력 기념일</a>
             <a href="jungguk-dallyeok/">중국 황실 달력</a>
             <a href="samjae/">삼재</a>
+            <a href="sinsal/">신살 찾기</a>
             <a href="#taegil" id="menu-taegil">출산 택일 <i class="mp-beta">베타</i></a>
             <a href="test/">일간 테스트</a>
           </div>
@@ -388,7 +389,7 @@
         <li><a href="guide/sipseong.html"><span><b>십성 한눈에</b><small>내 사주 속 열 가지 역할</small></span></a></li>
         <li><a href="guide/yongsin.html"><span><b>용신이란?</b><small>내 사주에 필요한 오행 찾기</small></span></a></li>
         <li><a href="guide/gunghap-howto.html"><span><b>궁합 보는 법</b><small>일간·일지·오행 순서로</small></span></a></li>
-        <li><a href="guide/dohwasal.html"><span><b>도화살·역마살·화개살</b><small>겁먹지 않고 읽기</small></span></a></li>
+        <li><a href="sinsal/"><span><b>도화살·역마살·화개살</b><small>내 사주에 있는지 찾기</small></span></a></li>
       </ul>
       <a class="hi-more" href="guide/">서재 전체 보기</a>
       </div>
@@ -420,6 +421,7 @@
         <a href="2027/">2027 신년운세</a>
         <a href="day/">오늘의 일진</a>
         <a href="son/">손없는날</a>
+        <a href="sinsal/">신살 찾기</a>
         <a href="jeolgi/">절기</a>
       </nav>
       <div class="footer-row">
@@ -509,6 +511,9 @@
       <p class="reading-body" id="r-sip-body"></p>
       <div class="pill-row" id="r-sip-pills"></div>
     </div>
+
+    <!-- 신살 — js/shensha.js 규칙, 말은 js/sinsal.js (2026-12-26) -->
+    <a class="card rise today-teaser" id="r-sinsal" href="sinsal/" hidden></a>
 
     <button class="card rise today-teaser" id="btn-to-today">
       <span class="tt-ganji" id="tt-ganji"></span>
@@ -1208,6 +1213,8 @@
 <script src="js/gunghap.js"></script>
 <script src="js/daily-quotes.js"></script>
 <script src="js/ilju-slugs.js"></script>
+<script src="js/shensha.js"></script>
+<script src="js/sinsal.js"></script>
 <script src="js/taegil.js"></script>
 <script src="https://t1.kakaocdn.net/kakao_js_sdk/2.8.2/kakao.min.js"></script>
 <script src="js/cinema.js"></script>

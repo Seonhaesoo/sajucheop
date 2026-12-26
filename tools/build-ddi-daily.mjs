@@ -7,7 +7,7 @@ import path from 'node:path';
 import { loadEngine, kstToday, ROOT_DIR } from './engine.mjs';
 import { shell, esc, breadcrumb } from './page-shell.mjs';
 import { makeWolun, monthKey } from './wolun-lib.mjs';
-import { DDI, TRAIT, REL, DAY_REL, DAY_STEM, SIP_LINE, EL_HAN, EL_COLOR, EL_DIR, EL_NUM, YUKHAP, relations, elRelation, josa, ddiDreamLink, DREAM_SITE } from './ddi-data.mjs';
+import { DDI, TRAIT, REL, DAY_REL, DAY_STEM, SIP_ONE, SIP_LINE, EL_HAN, EL_COLOR, EL_DIR, EL_NUM, YUKHAP, relations, elRelation, josa, ddiDreamLink, DREAM_SITE } from './ddi-data.mjs';
 
 const { M, I, Lunar } = loadEngine();
 /* 이달의 띠별 운세(/wolun/, build-wolun.mjs) — 그날이 속한 절기 달 페이지로 잇는다 */
@@ -44,7 +44,7 @@ const DREAMS = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'tools', 'sister-d
 const firstSent = (s) => (String(s).match(/^[\s\S]*?[.!?](?=\s|$)/) || [String(s)])[0].trim();
 const NAV = (rel) => [{ href: rel, label: '사주 보기' }, { href: rel + 'day/', label: '날짜별 일진' }, { href: rel + 'ddi-gunghap/', label: '띠 궁합' }];
 const STYLE = `<style>
-    .td-hero { margin: 0 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
+    .td-hero { margin: 12px 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
     .td-hero .td-over { font-size: 12px; letter-spacing: 3px; color: #E0B04A; }
     .td-hero .td-han { font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 700; letter-spacing: 4px; margin: 6px 0 0; }
     .td-hero .td-score { font-size: 44px; font-weight: 700; color: #E0B04A; line-height: 1.1; margin-top: 6px; }
@@ -63,6 +63,20 @@ const STYLE = `<style>
     .td-list li b { display: inline-block; min-width: 72px; }
     .td-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
     .td-chips a { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: inherit; background: #FFFDF9; }
+    .td-12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 14px 0 0; }
+    .td-12 a { padding: 9px 2px 8px; text-align: center; text-decoration: none; color: var(--ink); background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }
+    .td-12 small { display: block; font-size: 13px; color: var(--muted); }
+    .td-12 b { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.25; }
+    .td-12 .hi { background: var(--seal); border-color: var(--seal); color: #F6F1E8; } .td-12 .hi small { color: #FBE3C4; }
+    .td-12 .lo { background: var(--paper-deep); }
+    .td-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
+    .td-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; background: var(--paper-deep); border: 1px solid var(--line); }
+    .td-key .hi::before { background: var(--seal); border-color: var(--seal); }
+    .td-key a { margin-left: auto; padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--seal); text-decoration: none; }
+    .td-table td small { color: var(--muted); font-size: 12.5px; }
+    .td-how { font-size: 13.5px; color: var(--muted); }
+    .td-next { display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin: 14px 0 16px; padding: 10px 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+    .td-next b { white-space: nowrap; font-size: 15.5px; color: var(--seal); } .td-next span { flex: 1; color: var(--muted); } .td-next i { font-style: normal; color: var(--seal); }
     .td-chips a.on { border-color: var(--seal); color: var(--seal); font-weight: 700; }
   </style>`;
 
@@ -86,6 +100,8 @@ function dayInfo(y, m, d) {
   return { y, m, d, w: weekday(y, m, d), stem: p.stem, branch: p.branch, g: M.ganjiName(p.stem, p.branch), idx60, lun: lunarOf(y, m, d), st: M.STEMS[p.stem], br: M.BRANCHES[p.branch] };
 }
 
+/* 오행이 같은 띠끼리의 순번(쥐·돼지 / 소·용·양·개 / 호랑이·토끼 / 뱀·말 / 원숭이·닭) — 같은 날 재물·일 글이 서로 겹치지 않게 한다 (2026-12-26) */
+const SAME_EL = [0, 0, 0, 1, 1, 0, 1, 2, 0, 1, 3, 1];
 /* 띠 × 날 → 점수와 텍스트 */
 export function fortune(day, a) {
   const D = DDI[a];
@@ -101,7 +117,7 @@ export function fortune(day, a) {
   const RT = DAY_REL[primary], ST = DAY_STEM[flip(er)];
   const map = { dh: `${day.br.kor}(${day.br.han})`, my: D.animal, mh: `${M.BRANCHES[a].kor}(${D.han})` };
   const luckyBranch = YUKHAP[a];
-  return { score, rels, primary, sip: ST.key, one: RT.one, total: josa(fill(pick(RT.total, seed), map)), love: RT.love, health: RT.health, money: pick(ST.money, seed), work: pick(ST.work, seed >> 1),
+  return { score, rels, primary, sip: ST.key, one: RT.one, total: josa(fill(pick(RT.total, seed), map)), love: pick([].concat(RT.love), seed), health: pick([].concat(RT.health), seed), money: pick(ST.money, day.idx60 + SAME_EL[a]), work: pick(ST.work, (day.idx60 >> 1) + SAME_EL[a]),
     lucky: { color: EL_COLOR[day.st.el], num: EL_NUM[D.el], hour: HOURS[luckyBranch], dir: EL_DIR[day.st.el] } };
 }
 /* elRelation(dayEl, myEl): 'gen' = 일진이 나를 생(인성) 등 — 내 입장으로 뒤집기 */
@@ -110,13 +126,17 @@ function flip(er) { return { gen: 'gen_by', gen_by: 'gen', ctl: 'ctl_by', ctl_by
 const years = (a, y) => { const out = []; for (let yy = y - 6; yy >= 1930; yy -= 1) if (((yy - 4) % 12 + 12) % 12 === a) out.push(yy); return out.slice(0, 7); };
 const yearStem = (yy) => ((yy - 4) % 10 + 10) % 10;
 
-function ddiPage(day, a, kind) {
-  const D = DDI[a], f = fortune(day, a), rel = '../../../', grade = dayGrade(f.score);
+/* 글은 '오늘'로 쓰여 있다 — 내일 페이지에서는 '내일'로 읽히게 */
+const forTomorrow = (s) => s.replace(/내일로 미루세요/g, '다음 날로 미루세요').replace(/오늘/g, '내일');
+
+function ddiPage(day, a, kind, other) {
+  const D = DDI[a], f = fortune(day, a), o = fortune(other, a), rel = '../../../', grade = dayGrade(f.score);
   const NY = NY2027[a];
   if (!NY || NY.slug !== D.slug) throw new Error('ny2027-ddi.json 순서가 띠와 다름: ' + D.slug);
   const base = kind === 'today' ? '/today/ddi/' : '/tomorrow/ddi/';
   const url = `${base}${D.slug}/`;
-  const label = kind === 'today' ? '오늘' : '내일';
+  const label = kind === 'today' ? '오늘' : '내일', oKind = kind === 'today' ? 'tomorrow' : 'today';
+  if (kind === 'tomorrow') for (const k of ['total', 'love', 'health', 'money', 'work']) f[k] = forTomorrow(f[k]);
   const dateTxt = `${day.y}년 ${day.m}월 ${day.d}일 ${WD[day.w]}`;
   const title = `${label}의 ${D.animal}띠 운세 — ${day.m}월 ${day.d}일 ${f.score}점, ${f.one}`;
   const desc = `${dateTxt} ${D.animal}띠 ${label}의 운세. 일진 ${day.g.kor}(${day.g.han})일과 ${D.han}의 관계는 ${f.rels.map((r) => REL[r].label).join('·') || '무난'}, ${f.score}점. 총운·재물·애정·일·건강과 출생연도별 한 줄, 행운의 시간과 색.`;
@@ -134,8 +154,9 @@ function ddiPage(day, a, kind) {
       <div class="td-sub">${f.one} · ${f.rels.map((r) => REL[r].label).join('·') || '합충 없음'} · ${f.sip}의 날</div>
       <div class="td-bar"><i style="width: ${f.score}%"></i></div>
     </div>
-    <div class="push-box" data-push data-ddi="${D.slug}" data-name="${D.animal}띠"><p class="push-text"><b>🔔 매일 내가 정한 시간에 ${D.animal}띠 운세를 알림으로 받기</b></p></div>
     <p class="ga-lead">${esc(f.total)}</p>
+    <a class="td-next" href="${rel}${oKind}/ddi/${D.slug}/"><b>${kind === 'today' ? '내일은' : '오늘은'} ${o.score}점</b><span>${o.score > f.score ? '더 좋아요' : o.score < f.score ? '조금 낮아요' : '비슷해요'} · ${o.one}</span><i aria-hidden="true">→</i></a>
+    <div class="push-box" data-push data-ddi="${D.slug}" data-name="${D.animal}띠"><p class="push-text"><b>🔔 매일 내가 정한 시간에 ${D.animal}띠 운세를 알림으로 받기</b></p></div>
 
     <div class="ga-body">
       <h2>재물</h2>
@@ -191,7 +212,7 @@ function ddiPage(day, a, kind) {
       { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: iso(day.y, day.m, day.d), dateModified: iso(day.y, day.m, day.d), inLanguage: 'ko', author: { '@type': 'Organization', name: '사주첩' }, publisher: { '@type': 'Organization', name: '사주첩' }, mainEntityOfPage: SITE + url }],
     body
   }));
-  return { url, score: f.score, one: f.one, rels: f.rels, slug: D.slug, name: D.animal + '띠', grade: grade.label, lucky: f.lucky };
+  return { url, score: f.score, one: f.one, rels: f.rels, sip: f.sip, slug: D.slug, name: D.animal + '띠', grade: grade.label, lucky: f.lucky };
 }
 
 function indexPage(day, kind, items) {
@@ -202,20 +223,24 @@ function indexPage(day, kind, items) {
   const dn = I.daysFromCivil(day.y, day.m, day.d), dream = DREAMS[((dn % DREAMS.length) + DREAMS.length) % DREAMS.length];
   const title = `${label}의 띠별 운세 — ${day.m}월 ${day.d}일 12띠 점수와 한 줄 흐름`;
   const desc = `${dateTxt} ${label}의 띠별 운세. 일진 ${day.g.kor}(${day.g.han})일 기준으로 쥐띠부터 돼지띠까지 12띠 점수, 총운·재물·애정·일·건강, 출생연도별 한 줄. 매일 아침 갱신.`;
-  const rows = sorted.map((it) => `<tr><td><a href="${rel}${kind}/ddi/${DDI[it.i].slug}/">${DDI[it.i].animal}띠</a></td><td class="sc">${it.score}점</td><td>${it.one}</td><td>${it.rels.map((r) => REL[r].label).join('·') || '무난'}</td></tr>`).join('\n        ');
+  const rows = sorted.map((it) => `<tr><td><a href="${rel}${kind}/ddi/${DDI[it.i].slug}/">${DDI[it.i].animal}띠</a></td><td class="sc">${it.score}점</td><td>${it.one}<br><small>${SIP_ONE[it.sip]}</small></td><td>${it.rels.map((r) => REL[r].label).join('·') || '합충 없음'}</td></tr>`).join('\n        ');
+  /* 첫 화면 답 — 쥐띠부터 차례로 점수, 가장 높은 띠와 낮은 띠는 색으로 */
+  const grid = items.map((it, i) => `<a href="${rel}${kind}/ddi/${DDI[i].slug}/"${i === sorted[0].i ? ' class="hi"' : i === sorted[11].i ? ' class="lo"' : ''}><small>${DDI[i].animal}띠</small><b>${it.score}</b></a>`).join('');
   const body = `
   <article class="guide-article">
     <div class="ga-overline">${label}의 띠별 운세</div>
     <h1 class="ga-title">${label}의 띠별 운세 —<br>${day.m}월 ${day.d}일 ${WD[day.w]}</h1>
     <p class="ga-meta">일진 ${day.g.kor}(${day.g.han})일 · ${day.st.kor}${day.st.el}의 기운 · 매일 아침 갱신</p>
-    <p class="ga-lead">${label}의 일진은 ${day.g.kor}(${day.g.han})일입니다. ${josa(`지지 ${day.br.kor}(${day.br.han})와`)} 내 띠의 지지가 합인지 충인지, 천간 ${day.st.kor}(${day.st.han})의 오행이 내 띠에게 무엇으로 드는지로 열두 띠의 하루를 읽습니다. 가장 순한 띠는 <b>${DDI[sorted[0].i].animal}띠</b>(${sorted[0].score}점), 한 템포 쉬어 갈 띠는 <b>${DDI[sorted[11].i].animal}띠</b>(${sorted[11].score}점)입니다.</p>
+    <div class="td-12" role="group" aria-label="${label} 띠별 점수">${grid}</div>
+    <p class="td-key"><span class="hi">가장 순한 띠</span><span class="lo">쉬어 갈 띠</span><a href="${rel}${kind === 'today' ? 'tomorrow' : 'today'}/ddi/">${kind === 'today' ? '내일 점수 보기 →' : '← 오늘 점수 보기'}</a></p>
     <div class="push-box" data-push><p class="push-text"><b>🔔 매일 내가 정한 시간에 내 띠 운세를 알림으로 받기</b></p></div>
     <div class="ga-body">
-      <h2>12띠 점수</h2>
+      <h2>점수가 높은 띠부터</h2>
       <table class="td-table">
         <tr><th>띠</th><th>점수</th><th>한 줄</th><th>일진과의 관계</th></tr>
         ${rows}
       </table>
+      <p class="td-how">점수는 ${label}의 일진 ${day.g.kor}(${day.g.han})과 내 띠가 합인지 충인지, ${day.st.kor}${day.st.el}의 기운이 내 띠에 어떻게 닿는지로 매겨요.</p>
       <p class="callout"><b>2027년 띠별 운세</b>: ${ny[0].animal}띠 ${ny[0].score}점부터 ${ny[11].animal}띠 ${ny[11].score}점까지, 12띠 점수와 좋은 달·나이별 운세. <a href="${rel}2027/ddi/">보러 가기 →</a></p>
       <p class="callout"><b>${label}의 꿈해몽 · ${esc(dream.t)}</b>: ${esc(firstSent(dream.lead))} <a href="${DREAM_SITE}${dream.u}">꿈첩에서 상황별로 보기 →</a> · <a href="${DREAM_SITE}/d/">꿈해몽 사전 전체 목록</a></p>
       <p class="callout">${kind === 'today' ? `<a href="${rel}tomorrow/ddi/">내일의 띠별 운세 →</a>` : `<a href="${rel}today/ddi/">← 오늘의 띠별 운세</a>`} · <a href="${rel}${wolunUrl(day).url}">${wolunUrl(day).m}월 띠별 운세</a> · <a href="${rel}day/${iso(day.y, day.m, day.d)}/">${day.m}월 ${day.d}일 일진 (일간별 흐름)</a> · <a href="${rel}ddi-gunghap/">띠 궁합표</a> · <a href="${rel}2027/">2027년 띠별 운세</a></p>
@@ -237,7 +262,8 @@ const urls = [];
 const pushDays = {};   /* 날짜 → 띠별 알림 문구 (오늘·내일) */
 for (const [kind, dt] of [['today', today], ['tomorrow', tmr]]) {
   const day = dayInfo(dt.y, dt.m, dt.d);
-  const items = DDI.map((_, a) => ddiPage(day, a, kind));
+  const od = kind === 'today' ? tmr : today, other = dayInfo(od.y, od.m, od.d);
+  const items = DDI.map((_, a) => ddiPage(day, a, kind, other));
   indexPage(day, kind, items);
   /* 아침 알림용 요약 — push-worker 가 구독자가 고른 시간마다 읽어 띠마다 한 통씩 보낸다(docs/js/push.js 로 구독). 오늘·내일을 함께 두어 봇이 늦은 새벽에도 어제 것이 가지 않게 한다. 링크는 받는 날의 /today/ */
   pushDays[iso(dt.y, dt.m, dt.d)] = items.map((it) => ({ slug: it.slug, name: it.name, score: it.score, title: `오늘의 ${it.name} 운세 ${it.score}점 · ${it.grade}`, body: `${it.one}. 행운의 시간 ${it.lucky.hour}, 색 ${it.lucky.color}`, url: `${SITE}/today/ddi/${it.slug}/` }));

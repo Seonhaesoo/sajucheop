@@ -67,7 +67,7 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 <a href="../index.html">사주 풀이</a>에서 생년월일시를 넣으면 일간과 네 지지가 명식 한 화면에 나옵니다. 위 표에서 일간의 귀인 지지 두 글자를 찾아 명식의 지지와 맞춰 보세요. 대운 흐름 화면에서는 귀인 글자가 들어오는 대운이 언제인지도 가늠할 수 있습니다.</p>
     `,
-    cta: { href: '../index.html', label: '내 사주의 귀인 자리 찾기' },
+    cta: { href: '../sinsal/', label: '내 사주의 귀인 자리 찾기' },
   },
   {
     slug: 'gongmang',
@@ -126,7 +126,7 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 <a href="../index.html">사주 풀이</a>에서 명식을 세우면 일주 두 글자가 바로 나옵니다. 위 표에서 일주가 속한 순을 찾고, 공망 두 글자가 년지·월지·시지에 있는지 맞춰 보세요. 특정한 날이 어느 간지인지는 <a href="../manse/">만세력</a>에서 날짜별 일진으로 확인할 수 있습니다.</p>
     `,
-    cta: { href: '../index.html', label: '내 사주의 공망 찾아보기' },
+    cta: { href: '../sinsal/', label: '내 사주의 공망 찾아보기' },
   },
   {
     slug: 'sibi-unseong',
@@ -314,7 +314,7 @@ export const ARTICLES = [
 
       <p class="callout">사주첩 <a href="../index.html">사주 풀이</a>에서 명식을 세우면 일주와 월주를 바로 확인할 수 있습니다. 두 기둥 가운데 갑진·을미·병술·정축·무진·임술·계축이 있는지 보고, 있다면 위 표에서 일지의 십성과 12운성을 함께 살펴보세요.</p>
     `,
-    cta: { href: '../index.html', label: '내 일주·월주 확인하기' },
+    cta: { href: '../sinsal/', label: '내 사주에 백호살 있는지 찾기' },
   },
   {
     slug: 'wonjinsal',
@@ -377,7 +377,7 @@ export const ARTICLES = [
         <li><strong>"원진은 띠 궁합에만 쓴다"?</strong> 앞에서 본 것처럼 명식 안의 지지끼리, 운과 원국 사이에서도 봅니다.</li>
       </ul>
 
-      <p class="callout">사주첩 <a href="../ddi-gunghap/">띠 궁합표</a>는 원진을 포함한 지지 관계와 두 띠의 오행으로 12띠×12띠 점수를 매기고, 칸을 누르면 연애·결혼·친구·가족으로 만났을 때의 풀이를 보여 줍니다. 두 사람의 일간과 일지까지 비교하려면 <a href="../gunghap/">일간 궁합표</a>나 <a href="../index.html">사주 풀이</a>의 궁합 기능을 쓰면 됩니다.</p>
+      <p class="callout">사주첩 <a href="../ddi-gunghap/">띠 궁합표</a>는 원진을 포함한 지지 관계와 두 띠의 오행으로 12띠×12띠 점수를 매기고, 칸을 누르면 연애·결혼·친구·가족으로 만났을 때의 풀이를 보여 줍니다. 내 사주 안에 원진이 있는지는 <a href="../sinsal/">신살 찾기</a>에서 볼 수 있습니다. 두 사람의 일간과 일지까지 비교하려면 <a href="../gunghap/">일간 궁합표</a>나 <a href="../index.html">사주 풀이</a>의 궁합 기능을 쓰면 됩니다.</p>
     `,
     cta: { href: '../ddi-gunghap/', label: '띠 궁합표에서 원진 보기' },
   },

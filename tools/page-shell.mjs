@@ -67,7 +67,8 @@ function midInsert(body, html) {
       : [Math.max(1, Math.floor(at.length * 0.4))];
     let out = s;
     for (const k of picks.sort((a, b) => b - a)) {        // 뒤에서부터 넣어야 앞 자리가 안 밀린다
-      const i = at[Math.min(k, at.length - 1)];
+      let i = at[Math.min(k, at.length - 1)];
+      if (s.startsWith('<h2 class="qs-title"', i)) i = at[k + 1] || at[k - 1];   /* 바로 사주 입력칸(검은 상자) 안에 배너가 끼지 않게 다음 소제목으로 (2026-12-26) */
       out = out.slice(0, i) + '\n' + html + '\n' + out.slice(i);
     }
     return out;

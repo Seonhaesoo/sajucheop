@@ -2,7 +2,7 @@
  *  계산 코어: docs/js/taegil-day.js (window.TaegilDay) — 빌드(예시)와 브라우저가 같은 코드를 쓴다.
  *   일진·절기 = docs/js/manseryeok.js(만세력·사주 계산기 엔진), 음력·손없는날 = docs/js/vendor-korean-lunar.js(/son/·/manse/ 와 같은 자료)
  *  빌드 때 대조(다르면 멈춤): 절기 날짜 ↔ 발표 시각 표(solar-terms-data.mjs) · 월지 ↔ 엔진 월주 · 2027년 공휴일 ↔ 발표 목록
- *  생년월일은 브라우저 밖으로 나가지 않는다(주소의 # 뒤에만 담김). 날짜별 페이지를 찍어 내지 않는다 — 이 한 장뿐.
+ *  생년월일은 브라우저 밖으로 나가지 않는다(주소 # 뒤에도 넣지 않는다, 2026-12-26). 날짜별 페이지를 찍어 내지 않는다 — 이 한 장뿐.
  *  수정일: 글 영역(스크립트 제외)이 이전 빌드와 같으면 예전 날짜 유지. 예시는 '다음 달'이라 달이 바뀐 뒤 다시 돌리면 그날로 바뀐다.
  * 사용: node tools/build-taegil.mjs */
 import { coupangBox } from './coupang.mjs';
@@ -74,10 +74,10 @@ const faq = [
 const ruleBlock = (r, extra) => `<h3>${r.name} <small style="font-size: 12px; color: var(--faint); font-weight: 500;">전통 택일 관습</small></h3>\n      <p>${r.line}${extra ? ' ' + extra : ''}</p>`;
 
 const form = `<form class="tk-form" id="tk-form" action="." onsubmit="return false;">
-        <div class="tk-l">무엇을 위한 날인가요</div>
         <div class="tk-seg" role="radiogroup" aria-label="목적">
           ${T.PURPOSES.map((p, i) => `<label><input type="radio" name="tk-p" value="${p.key}"${i === 0 ? ' checked' : ''}><span>${p.label}</span></label>`).join('')}
         </div>
+        <details class="tk-more" id="tk-more"><summary>생일 · 기간 · 요일도 넣기</summary>
         <div class="tk-row">
           <label>시작 달<select id="tk-start"></select></label>
           <label>기간<select id="tk-n"><option value="1">1개월</option><option value="2">2개월</option><option value="3" selected>3개월</option><option value="4">4개월</option><option value="6">6개월</option></select></label>
@@ -94,7 +94,8 @@ const form = `<form class="tk-form" id="tk-form" action="." onsubmit="return fal
           <label>월<select id="tk-bm"></select></label>
           <label>일<select id="tk-bd"></select></label>
         </div>
-        <p class="tk-note">생년월일을 넣으면 일진이 내 띠·일지와 충인 날과 합인 날을 표시해요. 태어난 시간은 쓰지 않아요. 입력값은 이 브라우저 안에서만 계산하고 서버로 보내지 않아요.</p>
+        <p class="tk-note">생일을 넣으면 내 띠나 태어난 날과 부딪히는 날(충)은 빼고, 잘 맞는 날(합)은 앞에 놓아요. 생일은 저장하거나 보내지 않아요.</p>
+        </details>
         <noscript><p class="tk-note">자바스크립트를 켜면 달력이 열려요. 꺼 둔 상태에서는 아래 예시와 기준 설명을 볼 수 있어요.</p></noscript>
       </form>
       <div id="tk-out" class="tk-out" aria-live="polite"></div>`;
@@ -102,9 +103,8 @@ const form = `<form class="tk-form" id="tk-form" action="." onsubmit="return fal
 const body = `
   <article class="guide-article">
     <div class="ga-overline">택일 달력</div>
-    <h1 class="ga-title">택일 달력 —<br>이사·결혼·개업·계약 날짜 고르기</h1>
-    <p class="ga-meta">손없는날 · 황도일 · 월파일 · 절기 경계 · 내 띠·일지와 충·합 · 브라우저 안에서만 계산</p>
-    <p class="ga-lead">목적과 기간을 고르면 날마다 전통 택일에서 보던 기준을 달력에 표시하고, 표시가 많이 겹치는 날부터 후보로 추려요. 생년월일을 넣으면 내 띠·일지와 충인 날은 빼고 합인 날은 더해요. 모두 전통 택일 관습이고 검증된 근거가 아니에요. 왜 그렇게 표시했는지는 날마다 한 줄씩 적어 두었어요.</p>
+    <h1 class="ga-title">택일 달력 —<br>이사·결혼 좋은 날</h1>
+    <p class="ga-lead">무엇을 할지만 고르세요. 가까운 좋은 날부터 보여 드려요.</p>
     <div class="ga-body">
       ${form}
       <h2>미리 계산한 예시 — ${EX.y}년 ${EX.m}월 이사</h2>
@@ -161,7 +161,7 @@ const body = `
         <li>띠는 입춘 기준 년지예요. 일진은 자정에 바뀌는 것으로 계산해요.</li>
         <li>이 달력은 날짜를 고를 때 참고하는 전통 관습 정리예요. 길흉을 보장하지 않아요.</li>
       </ul>
-      <p class="callout">모든 계산은 이 브라우저 안에서만 해요. 주소를 복사하면 고른 조건이 # 뒤에 담겨 같은 화면을 다시 볼 수 있어요. <a href="${REL}son/">월별 손없는날</a> · <a href="${REL}manse/">만세력</a> · <a href="${REL}day/">날짜별 일진</a> · <a href="${REL}guide/hapchung.html">합과 충</a></p>
+      <p class="callout">모든 계산은 이 브라우저 안에서만 해요. 주소를 복사하면 고른 목적과 기간으로 다시 볼 수 있어요. 생일은 주소에 담지 않아요. <a href="${REL}son/">월별 손없는날</a> · <a href="${REL}manse/">만세력</a> · <a href="${REL}day/">날짜별 일진</a> · <a href="${REL}guide/hapchung.html">합과 충</a></p>
     </div>
     ${coupangBox('son')}<div class="ga-cta">
       <a class="btn-primary" href="${REL}"><span class="seal-dot" aria-hidden="true"></span><span>내 사주 여덟 글자 보기</span></a>
@@ -248,9 +248,18 @@ const body = `
       if (t[0].bad) { notes.push(t[1] + ' 생년월일을 다시 확인해 주세요. 해·월·일을 모두 넣어야 해요.'); return; }
       try { people.push(T.person(t[0].y, t[0].m, t[0].d, t[1])); } catch (e) { notes.push(t[1] + ' 생년월일을 계산하지 못했어요.'); }
     });
-    var res = T.scan(sy, sm, n, pk, { people: people, wd: wd, fromDn: todayDn, top: 10 });
+    var res = T.scan(sy, sm, n, pk, { people: people, wd: wd, fromDn: todayDn, top: 400 });
 
-    var h = '<div class="tk-sum"><b>' + P.label + '</b> · ' + sy + '년 ' + sm + '월부터 ' + n + '개월 <span>' + esc(P.hint) + '</span></div>';
+    /* 첫 화면 답 — 날짜가 가장 빠른 후보 하나와, 그날이 평일이면 쉬는 날 하나 더 (2026-12-26) */
+    var soon = res.ranked.slice().sort(function (a, b) { return a.f.dn - b.f.dn; });
+    var strong = soon.filter(function (r) { return r.ev.grade === 'good'; }), best = strong[0] || soon[0];
+    var rest = best && !best.f.rest ? (strong.filter(function (r) { return r.f.rest; })[0] || soon.filter(function (r) { return r.f.rest; })[0]) : null;
+    res.ranked = res.ranked.slice(0, 10);
+    var dlab = function (f) { return (f.y !== now.getFullYear() ? f.y + '년 ' : '') + T.dateLabel(f); };
+    var left = best ? best.f.dn - todayDn : 0;
+    var h = '<div class="tk-sum"><small>' + P.label + ' — ' + (left > 45 ? '이 기간에서 가장 빠른' : '가장 가까운') + ' 좋은 날</small>' + (best ?
+      '<button type="button" data-dn="' + best.f.dn + '"><b>' + dlab(best.f) + '</b><i>' + (left === 0 ? '오늘' : left === 1 ? '내일' : left + '일 뒤') + '</i></button><span>' + best.ev.plus.map(function (x) { return esc(x.label); }).join(' · ') + '</span>' +
+      (rest ? '<button type="button" class="we" data-dn="' + rest.f.dn + '">쉬는 날로는 <b>' + dlab(rest.f) + '</b></button>' : '') : '<b>이 기간에는 없어요</b><span>기간을 늘리거나 요일을 넓혀 보세요.</span>') + '</div>';
     people.forEach(function (p) {
       var cd = M.BRANCHES[(p.dayBranch + 6) % 12], cy = M.BRANCHES[(p.yearBranch + 6) % 12];
       h += '<p class="tk-person"><b>' + p.who + '</b> ' + p.y + '년 ' + p.m + '월 ' + p.d + '일생 · 일주 ' + p.ilju + ' · ' + p.ddi + '<br>' +
@@ -320,10 +329,8 @@ const body = `
       else done(false);
     });
 
-    /* 주소 조각(#)에만 담는다 — 서버로 가지 않는다 */
+    /* 고른 조건만 주소 조각(#)에 담는다. 생년월일은 넣지 않는다 — 방문 통계가 # 뒤까지 적을 수 있다 */
     var q = 'p=' + pk + '&s=' + $('#tk-start').value + '&n=' + n + '&w=' + wd;
-    if (ba && !ba.bad) q += '&a=' + T.iso(ba.y, ba.m, ba.d);
-    if (bb && !bb.bad) q += '&b=' + T.iso(bb.y, bb.m, bb.d);
     if (selRow) q += '&d=' + T.iso(selRow.f.y, selRow.f.m, selRow.f.d);
     try { history.replaceState(null, '', '#' + q); } catch (e) { /* 무시 */ }
   }
@@ -343,6 +350,7 @@ const body = `
       else { $('#tk-' + t[0] + 'y').value = ''; $('#tk-' + t[0] + 'm').value = ''; $('#tk-' + t[0] + 'd').value = ''; }
     });
     var d = p.d && p.d.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);
+    if (p.a || p.b || (p.n && p.n !== '3') || (p.s && p.s !== $('#tk-start').options[0].value)) $('#tk-more').open = true;   /* 예전 주소에 생일이 담겨 있으면 되살리고, 그리면서 주소에서는 지운다 */
     selected = d ? T.dnOf(+d[1], +d[2], +d[3]) : null;
     return true;
   }
@@ -360,12 +368,13 @@ const body = `
   </script>`;
 
 const STYLE = `<style>
-    .tk-form { margin: 10px 0 16px; padding: 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }
+    .tk-form { margin: 10px 0 12px; padding: 14px 14px 4px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }
     .tk-l, .tk-form label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
     .tk-l small { font-weight: 500; color: var(--faint); margin-left: 4px; }
     .tk-seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 6px; }
     .tk-seg label { flex: 1; text-align: center; padding: 10px 4px; font-size: 14px; font-weight: 500; cursor: pointer; background: #fff; border-left: 1px solid var(--line); }
     .tk-seg label:first-child { border-left: 0; }
+    .tk-seg { margin-top: 0; }
     .tk-seg input { position: absolute; opacity: 0; width: 0; height: 0; }
     .tk-seg label:has(input:checked) { background: var(--seal); color: #F6F1E8; font-weight: 700; }
     .tk-seg label:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
@@ -377,8 +386,16 @@ const STYLE = `<style>
     .tk-note { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; line-height: 1.55; }
     .tk-warn { font-size: 13px; color: var(--seal-deep); margin: 8px 0; }
     .tk-out:empty { display: none; }
-    .tk-sum { padding: 12px 14px; background: #211C15; color: #F6F1E8; border-radius: 12px; font-size: 14px; }
-    .tk-sum span { display: block; font-size: 12.5px; color: #CFC6B5; margin-top: 4px; }
+    .tk-sum { padding: 14px 16px; background: var(--seal); color: #F6F1E8; border-radius: 14px; word-break: keep-all; }
+    .tk-sum small { display: block; font-size: 13px; color: #FBE3C4; }
+    .tk-sum button { display: flex; align-items: center; gap: 9px; width: 100%; min-height: 42px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+    .tk-sum b { font-family: var(--serif); font-size: 23px; line-height: 1.4; }
+    .tk-sum i { font-style: normal; font-size: 13.5px; padding: 2px 9px; background: rgba(255,255,255,.16); border-radius: 99px; white-space: nowrap; }
+    .tk-sum span { display: block; font-size: 13.5px; color: #FBEFE0; }
+    .tk-sum .we { margin-top: 8px; border-top: 1px solid rgba(255,255,255,.22); font-size: 14px; }
+    .tk-sum .we b { font-family: inherit; font-size: 15.5px; }
+    .tk-more summary { padding: 12px 2px 10px; font-size: 14px; font-weight: 700; color: var(--ink); cursor: pointer; }
+    .tk-more[open] summary { margin-bottom: 4px; }
     .ga-body p.tk-person { font-size: 13px; line-height: 1.6; margin: 10px 0 0; padding-left: 10px; border-left: 3px solid var(--line); color: var(--ink-body); }
     .ga-body h3.tk-h { font-family: inherit; font-size: 15px; font-weight: 700; margin: 20px 0 8px; }
     .ga-body h3.tk-h small { font-size: 12px; font-weight: 500; color: var(--faint); margin-left: 6px; }

@@ -26,6 +26,8 @@
 <script src="js/taegil.js"></script>
 <script src="js/tojeong.js"></script>
 <script src="js/naming.js"></script>
+<script src="js/shensha.js"></script>
+<script src="js/sinsal.js"></script>
 <script>
 (function () {
   var M = window.Manseryeok, X = M._internals;
@@ -56,6 +58,17 @@
     var idx = X.dayPillarIndex(X.daysFromCivil(y, m, d) + X.JDN_EPOCH);
     return M.STEMS[idx % 10].han + M.BRANCHES[idx % 12].han;
   }
+  /* ---- 신살 (손으로 찾은 답) ---- */
+  function stars(y, m, d, h) {
+    function P(g) { return g ? { stem: M.STEMS.map(function (x) { return x.han; }).indexOf(g[0]), branch: M.BRANCHES.map(function (x) { return x.han; }).indexOf(g[1]) } : null; }
+    return window.Shensha.findKo({ pillars: { year: P(y), month: P(m), day: P(d), hour: P(h) } })
+      .map(function (o) { return o.ko + ':' + o.hits.map(function (x) { return x.pos; }).join(','); });
+  }
+  check('신살 庚午 辛巳 庚辰 壬午 = 괴강만', stars('庚午', '辛巳', '庚辰', '壬午'), ['괴강살:day']);
+  check('신살 甲戌 丙寅 甲午 = 년지 술은 일지 오의 화개, 일지 오는 홍염', stars('甲戌', '丙寅', '甲午', null), ['화개살:year', '홍염살:day']);
+  check('신살 乙巳 戊子 壬寅 = 귀인·양인·문창·홍염·공망', stars('乙巳', '戊子', '壬寅', null), ['천을귀인:year,month', '양인살:month', '공망:year', '문창귀인:day', '홍염살:month']);
+  check('신살 말 — 별마다 글이 있다', Object.keys(window.Shensha.STARS).concat(Object.keys(window.Shensha.KO_ONLY)).filter(function (k) { return !window.Sinsal.STARS[k] || window.Sinsal.ORDER.indexOf(k) < 0; }), []);
+
   check('일주 2000-01-01 = 戊午', dayGanji(2000, 1, 1), '戊午');
   check('일주 1900-01-01 = 甲戌', dayGanji(1900, 1, 1), '甲戌');
   check('일주 1993-03-26 = 丙午', dayGanji(1993, 3, 26), '丙午');

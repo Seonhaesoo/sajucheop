@@ -30,7 +30,7 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .td-hero { margin: 0 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
+    .td-hero { margin: 12px 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
     .td-hero .td-over { font-size: 12px; letter-spacing: 3px; color: #E0B04A; }
     .td-hero .td-han { font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 700; letter-spacing: 4px; margin: 6px 0 0; }
     .td-hero .td-score { font-size: 44px; font-weight: 700; color: #E0B04A; line-height: 1.1; margin-top: 6px; }
@@ -49,6 +49,20 @@
     .td-list li b { display: inline-block; min-width: 72px; }
     .td-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
     .td-chips a { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: inherit; background: #FFFDF9; }
+    .td-12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 14px 0 0; }
+    .td-12 a { padding: 9px 2px 8px; text-align: center; text-decoration: none; color: var(--ink); background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }
+    .td-12 small { display: block; font-size: 13px; color: var(--muted); }
+    .td-12 b { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.25; }
+    .td-12 .hi { background: var(--seal); border-color: var(--seal); color: #F6F1E8; } .td-12 .hi small { color: #FBE3C4; }
+    .td-12 .lo { background: var(--paper-deep); }
+    .td-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
+    .td-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; background: var(--paper-deep); border: 1px solid var(--line); }
+    .td-key .hi::before { background: var(--seal); border-color: var(--seal); }
+    .td-key a { margin-left: auto; padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--seal); text-decoration: none; }
+    .td-table td small { color: var(--muted); font-size: 12.5px; }
+    .td-how { font-size: 13.5px; color: var(--muted); }
+    .td-next { display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin: 14px 0 16px; padding: 10px 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+    .td-next b { white-space: nowrap; font-size: 15.5px; color: var(--seal); } .td-next span { flex: 1; color: var(--muted); } .td-next i { font-style: normal; color: var(--seal); }
     .td-chips a.on { border-color: var(--seal); color: var(--seal); font-weight: 700; }
   </style>
   <meta name="googlebot" content="noindex, follow">
@@ -90,12 +104,13 @@
       <div class="td-sub">뜻이 모이는 날 · 삼합 · 비겁의 날</div>
       <div class="td-bar"><i style="width: 76%"></i></div>
     </div>
+    <p class="ga-lead">토끼띠의 묘(卯)와 내일의 해(亥)가 한 국(局)을 이룹니다. 혼자보다 여럿이 함께할 때 잘 풀리는 날이니 판을 키워 보세요.</p>
+    <a class="td-next" href="../../../today/ddi/rabbit/"><b>오늘은 83점</b><span>더 좋아요 · 손을 잡아 주는 날</span><i aria-hidden="true">→</i></a>
     <div class="push-box" data-push data-ddi="rabbit" data-name="토끼띠"><p class="push-text"><b>🔔 매일 내가 정한 시간에 토끼띠 운세를 알림으로 받기</b></p></div>
-    <p class="ga-lead">토끼띠의 묘(卯)와 오늘의 해(亥)가 한 국(局)을 이룹니다. 혼자보다 여럿이 함께할 때 잘 풀리는 날이니 판을 키워 보세요.</p>
 
     <div class="ga-body">
       <h2>재물</h2>
-      <p>지출은 보통이나 남과 얽힌 돈 문제는 오늘 만들지 마세요.</p>
+      <p>돈이 사람에게 나가는 날입니다. 친구·동료와의 모임, 나눠 내는 자리가 생기고 빌려 달라는 부탁도 옵니다.</p>
       <section class="quick-saju" aria-label="바로 사주 보기">
     <p class="qs-over">바로 보기</p>
     <h2 class="qs-title">띠 말고, 내 사주로 보는 오늘 운세</h2>
@@ -110,13 +125,13 @@
   </section>
   <script src="/js/quick-saju.js" defer></script>
 <h2>애정</h2>
-      <p>함께 무언가를 하는 데이트가 좋은 날. 취미가 같은 사람과의 인연도 기대해 볼 만합니다. 토끼띠는 다정하고 세심하지만 마음을 다 보이기까지 시간이 걸립니다.</p>
+      <p>앞으로의 계획을 같이 이야기하면 사이가 가까워집니다. 작은 약속 하나부터 잡아 보세요. 토끼띠는 다정하고 세심하지만 마음을 다 보이기까지 시간이 걸립니다.</p>
       
 <div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
 <h2>일·공부</h2>
-      <p>경쟁자가 눈에 띄는 날. 남과 비교하기보다 내 속도를 지키면 이깁니다.</p>
+      <p>주도권 다툼이 생기기 쉬운 날. 역할을 분명히 하고 시작하세요.</p>
       <h2>건강</h2>
-      <p>활동량이 늘어도 회복이 빠릅니다. 다만 과욕으로 무리하지 마세요.</p>
+      <p>몸이 가벼운 날입니다. 신난다고 잠까지 줄이지는 마세요.</p>
       <p class="callout"><b>2027년 토끼띠 운세 91점</b>: 사람이 모이고 결실이 나는 해. 좋은 달 2·7·10·11월, 조심할 달 4·6·8·9·12월. <a href="../../../2027/ddi/rabbit/">열두 달 흐름·나이별 운세 보기 →</a></p>
 
       <h2>행운의 조각</h2>
@@ -130,7 +145,7 @@
       
 <div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
 <h2>카드로 저장·공유</h2>
-      <div class="fcard" data-kind="내일" data-ddi="토끼띠" data-han="卯" data-date="2026년 12월 27일 (일)" data-iso="2026-12-27" data-ganji="을해(乙亥)" data-score="76" data-grade="길" data-grade-han="吉" data-line="뜻이 모이는 날" data-sum="토끼띠의 묘(卯)와 오늘의 해(亥)가 한 국(局)을 이룹니다. 혼자보다 여럿이 함께할 때 잘 풀리는 날이니 판을 키워 보세요." data-color="초록·청록" data-num="3·8" data-hour="19~21시" data-url="sajucheop.com/tomorrow/ddi/rabbit/">
+      <div class="fcard" data-kind="내일" data-ddi="토끼띠" data-han="卯" data-date="2026년 12월 27일 (일)" data-iso="2026-12-27" data-ganji="을해(乙亥)" data-score="76" data-grade="길" data-grade-han="吉" data-line="뜻이 모이는 날" data-sum="토끼띠의 묘(卯)와 내일의 해(亥)가 한 국(局)을 이룹니다. 혼자보다 여럿이 함께할 때 잘 풀리는 날이니 판을 키워 보세요." data-color="초록·청록" data-num="3·8" data-hour="19~21시" data-url="sajucheop.com/tomorrow/ddi/rabbit/">
         <img id="fcard-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1080" height="1350" alt="내일의 토끼띠 운세 카드 — 12월 27일 76점, 뜻이 모이는 날">
         <canvas id="fcard-canvas" hidden aria-hidden="true"></canvas>
         <div class="fcard-btns">

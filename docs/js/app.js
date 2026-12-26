@@ -782,6 +782,17 @@
       .sort(function (a, b) { return b.count - a.count; })
       .map(function (pl) { return '<span class="pill">' + pl.name + ' ' + pl.count + '</span>'; })
       .join('');
+
+    /* 신살 — 이름만 보여 주고 뜻은 /sinsal/ 에서. 남의 사주를 보는 중(quietCompute)이면 #me 없이 보낸다 */
+    var ss = $('#r-sinsal');
+    if (ss && window.Shensha && window.Sinsal) {
+      var gotStars = window.Shensha.findKo(r).map(function (o) { return o.key; });
+      var starNames = window.Sinsal.ORDER.filter(function (k) { return gotStars.indexOf(k) >= 0; }).map(function (k) { return window.Sinsal.STARS[k].ko; });
+      ss.href = 'sinsal/' + (state.quietCompute ? '' : '#me');
+      ss.innerHTML = '<span class="tt-ganji" aria-hidden="true">星</span><span class="tt-text"><b>' + (starNames.length ? '내 신살 ' + starNames.length + '가지' : '신살 찾기') + '</b><span>' + (starNames.length ? starNames.join(' · ') : '이름 붙은 신살이 없는 드문 사주예요') + '</span></span>' +
+        '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5" stroke="#9A8F7E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
+      ss.hidden = false;
+    }
   }
 
   /* ---------- 고민별 바로 보기 (2026-12-26) ----------

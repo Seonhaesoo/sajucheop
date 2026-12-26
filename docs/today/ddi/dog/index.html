@@ -30,7 +30,7 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .td-hero { margin: 0 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
+    .td-hero { margin: 12px 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
     .td-hero .td-over { font-size: 12px; letter-spacing: 3px; color: #E0B04A; }
     .td-hero .td-han { font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 700; letter-spacing: 4px; margin: 6px 0 0; }
     .td-hero .td-score { font-size: 44px; font-weight: 700; color: #E0B04A; line-height: 1.1; margin-top: 6px; }
@@ -49,6 +49,20 @@
     .td-list li b { display: inline-block; min-width: 72px; }
     .td-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
     .td-chips a { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: inherit; background: #FFFDF9; }
+    .td-12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 14px 0 0; }
+    .td-12 a { padding: 9px 2px 8px; text-align: center; text-decoration: none; color: var(--ink); background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }
+    .td-12 small { display: block; font-size: 13px; color: var(--muted); }
+    .td-12 b { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.25; }
+    .td-12 .hi { background: var(--seal); border-color: var(--seal); color: #F6F1E8; } .td-12 .hi small { color: #FBE3C4; }
+    .td-12 .lo { background: var(--paper-deep); }
+    .td-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
+    .td-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; background: var(--paper-deep); border: 1px solid var(--line); }
+    .td-key .hi::before { background: var(--seal); border-color: var(--seal); }
+    .td-key a { margin-left: auto; padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--seal); text-decoration: none; }
+    .td-table td small { color: var(--muted); font-size: 12.5px; }
+    .td-how { font-size: 13.5px; color: var(--muted); }
+    .td-next { display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin: 14px 0 16px; padding: 10px 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+    .td-next b { white-space: nowrap; font-size: 15.5px; color: var(--seal); } .td-next span { flex: 1; color: var(--muted); } .td-next i { font-style: normal; color: var(--seal); }
     .td-chips a.on { border-color: var(--seal); color: var(--seal); font-weight: 700; }
   </style>
   <script defer src="../../../js/fortune-card.js"></script>
@@ -89,12 +103,13 @@
       <div class="td-sub">내 기운이 드는 날 · 같은 띠 · 관성의 날</div>
       <div class="td-bar"><i style="width: 59%"></i></div>
     </div>
-    <div class="push-box" data-push data-ddi="dog" data-name="개띠"><p class="push-text"><b>🔔 매일 내가 정한 시간에 개띠 운세를 알림으로 받기</b></p></div>
     <p class="ga-lead">술(戌)의 날, 내 무대입니다. 미뤄 둔 결정을 스스로 내리기 좋습니다.</p>
+    <a class="td-next" href="../../../tomorrow/ddi/dog/"><b>내일은 57점</b><span>조금 낮아요 · 평온한 날</span><i aria-hidden="true">→</i></a>
+    <div class="push-box" data-push data-ddi="dog" data-name="개띠"><p class="push-text"><b>🔔 매일 내가 정한 시간에 개띠 운세를 알림으로 받기</b></p></div>
 
     <div class="ga-body">
       <h2>재물</h2>
-      <p>재물보다 명예와 신용이 움직이는 날입니다. 약속을 지켜야 돈도 지킵니다.</p>
+      <p>지출을 통제해야 하는 날. 규칙대로 쓰면 문제없고, 예외를 두면 새어 나갑니다.</p>
       <section class="quick-saju" aria-label="바로 사주 보기">
     <p class="qs-over">바로 보기</p>
     <h2 class="qs-title">띠 말고, 내 사주로 보는 오늘 운세</h2>
@@ -113,7 +128,7 @@
       
 <div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
 <h2>일·공부</h2>
-      <p>책임이 주어지는 날. 힘들지만 인정과 승진의 기운이 함께 옵니다.</p>
+      <p>압박과 규율이 강한 날입니다. 상사·고객·규정과 부딪히지 말고 절차대로 가세요.</p>
       <h2>건강</h2>
       <p>기운은 좋으나 과신하기 쉽습니다. 무리한 운동·야근은 피하세요.</p>
       <p class="callout"><b>2027년 개띠 운세 66점</b>: 마찰을 다듬는 해. 좋은 달 2·3·6·8월, 조심할 달 4·5·7·9월·2028년 1월. <a href="../../../2027/ddi/dog/">열두 달 흐름·나이별 운세 보기 →</a></p>

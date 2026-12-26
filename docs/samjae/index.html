@@ -29,31 +29,33 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .sj-now {
-      margin-top: 14px;
-      padding: 18px;
-      border-radius: 12px;
-      background: #FFFDF9;
-      border: 1px solid var(--line);
-      text-align: center;
-    }
-    .sj-now .sj-zodiac { font-size: 13px; color: var(--muted); }
-    .sj-now .sj-state {
-      font-family: 'Noto Serif KR', serif;
-      font-size: 26px;
-      font-weight: 700;
-      margin-top: 6px;
-    }
+    .sj-hero { margin: 14px 20px 0; padding: 18px 18px 16px; background: var(--seal); color: #F6F1E8; border-radius: 14px; word-break: keep-all; }
+    .sj-hero h2 { margin: 0; font-size: 14px; font-weight: 700; color: #FBE3C4; }
+    .sj-hero b { display: block; margin: 4px 0; font-family: var(--serif); font-size: 25px; line-height: 1.35; }
+    .sj-hero p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #FBEFE0; }
+    .sj-pick { margin-top: 10px; }
+    .sj-pick .nm-row { margin-top: 2px; }
+    .sj-pick select { min-height: 46px; }
+    .sj-now { padding: 16px 0 2px; text-align: center; word-break: keep-all; }
+    .sj-now .sj-zodiac { font-size: 14px; color: var(--muted); }
+    .sj-now .sj-state { font-family: var(--serif); font-size: 23px; line-height: 1.4; font-weight: 700; margin-top: 2px; color: var(--ink); }
     .sj-now .sj-state.on { color: var(--seal); }
-    .sj-now .sj-sub { font-size: 13px; color: var(--muted); margin-top: 8px; line-height: 1.6; }
-    .sj-table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13.5px; }
-    .sj-table td { padding: 9px 4px; border-top: 1px solid var(--line-soft); }
-    .sj-table td:first-child { font-weight: 700; width: 92px; }
-    .sj-table td:last-child { color: var(--muted); }
-    .sj-table tr.cur td { color: var(--seal); }
-    .sj-table th { text-align: left; padding: 6px 4px; font-size: 12px; font-weight: 600; color: var(--faint); }
-    #sj-2027 .sj-table td:nth-child(2) { font-size: 12.5px; line-height: 1.6; color: var(--ink-body); font-weight: 400; }
-    .sj-table tr.cur td:last-child { color: var(--seal); font-weight: 700; }
+    .sj-now .sj-sub { font-size: 14px; line-height: 1.6; color: var(--ink-body); margin-top: 4px; }
+    .sj-now .sj-note { font-size: 13px; line-height: 1.6; color: var(--muted); margin-top: 8px; }
+    .sj-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 14px 0 0; }
+    .sj-steps div { padding: 9px 2px; font-size: 13.5px; color: var(--muted); background: var(--paper); border: 1px solid transparent; border-radius: 10px; }
+    .sj-steps b { display: block; font-size: 15.5px; color: var(--ink); }
+    .sj-steps .cur { background: #FFF6EF; border-color: #E7B9A9; }
+    .sj-steps .cur b { color: var(--seal); }
+    .sj-links { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 14px; }
+    .sj-links a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 4px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font-size: 14px; text-decoration: none; }
+    .sj-links a:first-child { background: var(--ink); border-color: var(--ink); color: var(--paper); font-weight: 700; }
+    .sj-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .sj-table th { text-align: left; font-weight: 700; font-size: 12px; color: var(--faint); padding: 6px 4px; border-bottom: 1px solid var(--line-soft); }
+    .sj-table td { padding: 9px 4px; border-bottom: 1px solid var(--line-soft); line-height: 1.6; word-break: keep-all; }
+    .sj-table td:first-child { white-space: nowrap; }
+    .sj-table td a { display: inline-block; padding: 9px 4px 9px 0; }
+    .sj-table .now td { background: #FFF6EF; }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "2027년 삼재 띠는 무엇인가요?", "acceptedAnswer": {"@type": "Answer", "text": "돼지띠·토끼띠·양띠의 날삼재(3년 중 마지막 해)예요. 2028년 입춘부터는 호랑이띠·말띠·개띠의 들삼재가 시작돼요."}}, {"@type": "Question", "name": "삼재는 몇 년마다 오나요?", "acceptedAnswer": {"@type": "Answer", "text": "열두 해에 한 번, 3년씩 와요. 삼재 3년이 끝나면 아홉 해 뒤에 다시 시작해요."}}, {"@type": "Question", "name": "1월생·2월 초생은 어느 띠로 보나요?", "acceptedAnswer": {"@type": "Answer", "text": "사주에서는 입춘(2월 4일 무렵)부터 띠가 바뀌므로 입춘 전에 태어났다면 앞 해의 띠로 삼재를 봐요. 계산기에서 태어난 달까지 고르면 이를 반영해요."}}, {"@type": "Question", "name": "삼재 때 결혼·이사를 하면 안 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "삼재라서 안 되는 일은 없어요. 다만 큰 결정은 날짜와 조건을 한 번 더 확인하라는 뜻으로 받아들이면 돼요. 결혼과 이사의 좋은 날은 내 사주 기준의 길일로 고르는 것이 더 정확해요."}}]}</script>
 </head>
@@ -72,70 +74,62 @@
     <nav class="doc-nav">
       <a href="../">사주 보기</a>
       <a href="../tojeong/">토정비결</a>
+      <a href="../sinsal/">신살 찾기</a>
       <a href="../guide/">서재</a>
       <a href="https://saengil.sajucheop.com/">생일 사전</a>
       <a href="https://dream.sajucheop.com/">꿈해몽</a><a href="https://tarot.sajucheop.com/">타로</a>
     </nav>
   </header>
 
-  <div class="daeun-intro" style="margin-top: 26px;">
+  <div class="daeun-intro" style="margin-top: 22px;">
     <h1 style="font-size: 24px;">삼재 계산기</h1>
-    <p>내 띠의 삼재가 언제인지 계산하고, <b>삼재를 무서워하지 않아도 되는 이유</b>까지 함께 알려 드립니다.</p>
   </div>
 
-  <div class="card card-pad" id="sj-2027" style="margin-top: 8px;">
-    <div class="section-head"><h2 class="section-title" style="font-size: 16px;">2027년 삼재띠 — 토끼·양·돼지띠 날삼재</h2></div>
-    <p class="reading-body">2027년 정미년은 토끼띠·양띠·돼지띠가 2025년부터 이어 온 삼재 3년 중 마지막 해, <b>날삼재</b>예요. 나가는 삼재라 새 일을 크게 벌이기보다 마무리와 정리에 좋은 해로 봐요. 2028년 입춘부터는 호랑이띠·말띠·개띠의 들삼재가 시작돼요.</p>
-    <table class="sj-table" style="margin-top: 12px;">
-      <tr><th>띠</th><th>출생연도</th><th>2027년</th></tr>
-      <tr><td><a href="../2027/ddi/rabbit/"><b>토끼띠</b></a></td><td>1951년생 · 1963년생 · 1975년생 · 1987년생 · 1999년생 · 2011년생 · 2023년생</td><td>날삼재</td></tr>
-      <tr><td><a href="../2027/ddi/goat/"><b>양띠</b></a></td><td>1955년생 · 1967년생 · 1979년생 · 1991년생 · 2003년생 · 2015년생</td><td>날삼재</td></tr>
-      <tr><td><a href="../2027/ddi/pig/"><b>돼지띠</b></a></td><td>1947년생 · 1959년생 · 1971년생 · 1983년생 · 1995년생 · 2007년생 · 2019년생</td><td>날삼재</td></tr>
-      <tr><td><a href="../2027/ddi/tiger/"><b>호랑이띠</b></a></td><td>1950년생 · 1962년생 · 1974년생 · 1986년생 · 1998년생 · 2010년생 · 2022년생</td><td>2028년 들삼재</td></tr>
-      <tr><td><a href="../2027/ddi/horse/"><b>말띠</b></a></td><td>1954년생 · 1966년생 · 1978년생 · 1990년생 · 2002년생 · 2014년생 · 2026년생</td><td>2028년 들삼재</td></tr>
-      <tr><td><a href="../2027/ddi/dog/"><b>개띠</b></a></td><td>1946년생 · 1958년생 · 1970년생 · 1982년생 · 1994년생 · 2006년생 · 2018년생</td><td>2028년 들삼재</td></tr>
-    </table>
-    <p class="form-microcopy" style="margin-top: 8px;">1월이나 2월 초(입춘 전)에 태어났다면 앞 해의 띠로 봐요. 띠 이름을 누르면 그 띠의 2027년 운세로 이어져요.</p>
+  <div class="sj-hero" id="sj-2027">
+    <h2>2027년 삼재띠</h2>
+    <b>토끼띠 · 양띠 · 돼지띠</b>
+    <p>3년 중 마지막 해인 <strong>날삼재</strong>예요. 2028년 2월 4일 입춘에 끝나요.</p>
   </div>
-  <div class="card card-pad" style="margin-top: 14px;">
-    <div class="section-head"><h3 class="section-title" style="font-size: 15px;">출생연도</h3></div>
+
+  <div class="card card-pad sj-pick">
+    <div class="section-head"><h2 class="section-title" style="font-size: 16px;">나는 삼재일까요?</h2></div>
     <div class="nm-row">
-      <div class="select-wrap" style="flex: 1;"><select id="sj-year"></select></div>
-      <div class="select-wrap" style="flex: 1;"><select id="sj-month"></select></div>
+      <div class="select-wrap" style="flex: 1;"><select id="sj-year" aria-label="태어난 해"></select></div>
+      <div class="select-wrap" style="flex: 1;"><select id="sj-month" aria-label="태어난 달"></select></div>
     </div>
-    <p class="form-microcopy" style="margin-top: 8px;">1~2월생은 태어난 달까지 골라주세요. 띠는 1월 1일이 아니라 <b>입춘(2월 4일경)</b>에 바뀝니다.</p>
-    <button class="btn-primary" id="sj-run" style="margin-top: 12px;">삼재 확인하기</button>
+    <div class="sj-now" id="sj-now" aria-live="polite"><div class="sj-note">태어난 해를 고르면 바로 나와요.</div></div>
   </div>
 
-  <div id="sj-result" hidden>
-    <div class="sj-now" id="sj-now"></div>
-
-    <div class="card card-pad" style="margin-top: 14px;">
-      <div class="section-head">
-        <h3 class="section-title" style="font-size: 16px;">나의 삼재 연표</h3>
-        <span class="section-tag" style="color: #9A8F7E; font-weight: 400;" id="sj-group"></span>
-      </div>
-      <table class="sj-table" id="sj-table"></table>
-      <p class="form-microcopy" style="margin-top: 10px;">들삼재(1년차) → 눌삼재(2년차) → 날삼재(3년차) 순서로 지나갑니다. 연도 경계는 입춘 기준.</p>
-    </div>
-
-    <div class="card reading-card" style="margin-top: 14px;">
-      <div class="reading-overline">삼재, 무서워하지 않아도 되는 이유</div>
-      <p class="reading-body">삼재는 명리학의 본론(오행·십성)이 아니라 후대에 더해진 <b>신살(神殺)의 하나</b>로, 전 국민의 4분의 1이 띠에 따라 한꺼번에 겪는 통계적 구간입니다. 실제 내 흐름은 띠 하나보다 <b>여덟 글자 전체와 대운</b>이 정합니다. 삼재 기간이라고 "3년간 조심 모드"로 지낼 게 아니라, 내 명식 기준으로 어떤 해인지를 보는 게 정확합니다.</p>
-    </div>
-
-    <div class="btn-stack" style="margin-top: 16px;">
-      <a class="btn-primary" href="../" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">내 명식 기준 올해 흐름 보기</a>
-      <a class="btn-outline" href="../tojeong/" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">토정비결로 올해 신수 보기</a>
-    </div>
+  <div class="card card-pad" style="margin-top: 14px;">
+    <div class="section-head"><h2 class="section-title" style="font-size: 16px;">2027년 날삼재 — 태어난 해</h2></div>
+    <table class="sj-table">
+      <tr><th>띠</th><th>출생연도</th></tr>
+      <tr><td><a href="../2027/ddi/rabbit/"><b>토끼띠</b></a></td><td>1951 · 1963 · 1975 · 1987 · 1999 · 2011 · 2023</td></tr>
+      <tr><td><a href="../2027/ddi/goat/"><b>양띠</b></a></td><td>1955 · 1967 · 1979 · 1991 · 2003 · 2015</td></tr>
+      <tr><td><a href="../2027/ddi/pig/"><b>돼지띠</b></a></td><td>1947 · 1959 · 1971 · 1983 · 1995 · 2007 · 2019</td></tr>
+    </table>
+    <div class="section-head" style="margin-top: 20px;"><h2 class="section-title" style="font-size: 16px;">2028년에 들삼재가 시작되는 띠</h2></div>
+    <table class="sj-table">
+      <tr><th>띠</th><th>출생연도</th></tr>
+      <tr><td><a href="../2027/ddi/tiger/"><b>호랑이띠</b></a></td><td>1950 · 1962 · 1974 · 1986 · 1998 · 2010 · 2022</td></tr>
+      <tr><td><a href="../2027/ddi/horse/"><b>말띠</b></a></td><td>1954 · 1966 · 1978 · 1990 · 2002 · 2014 · 2026</td></tr>
+      <tr><td><a href="../2027/ddi/dog/"><b>개띠</b></a></td><td>1946 · 1958 · 1970 · 1982 · 1994 · 2006 · 2018</td></tr>
+    </table>
+    <p class="form-microcopy" style="margin-top: 8px;">입춘(2월 4일쯤) 전에 태어났다면 앞 해의 띠로 봐요. 띠를 누르면 2027년 운세가 나와요.</p>
   </div>
-
 
   <div class="card reading-card" style="margin-top: 14px;">
     <div class="reading-overline">삼재 계산법</div>
     <h2 class="reading-title" style="font-size: 17px;">띠 세 개가 한 무리, 3년씩 돌아온다</h2>
     <p class="reading-body">삼재는 열두 띠를 세 띠씩 네 무리(삼합)로 묶고, 무리마다 정해진 3년을 삼재로 보는 방식이에요. 무리의 첫 띠와 부딪히는(충) 해부터 시작해서 세 해 동안 이어지고, 열두 해마다 한 번씩 돌아와요. 첫해를 <b>들삼재</b>, 둘째 해를 <b>눌삼재</b>, 마지막 해를 <b>날삼재</b>라고 불러요.</p>
-    <p class="reading-body" style="margin-top: 10px;"><b>원숭이·쥐·용띠</b>는 호랑이·토끼·용의 해(인·묘·진년)에 삼재가 들어요. 지난 삼재는 2022~2024년, 다음은 2034~2036년이에요. <b>호랑이·말·개띠</b>는 원숭이·닭·개의 해(신·유·술년)로 다음 삼재가 2028~2030년, <b>뱀·닭·소띠</b>는 돼지·쥐·소의 해(해·자·축년)로 다음 삼재가 2031~2033년이에요. <b>돼지·토끼·양띠</b>는 뱀·말·양의 해(사·오·미년)라 2025년 들삼재, 2026년 눌삼재, <b>2027년 날삼재</b>로 지금 삼재 중이에요. 해의 경계는 설날이 아니라 입춘이에요.</p>
+    <table class="sj-table" style="margin-top: 12px;">
+      <tr><th>띠</th><th>삼재가 드는 해</th><th>가까운 삼재</th></tr>
+      <tr class="now"><td><b>돼지·토끼·양</b></td><td>뱀·말·양의 해</td><td><b>2025~2027년</b></td></tr>
+      <tr><td><b>호랑이·말·개</b></td><td>원숭이·닭·개의 해</td><td>2028~2030년</td></tr>
+      <tr><td><b>뱀·닭·소</b></td><td>돼지·쥐·소의 해</td><td>2031~2033년</td></tr>
+      <tr><td><b>원숭이·쥐·용</b></td><td>호랑이·토끼·용의 해</td><td>2034~2036년</td></tr>
+    </table>
+    <p class="form-microcopy" style="margin-top: 8px;">해의 경계는 설날이 아니라 입춘이에요. 삼재의 첫해는 그 띠에 <a href="../guide/yeokmasal.html">역마</a>가 드는 해, 마지막 해는 <a href="../guide/hwagaesal.html">화개</a>가 드는 해예요. 내 사주에 있는 신살은 <a href="../sinsal/">신살 찾기</a>에서 볼 수 있어요.</p>
   </div>
 
   <div class="card reading-card" style="margin-top: 14px;">
@@ -184,69 +178,58 @@
   }
 
   var ANIMALS = ['쥐', '소', '호랑이', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
-  var BR_KOR = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+  var SLUG = ['rat', 'ox', 'tiger', 'rabbit', 'dragon', 'snake', 'horse', 'goat', 'monkey', 'rooster', 'dog', 'pig'];
   /* 삼합 그룹 → 삼재가 드는 3년의 지지 (시작 = 삼합 첫 글자와 충하는 해) */
   var GROUPS = [
-    { members: [8, 0, 4], name: '신자진 (원숭이·쥐·용)', bad: [2, 3, 4] },   /* 인묘진년 */
-    { members: [2, 6, 10], name: '인오술 (호랑이·말·개)', bad: [8, 9, 10] }, /* 신유술년 */
-    { members: [5, 9, 1], name: '사유축 (뱀·닭·소)', bad: [11, 0, 1] },      /* 해자축년 */
-    { members: [11, 3, 7], name: '해묘미 (돼지·토끼·양)', bad: [5, 6, 7] }   /* 사오미년 */
+    { members: [8, 0, 4], bad: [2, 3, 4] },    /* 신자진 → 인묘진년 */
+    { members: [2, 6, 10], bad: [8, 9, 10] },  /* 인오술 → 신유술년 */
+    { members: [5, 9, 1], bad: [11, 0, 1] },   /* 사유축 → 해자축년 */
+    { members: [11, 3, 7], bad: [5, 6, 7] }    /* 해묘미 → 사오미년 */
   ];
   var PHASE = ['들삼재', '눌삼재', '날삼재'];
+  var SAY = ['삼재가 들어오는 첫해예요. 새 일은 조건을 한 번 더 보고 시작하세요.', '3년 중 가운데 해예요. 무리하지 말고 하던 일을 지키세요.', '3년 중 마지막 해예요. 벌이기보다 마무리하기 좋아요.'];
 
-  var nowY = new Date().getFullYear();
-  var o = '';
+  var now = new Date(), nowY = now.getFullYear(), nowM = now.getMonth() + 1;
+  var sajuY = nowM === 1 || (nowM === 2 && now.getDate() < 4) ? nowY - 1 : nowY;   /* 입춘 전이면 아직 앞 해 */
+  var FOCUS = nowM >= 11 ? nowY + 1 : nowY;                                        /* 11월부터는 다가올 해를 먼저 */
+  var o = '<option value="">태어난 해</option>';
   for (var y = nowY; y >= 1930; y--) o += '<option value="' + y + '">' + y + '년</option>';
   $('#sj-year').innerHTML = o;
-  $('#sj-year').value = '1994';
   o = '<option value="">태어난 달 (선택)</option>';
   for (var m = 1; m <= 12; m++) o += '<option value="' + m + '">' + m + '월</option>';
   $('#sj-month').innerHTML = o;
 
   function branchOfYear(y) { return ((y - 4) % 12 + 12) % 12; }
 
-  $('#sj-run').addEventListener('click', function () {
-    var by = +$('#sj-year').value;
-    var bm = $('#sj-month').value === '' ? null : +$('#sj-month').value;
-    var note = '';
-    if (bm === 1) { by -= 1; note = '1월생은 입춘 전이라 전년도 띠로 계산했어요.'; }
-    else if (bm === 2) { note = '2월 초 출생은 입춘(2월 4일경) 경계예요. 4일 이전 출생이면 전년도 띠일 수 있으니, 정확한 띠는 본편에서 생년월일시로 확인하세요.'; }
+  /* day 는 이 기기에 저장된 내 사주로 볼 때만 안다 */
+  function show(day) {
+    var by = +$('#sj-year').value, bm = +$('#sj-month').value, note = '';
+    if (!by) { $('#sj-now').innerHTML = '<div class="sj-note">태어난 해를 고르면 바로 나와요.</div>'; return; }
+    var said = by;
+    if (bm === 1 || (bm === 2 && day && day < 4)) { by -= 1; note = '입춘(2월 4일쯤) 전에 태어나 앞 해의 띠로 봤어요.'; }
+    else if (bm === 2 && !(day > 4)) note = '2월 4일 무렵 입춘보다 먼저 태어났다면 ' + ANIMALS[branchOfYear(by - 1)] + '띠로 봐요. 그때는 태어난 달을 1월로 골라 보세요.';
+    else if (!bm) note = '1월이나 2월 초에 태어났다면 달까지 골라 주세요. 띠가 앞 해일 수 있어요.';
 
-    var br = branchOfYear(by);
-    var group = null;
-    GROUPS.forEach(function (g) { if (g.members.indexOf(br) >= 0) group = g; });
-    var animal = ANIMALS[br];
-
-    /* 현재 상태 */
-    var curBr = branchOfYear(nowY);
-    var phaseIdx = group.bad.indexOf(curBr);
-    var inSamjae = phaseIdx >= 0;
-
+    var br = branchOfYear(by), group = GROUPS.filter(function (g) { return g.members.indexOf(br) >= 0; })[0];
+    var ph = group.bad.indexOf(branchOfYear(FOCUS)), start = FOCUS;
+    if (ph >= 0) start = FOCUS - ph; else while (branchOfYear(start) !== group.bad[0]) start++;
     $('#sj-now').innerHTML =
-      '<div class="sj-zodiac">' + by + '년생 · ' + BR_KOR[br] + '(' + animal + ')띠 · ' + group.name.split(' ')[0] + ' 그룹</div>' +
-      '<div class="sj-state' + (inSamjae ? ' on' : '') + '">' + nowY + '년 지금은 ' +
-      (inSamjae ? PHASE[phaseIdx] + ' 기간' : '삼재 아님') + '</div>' +
-      '<div class="sj-sub">' + (inSamjae
-        ? PHASE[phaseIdx] + ' (' + (phaseIdx + 1) + '년차)입니다. 아래에서 언제 끝나는지 확인하세요.'
-        : '다음 삼재가 언제 시작되는지 아래 연표에서 확인하세요.') +
-      (note ? '<br>' + note : '') + '</div>';
+      '<div class="sj-zodiac">' + said + '년생 · ' + ANIMALS[br] + '띠</div>' +
+      '<div class="sj-state' + (ph >= 0 ? ' on' : '') + '">' + FOCUS + '년은 ' + (ph >= 0 ? PHASE[ph] + '예요' : '삼재가 아니에요') + '</div>' +
+      '<div class="sj-sub">' + (ph >= 0 ? SAY[ph] : (group.bad.indexOf(branchOfYear(sajuY)) >= 0 ? '지금 ' + PHASE[group.bad.indexOf(branchOfYear(sajuY))] + '는 입춘에 끝나요. ' : '') + '다음 삼재는 ' + start + '년부터 ' + (start + 2) + '년까지예요.') + '</div>' +
+      '<div class="sj-steps">' + PHASE.map(function (p, i) { return '<div' + (start + i === FOCUS ? ' class="cur"' : '') + '><b>' + (start + i) + '년</b>' + p + (start + i === sajuY ? ' · 지금' : '') + '</div>'; }).join('') + '</div>' +
+      (note ? '<div class="sj-note">' + note + '</div>' : '') +
+      '<div class="sj-links"><a href="../2027/ddi/' + SLUG[br] + '/">' + ANIMALS[br] + '띠 2027년 운세</a><a href="../">내 사주로 보기</a></div>';
+  }
+  function changed() { show(0); if (+$('#sj-year').value) track('samjae_check'); }
+  $('#sj-year').addEventListener('change', changed);
+  $('#sj-month').addEventListener('change', changed);
 
-    /* 연표: 올해-2 ~ 올해+13 */
-    var rows = '';
-    for (var yy = nowY - 2; yy <= nowY + 13; yy++) {
-      var pi = group.bad.indexOf(branchOfYear(yy));
-      if (pi < 0) continue;
-      rows += '<tr' + (yy === nowY ? ' class="cur"' : '') + '>' +
-        '<td>' + yy + '년</td>' +
-        '<td>' + BR_KOR[branchOfYear(yy)] + '년 · ' + PHASE[pi] + (yy === nowY ? ' ← 올해' : '') + '</td>' +
-        '<td>' + (pi === 2 ? '다음 해 입춘에 벗어남' : '') + '</td></tr>';
-    }
-    $('#sj-table').innerHTML = rows;
-    $('#sj-group').textContent = group.name;
-    $('#sj-result').hidden = false;
-    $('#sj-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    track('samjae_check', { zodiac: animal, in_samjae: inSamjae ? 1 : 0 });
-  });
+  /* 이 기기에 저장된 내 사주가 있으면 바로 보여 준다 (읽기만) */
+  try {
+    var me = JSON.parse(localStorage.getItem('sajucheop.profile.v1') || 'null');
+    if (me && me.year >= 1930 && me.year <= nowY && me.month) { $('#sj-year').value = String(me.year); $('#sj-month').value = String(me.month); show(me.day); }
+  } catch (e) { /* 무시 */ }
 })();
 </script>
 <script src="/js/pwa.js" defer></script>

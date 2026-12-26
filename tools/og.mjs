@@ -20,6 +20,7 @@ const STATIC = [
   { key: 'ddi-gunghap', kicker: '띠 궁합', title: '우리 띠는\n잘 맞을까', sub: '12띠 × 12띠 점수 · 연애·결혼·친구·가족' },
   { key: 'gunghap', kicker: '일간 궁합', title: '생년월일로 보는\n두 사람의 궁합', sub: '일간·일지·오행 균형 · 100가지 만남' },
   { key: 'name-gunghap', kicker: '이름 궁합', title: '우리 이름은\n몇 점일까', sub: '획수를 더해 두 자리가 남을 때까지 · 재미로 보는 놀이' },
+  { key: 'sinsal', kicker: '신살 찾기', title: '내 사주에\n도화살 있을까', sub: '도화살 · 역마살 · 화개살 · 백호살 · 천을귀인 · 문창귀인' },
   { key: 'today-ddi', kicker: '오늘의 띠별 운세', title: '오늘 내 띠는\n몇 점일까', sub: '12띠 점수 · 재물·애정·일·건강 · 행운의 시간과 색' },
   { key: 'ilju', kicker: '60일주 사전', title: '태어난 날의 두 글자,\n나는 어떤 사람', sub: '갑자일주부터 계해일주까지 · 성격·연애·직업' },
   { key: 'naming', kicker: '이름 짓기', title: '아기 이름,\n어떤 한자가 좋을까', sub: '81수리 · 발음오행 · 사주에 부족한 오행 채우기' },

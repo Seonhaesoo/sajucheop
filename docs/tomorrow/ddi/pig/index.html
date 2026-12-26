@@ -30,7 +30,7 @@
   
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .td-hero { margin: 0 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
+    .td-hero { margin: 12px 0 18px; padding: 22px 20px; background: #221D17; border-radius: 14px; text-align: center; color: #F6F1E8; }
     .td-hero .td-over { font-size: 12px; letter-spacing: 3px; color: #E0B04A; }
     .td-hero .td-han { font-family: 'Noto Serif KR', serif; font-size: 40px; font-weight: 700; letter-spacing: 4px; margin: 6px 0 0; }
     .td-hero .td-score { font-size: 44px; font-weight: 700; color: #E0B04A; line-height: 1.1; margin-top: 6px; }
@@ -49,6 +49,20 @@
     .td-list li b { display: inline-block; min-width: 72px; }
     .td-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; }
     .td-chips a { font-size: 12.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; color: inherit; background: #FFFDF9; }
+    .td-12 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 14px 0 0; }
+    .td-12 a { padding: 9px 2px 8px; text-align: center; text-decoration: none; color: var(--ink); background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; }
+    .td-12 small { display: block; font-size: 13px; color: var(--muted); }
+    .td-12 b { display: block; font-family: var(--serif); font-size: 23px; line-height: 1.25; }
+    .td-12 .hi { background: var(--seal); border-color: var(--seal); color: #F6F1E8; } .td-12 .hi small { color: #FBE3C4; }
+    .td-12 .lo { background: var(--paper-deep); }
+    .td-key { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 4px 0 14px; font-size: 13px; color: var(--muted); }
+    .td-key span::before { content: ''; display: inline-block; width: 11px; height: 11px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; background: var(--paper-deep); border: 1px solid var(--line); }
+    .td-key .hi::before { background: var(--seal); border-color: var(--seal); }
+    .td-key a { margin-left: auto; padding: 11px 0; font-size: 14px; font-weight: 700; color: var(--seal); text-decoration: none; }
+    .td-table td small { color: var(--muted); font-size: 12.5px; }
+    .td-how { font-size: 13.5px; color: var(--muted); }
+    .td-next { display: flex; align-items: center; gap: 10px; min-height: 48px; box-sizing: border-box; margin: 14px 0 16px; padding: 10px 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 12px; color: var(--ink); text-decoration: none; font-size: 14px; }
+    .td-next b { white-space: nowrap; font-size: 15.5px; color: var(--seal); } .td-next span { flex: 1; color: var(--muted); } .td-next i { font-style: normal; color: var(--seal); }
     .td-chips a.on { border-color: var(--seal); color: var(--seal); font-weight: 700; }
   </style>
   <meta name="googlebot" content="noindex, follow">
@@ -90,12 +104,13 @@
       <div class="td-sub">스스로를 다독일 날 · 같은 띠·자형 · 식상의 날</div>
       <div class="td-bar"><i style="width: 60%"></i></div>
     </div>
+    <p class="ga-lead">내일은 돼지띠의 해(亥)가 자형(自刑)으로 드는 날입니다. 남보다 내 마음이 문제가 되기 쉬우니 자책과 과로를 경계하세요.</p>
+    <a class="td-next" href="../../../today/ddi/pig/"><b>오늘은 64점</b><span>더 좋아요 · 평온한 날</span><i aria-hidden="true">→</i></a>
     <div class="push-box" data-push data-ddi="pig" data-name="돼지띠"><p class="push-text"><b>🔔 매일 내가 정한 시간에 돼지띠 운세를 알림으로 받기</b></p></div>
-    <p class="ga-lead">오늘은 돼지띠의 해(亥)가 자형(自刑)으로 드는 날입니다. 남보다 내 마음이 문제가 되기 쉬우니 자책과 과로를 경계하세요.</p>
 
     <div class="ga-body">
       <h2>재물</h2>
-      <p>표현이 돈이 되는 날. 글·말·콘텐츠·영업처럼 내 것을 내보이는 일에서 수입의 씨앗이 생깁니다.</p>
+      <p>지출이 느는 날입니다. 먹고 마시고 선물하는 데 돈이 나가지만 그만큼 인심을 얻습니다. 충동구매만 조심하세요.</p>
       <section class="quick-saju" aria-label="바로 사주 보기">
     <p class="qs-over">바로 보기</p>
     <h2 class="qs-title">띠 말고, 내 사주로 보는 오늘 운세</h2>
@@ -110,7 +125,7 @@
   </section>
   <script src="/js/quick-saju.js" defer></script>
 <h2>애정</h2>
-      <p>예민해서 상대의 말을 곡해하기 쉽습니다. 오늘은 넘겨짚지 마세요. 돼지띠는 순수하고 헌신적이며 상대를 있는 그대로 받아들입니다.</p>
+      <p>예민해서 상대의 말을 곡해하기 쉽습니다. 내일은 넘겨짚지 마세요. 돼지띠는 순수하고 헌신적이며 상대를 있는 그대로 받아들입니다.</p>
       
 <div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
 <h2>일·공부</h2>
@@ -130,7 +145,7 @@
       
 <div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
 <h2>카드로 저장·공유</h2>
-      <div class="fcard" data-kind="내일" data-ddi="돼지띠" data-han="亥" data-date="2026년 12월 27일 (일)" data-iso="2026-12-27" data-ganji="을해(乙亥)" data-score="60" data-grade="평" data-grade-han="平" data-line="스스로를 다독일 날" data-sum="오늘은 돼지띠의 해(亥)가 자형(自刑)으로 드는 날입니다. 남보다 내 마음이 문제가 되기 쉬우니 자책과 과로를 경계하세요." data-color="초록·청록" data-num="1·6" data-hour="03~05시" data-url="sajucheop.com/tomorrow/ddi/pig/">
+      <div class="fcard" data-kind="내일" data-ddi="돼지띠" data-han="亥" data-date="2026년 12월 27일 (일)" data-iso="2026-12-27" data-ganji="을해(乙亥)" data-score="60" data-grade="평" data-grade-han="平" data-line="스스로를 다독일 날" data-sum="내일은 돼지띠의 해(亥)가 자형(自刑)으로 드는 날입니다. 남보다 내 마음이 문제가 되기 쉬우니 자책과 과로를 경계하세요." data-color="초록·청록" data-num="1·6" data-hour="03~05시" data-url="sajucheop.com/tomorrow/ddi/pig/">
         <img id="fcard-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="1080" height="1350" alt="내일의 돼지띠 운세 카드 — 12월 27일 60점, 스스로를 다독일 날">
         <canvas id="fcard-canvas" hidden aria-hidden="true"></canvas>
         <div class="fcard-btns">

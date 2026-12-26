@@ -48,6 +48,7 @@
 - [일간 궁합](https://sajucheop.com/gunghap/): 두 사람의 일간 10×10 조합을 합·충·십성으로 읽는다. [띠 궁합](https://sajucheop.com/ddi-gunghap/) · [이름 궁합](https://sajucheop.com/gunghap/name/) — 두 이름 획수를 더해 보는 놀이
 - [중국 황실 달력 성별 계산기](https://sajucheop.com/jungguk-dallyeok/): 엄마 생년월일과 출산 예정일로 음력 나이·임신 음력 달을 계산해 표에서 찾기. 2026·2027 표. 속설이며 확률은 반반.
 - [음력 양력 변환 · 음력 기념일](https://sajucheop.com/lunar/): 제사·음력 생신 10년치 양력 날짜, .ics 캘린더.
+- [신살 찾기](https://sajucheop.com/sinsal/): 생년월일로 도화·홍염·역마·화개·천을귀인·문창귀인·백호·괴강·양인·원진·공망이 어느 기둥에 있는지 찾고, 찾는 표를 함께 싣는다.
 - [삼재 계산](https://sajucheop.com/samjae/) · [손없는날 달력](https://sajucheop.com/son/)
 - [택일 달력](https://sajucheop.com/taegil/): 이사·결혼·개업·계약 목적과 기간을 고르면 손없는날·황도일·월파일·절기 경계·공휴일을 달력에 표시하고, 생년월일을 넣으면 내 띠·일지와 충·합인 날까지(전통 택일 관습, 브라우저 안에서만 계산).
 - [이름 한자 사전](https://sajucheop.com/naming/hanja/): 인명용 한자 645자를 70개 음별로 뜻·원획·자원오행과 함께.

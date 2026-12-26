@@ -32,9 +32,9 @@
   function han(p) { return M.STEMS[p.stem].han + M.BRANCHES[p.branch].han; }
   function idx60(p) { for (var i = 0; i < 60; i++) if (i % 10 === p.stem && i % 12 === p.branch) return i; return 0; }
   function branchStar(key, targets, pl) {
-    /* targets: { branch → base label }; a hit on any pillar other than its own base */
+    /* targets: { branch → [base labels] }; a hit on any pillar other than its own base (year 戌 + day 午 share one Canopy: the day branch finds it in the year pillar) */
     var where = [], notes = [];
-    pl.forEach(function (p) { if (!p) return; var base = targets[p.branch]; if (base && base !== p.pos) { where.push(p.pos); notes.push(M.BRANCHES[p.branch].han + ' in the ' + p.pos + ' pillar (from your ' + base + ' branch)'); } });
+    pl.forEach(function (p) { if (!p) return; var base = (targets[p.branch] || []).filter(function (b) { return b !== p.pos; })[0]; if (base) { where.push(p.pos); notes.push(M.BRANCHES[p.branch].han + ' in the ' + p.pos + ' pillar (from your ' + base + ' branch)'); } });
     return where.length ? { key: key, where: where, note: notes.join('; ') } : null;
   }
   function find(r) {
@@ -51,8 +51,7 @@
     /* trine-group stars from the year branch and the day branch */
     [['peach', PEACH], ['horse', HORSE], ['canopy', CANOPY]].forEach(function (s) {
       var targets = {};
-      targets[s[1][GROUP[year.branch]]] = 'year';
-      if (!targets[s[1][GROUP[day.branch]]]) targets[s[1][GROUP[day.branch]]] = 'day';
+      [['year', year], ['day', day]].forEach(function (b) { var t = s[1][GROUP[b[1].branch]]; (targets[t] = targets[t] || []).push(b[0]); });
       var hit = branchStar(s[0], targets, pl);
       if (hit) out.push(hit);
     });
@@ -78,5 +77,32 @@
     if (ww.length) out.push({ key: 'wonjin', where: ww, note: wn.join('; ') });
     return out.map(function (o) { var s = STARS[o.key]; return { key: o.key, name: s.name, han: s.han, ko: s.ko, slug: s.slug, where: o.where, note: o.note }; });
   }
-  window.Shensha = { find: find, STARS: STARS };
+  /* 한국어 화면(/sinsal/ 과 첫 화면 결과, 2026-12-26) — 위 find 의 결과에 문창귀인·홍염살을 더하고, 찾은 까닭을 기둥마다 돌려준다.
+   * [{ key, ko, han, hits: [{ pos, by }] }], by: 'year'·'day' 는 기준이 된 기둥. 을목 홍염은 오(午)로도 신(申)으로도 적는 책이 있어 둘 다 본다. */
+  var MUNCHANG = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+  var HONGYEOM = [[6], [6, 8], [2], [7], [4], [4], [10], [9], [0], [8]];
+  var KO_ONLY = { munchang: { ko: '문창귀인', han: '文昌貴人' }, hongyeom: { ko: '홍염살', han: '紅艷殺' } };
+  function findKo(r) {
+    var pl = pillarsOf(r), day = pl[2], year = pl[0];
+    var out = find(r).map(function (o) {
+      var hits = o.where.map(function (w) {
+        if (o.key === 'wonjin') return { pos: w };
+        var p = pl[POS.indexOf(w)], by = 'day';
+        if (o.key === 'nobleman') by = NOBLE[day.stem].indexOf(p.branch) >= 0 ? 'day' : 'year';
+        var T = { peach: PEACH, horse: HORSE, canopy: CANOPY }[o.key];
+        if (T) by = w !== 'year' && T[GROUP[year.branch]] === p.branch ? 'year' : 'day';
+        return { pos: w, by: by };
+      });
+      return { key: o.key, ko: o.ko, han: o.han, hits: hits };
+    });
+    [['munchang', [MUNCHANG[day.stem]]], ['hongyeom', HONGYEOM[day.stem]]].forEach(function (s) {
+      var hits = pl.filter(function (p) { return p && s[1].indexOf(p.branch) >= 0; }).map(function (p) { return { pos: p.pos, by: 'day' }; });
+      if (hits.length) out.push({ key: s[0], ko: KO_ONLY[s[0]].ko, han: KO_ONLY[s[0]].han, hits: hits });
+    });
+    return out;
+  }
+  window.Shensha = {
+    find: find, STARS: STARS, findKo: findKo, KO_ONLY: KO_ONLY,
+    T: { NOBLE: NOBLE, GROUP: GROUP, PEACH: PEACH, HORSE: HORSE, CANOPY: CANOPY, BLADE: BLADE, TIGER: TIGER, KUI: KUI, VOID: VOID, WONJIN: WONJIN, MUNCHANG: MUNCHANG, HONGYEOM: HONGYEOM }
+  };
 })();
