@@ -80,13 +80,13 @@
     return M.compute({ year: Y, month: Mo, day: D, hour: t ? +t.split(':')[0] : 12, minute: t ? +t.split(':')[1] : 0, unknownTime: !t, gender: 'F', applySolarTime: true });
   }
 
-  /* 해의 지지에 드는 별 — 도화·역마·화개는 띠와 일지, 나머지는 일간 */
+  /* 해의 지지에 드는 별 — 도화·역마·화개는 띠와 일지, 천을귀인은 일간과 태어난 해 천간(위 사주 찾기와 같게), 나머지는 일간 */
   function starsOfYear(r, y) {
     var b = ((y - 4) % 12 + 12) % 12, yb = r.pillars.year.branch, db = r.pillars.day.branch, ds = r.pillars.day.stem;
     var on = { peach: T.PEACH, horse: T.HORSE, canopy: T.CANOPY };
     return ['peach', 'hongyeom', 'horse', 'canopy', 'nobleman', 'munchang'].filter(function (k) {
       if (on[k]) return on[k][T.GROUP[yb]] === b || on[k][T.GROUP[db]] === b;
-      return (k === 'nobleman' ? T.NOBLE[ds] : k === 'munchang' ? [T.MUNCHANG[ds]] : T.HONGYEOM[ds]).indexOf(b) >= 0;
+      return (k === 'nobleman' ? T.NOBLE[ds].concat(T.NOBLE[r.pillars.year.stem]) : k === 'munchang' ? [T.MUNCHANG[ds]] : T.HONGYEOM[ds]).indexOf(b) >= 0;
     });
   }
   /* 지금부터 볼 해: 사주의 해는 입춘(2월 4일 무렵)에 바뀐다. 11월부터는 다음 해를 보여 준다 */
@@ -153,7 +153,7 @@
   }
   f.addEventListener('submit', function (e) { e.preventDefault(); run(true); try { history.replaceState({ ssRun: 1 }, ''); } catch (x) { /* 무시 */ } });
   /* 다른 페이지에 갔다가 '뒤로' 오면 칸만 되살아난다 — 결과를 봤던 자리였으면 다시 셈한다(넣은 값은 적지 않는다) */
-  window.addEventListener('pageshow', function (e) { if (!e.persisted && history.state && history.state.ssRun) setTimeout(function () { if (out.hidden) run(false); }, 60); });
+  window.addEventListener('pageshow', function (e) { var nav = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type; if (!e.persisted && nav === 'back_forward' && history.state && history.state.ssRun) setTimeout(function () { if (out.hidden) run(false); }, 60); });
   /* 첫 화면 결과에서 넘어온 사람(#me) — 이 기기에 저장된 내 사주로 바로 보여 준다 */
   if (me && location.hash === '#me') run(true);
 })();
