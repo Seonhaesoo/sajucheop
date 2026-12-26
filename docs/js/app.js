@@ -703,8 +703,8 @@
     var iljuSlug = (window.ILJU_SLUGS && iljuIdx >= 0) ? window.ILJU_SLUGS[iljuIdx] : '';
     $('#r-foot').innerHTML =
       '<span>일간 <b>' + me.kor + me.el + ' ' + me.han + EL_HAN[me.el] + '</b></span>' +
-      '<span><b>' + r.strength.label + '</b></span>' +
-      '<span>' + (r.season ? r.season.name + '생 · <b>' + r.season.wang + '</b>' : '계절 ─') + '</span>' +
+      '<span><b>' + { '신강': '기운이 센 편', '중화': '기운이 고른 편', '신약': '기운이 여린 편' }[r.strength.label] + '</b> ' + r.strength.label + '</span>' +
+      '<span>' + (r.season ? r.season.name + '생 · <b>' + { '봄': '나무', '여름': '불', '가을': '쇠', '겨울': '물' }[r.season.name] + ' 기운이 센 철</b>' : '계절 ─') + '</span>' +
       (iljuSlug ? '<a href="ilju/' + iljuSlug + '/">' + iljuName.kor + '일주 사전 →</a>' : '<span>' + iljuName.kor + '일주</span>');
 
     /* 한눈에 보는 나 — 아래 일간 풀이·오행 균형에 있는 말을 세 줄로 모은 것(새 해석 없음) */
@@ -718,8 +718,14 @@
       '<div class="gl-r"><b>나는</b><span><strong>' + ilganT.title + '</strong></span></div>' +
       '<div class="gl-r"><b>두드러진 기운</b><span>' + I.elementHeadline(r) + '</span></div>' +
       '<div class="gl-r"><b>' + (elMin === 0 ? '비어 있는 기운' : '가장 적은 기운') + '</b><span>' + lowText + (elMin === 0 ? ' — 하나도 없어요' : ' — ' + elMin + '개') + '</span></div>';
+    /* 2027년 — 한 줄은 10년 운 화면의 해마다 흐름(SEUN_TEXT)과 같은 말. 새해 전에는 남은 날을 센다 */
+    var td = todayDateParts(), left = Math.round((Date.UTC(2027, 0, 1) - Date.UTC(td.y, td.m - 1, td.d)) / 864e5);
+    $('#r-ny').href = iljuSlug ? '2027/ilju/' + iljuSlug + '/' : '2027/';
+    $('#r-ny').innerHTML = '<i aria-hidden="true">未</i><small>' + (left > 0 && left <= 31 ? '새해까지 ' + left + '일 · ' : '') + '2027 신년운세</small>' +
+      '<b>나에게 2027년은 <span>' + SEUN_TEXT[M.sipseongOf(p.day.stem, 3)] + '</span></b>' +
+      '<span>' + (inp.year > td.y - 14 ? '' : '돈·일·배우자와 ') + '좋은 달, 조심할 달 보기 →</span>';
     $('#r-go').innerHTML =
-      '<a class="go-t" href="' + (iljuSlug ? '2027/ilju/' + iljuSlug + '/' : '2027/') + '"><i>未</i><b>2027년 내 운세</b><span>' + iljuName.kor + '일주의 정미년</span></a>' +
+      '<a class="go-t" href="tojeong/"><i>卦</i><b>2027 토정비결</b><span>144괘로 보는 새해 신수</span></a>' +
       '<button type="button" class="go-t" data-go="daeun"><i>運</i><b>10년 대운</b><span>지금 어느 운에 있나</span></button>' +
       '<button type="button" class="go-t" data-go="gunghap"><i>緣</i><b>궁합 보기</b><span>상대에게 링크 보내기</span></button>' +
       '<button type="button" class="go-t" data-go="today"><i id="go-today-han">日</i><b>오늘의 운세</b><span id="go-today-sub">오늘 나와 맞는지</span></button>';
@@ -3364,6 +3370,7 @@
     });
     $('#btn-to-daeun').addEventListener('click', function () { showView('daeun'); });
     $('#btn-to-today').addEventListener('click', function () { showView('today'); });
+    $('#r-ny').addEventListener('click', function () { track('result_ny_click'); });
     $('#r-go').addEventListener('click', function (e) {
       var b = e.target.closest('[data-go]');
       if (!b) return;

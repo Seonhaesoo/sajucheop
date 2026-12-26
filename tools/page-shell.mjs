@@ -52,7 +52,7 @@ export function ogImage(o) {
   return foreign ? '/og-image-en.png' : '/og-image.png';
 }
 
-/* o: { rel, title, desc, canonical, jsonld (object|array), nav: [{href,label}], body, lang, extraHead, noindex, og } */
+/* o: { rel, title, desc, canonical, jsonld (object|array), nav: [{href,label}], body, lang, extraHead, noindex, og, noMid(본문 중간 배너 없이 맨 아래만) } */
 export /* 2026-11-25 쿠팡 다이나믹 배너를 본문 중간으로 — 휴대폰에서 맨 아래까지 내려오는 사람이 적다(사용자 요청).
  * 본문 30% 뒤에서 처음 시작하는 구역·소제목 바로 앞에 넣는다. 그런 자리가 없으면 null — 그때는 맨 아래에 둔다 */
 function midInsert(body, html) {
@@ -153,7 +153,7 @@ export function shell(o) {
     : '';
   const jaStyle = lang === 'ja' ? `\n  <style>:root{--serif:'Noto Serif JP','Noto Serif KR',serif;--sans:'Noto Sans JP','Noto Sans KR',sans-serif}</style>` : '';
   const _dyn = lang === 'ko' && !o.noDyn && !/\/(about|terms|privacy)/.test(String(o.canonical || '')) ? `<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box">${dynBanner('sajucheop')}</div>` : '';
-  const _mid = _dyn ? midInsert(o.body, _dyn) : null;
+  const _mid = _dyn && !o.noMid ? midInsert(o.body, _dyn) : null;
   return `<!doctype html>
 <html lang="${lang}">
 <head>

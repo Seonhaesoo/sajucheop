@@ -172,6 +172,19 @@
     '정인': '문서와 귀인의 달이에요. 계약·합격·승인 소식에 좋고, 어른의 도움이 힘이 돼요.'
   };
 
+  /* 열두 달 한눈에 — 위 문장을 한 낱말로. good 은 식신·정재·정관·정인(사길신), warn 은 문장이 조심을 먼저 말하는 겁재·편관 */
+  var MONTH_KEY = {
+    '비견': ['내 힘', 'flat'], '겁재': ['경쟁', 'warn'], '식신': ['여유', 'good'], '상관': ['재치', 'flat'], '편재': ['큰돈', 'flat'],
+    '정재': ['결실', 'good'], '편관': ['시험', 'warn'], '정관': ['인정', 'good'], '편인': ['공부', 'flat'], '정인': ['문서', 'good']
+  };
+  /* 음력 달의 첫날(양력). 윤달이 든 해에는 윤달이 앞 달에 붙는다 */
+  function monthStart(fy, m) {
+    var cal = window.KoreanLunarCalendar && new window.KoreanLunarCalendar();
+    if (!cal || !cal.setLunarDate(m > 12 ? fy + 1 : fy, m > 12 ? 1 : m, 1, false)) return null;
+    var s = cal.getSolarCalendar();
+    return Date.UTC(s.year, s.month - 1, s.day);
+  }
+
   function monthly(fy, dayStemIdx) {
     var M = window.Manseryeok;
     var out = [];
@@ -179,7 +192,9 @@
       var w = wolgeon(fy, m);
       var sip = M.sipseongOf(dayStemIdx, w.stem);
       var g = M.ganjiName(w.stem, w.branch);
-      out.push({ m: m, ganji: g, sip: sip, line: MONTH_LINE[sip] || '' });
+      var a = monthStart(fy, m), b = monthStart(fy, m + 1);
+      out.push({ m: m, ganji: g, sip: sip, line: MONTH_LINE[sip] || '', key: MONTH_KEY[sip][0], tone: MONTH_KEY[sip][1],
+        from: a, to: b === null ? null : b - 864e5 });   /* from~to: 양력(UTC 자정) */
     }
     return out;
   }

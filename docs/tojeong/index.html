@@ -52,9 +52,8 @@
   </header>
 
   <div class="daeun-intro" style="margin-top: 26px;">
-    <h1 style="font-size: 24px;">토정비결 신수</h1>
-    <p>토정비결의 전통 산출법대로 나이와 <b>태세수</b>, 생월과 <b>월건수</b>, 생일과 <b>일진수</b>로 <b>144괘</b> 중 나의 괘를 뽑습니다. 풀이 글은 사주첩이 요즘 말로 새로 썼습니다.</p>
-    <p style="margin-top: 8px;">표로 직접 찾으려면 <a href="2027/">2027 토정비결 괘 찾기표</a>, 괘 번호의 뜻은 <a href="gwae/">144괘 풀이</a>에서 볼 수 있습니다.</p>
+    <h1 style="font-size: 24px;">2027 토정비결 신수</h1>
+    <p>생일만 넣으면 144괘 중 <b>나의 2027년 괘</b>와 열두 달 흐름이 바로 나와요.</p>
   </div>
 
   <!-- 저장된 명식 바로 보기 -->
@@ -80,7 +79,8 @@
     <div class="nm-row">
       <input type="text" class="text-input" id="tjp-name" maxlength="12" placeholder="이름 (선택)" style="flex: 1;">
     </div>
-    <button class="btn-primary" id="tjp-run" style="margin-top: 16px;">괘 뽑기</button>
+    <button class="btn-primary" id="tjp-run" style="margin-top: 16px;">내 토정비결 보기</button>
+    <p class="tj-find"><a href="2027/">표로 직접 찾기</a><a href="gwae/">144괘 풀이</a></p>
   </div>
 
   <div id="tjp-result" hidden>
@@ -88,8 +88,16 @@
 
     <div class="char-hero" style="margin-top: 14px;">
       <div class="tj-code" id="tjp-code"></div>
-      <div class="tj-han" id="tjp-han"></div>
       <div class="tj-gloss" id="tjp-gloss"></div>
+      <div class="tj-han" id="tjp-han"></div>
+    </div>
+
+    <!-- 열두 달 한눈에 — 누르면 그 달 풀이 (2026-12-26) -->
+    <div class="card card-pad tj12" style="margin-top: 14px;">
+      <h3 class="section-title" style="font-size: 16px;">열두 달 한눈에 <small>음력 달</small></h3>
+      <p class="tj12-key"><i class="good"></i>좋은 달<i class="warn"></i>조심할 달<i class="flat"></i>무난한 달</p>
+      <div class="wr-months" id="tjp-12" role="group" aria-label="음력 달 고르기"></div>
+      <div class="tj12-one" id="tjp-one" aria-live="polite"></div>
     </div>
 
     <div class="card reading-card" style="margin-top: 14px;">
@@ -105,13 +113,10 @@
       <p class="reading-body" id="tjp-caution"></p>
     </div>
 
-    <div class="card card-pad" style="margin-top: 14px;">
-      <div class="section-head">
-        <h3 class="section-title" style="font-size: 16px;">월별 흐름</h3>
-        <span class="section-tag" style="color: #9A8F7E; font-weight: 400;">음력 달 기준</span>
-      </div>
+    <details class="card tj-all" style="margin-top: 14px;">
+      <summary>열두 달 풀이 한 번에 읽기</summary>
       <div id="tjp-months"></div>
-    </div>
+    </details>
 
     <p class="form-microcopy" style="margin: 14px 24px 0;" id="tjp-note"></p>
 
@@ -313,15 +318,29 @@
   function paint(fy, code, dayStem, name) {
     var r = { code: code }, tx = TJ.text(code);
     $('#tjp-code').textContent = (name ? name + ' 님 · ' : '') + fy + '년 제' + r.code + '괘';
-    $('#tjp-han').textContent = tx.han;
-    $('#tjp-gloss').textContent = '「' + tx.gloss + '」';
+    $('#tjp-han').innerHTML = tx.han.split(' ').map(function (h) { return '<span>' + h + '</span>'; }).join(' ');
+    $('#tjp-gloss').innerHTML = tx.gloss.split(', ').map(function (g, i, a) { return '<span>' + g + (i < a.length - 1 ? ',' : '') + '</span>'; }).join(' ');
     $('#tjp-title').textContent = tx.title;
     $('#tjp-overview').textContent = tx.overview;
     $('#tjp-half').textContent = tx.half + ' 한 해의 맺음은 「' + tx.ending + '」의 상입니다.';
     $('#tjp-caution').textContent = tx.caution;
     var gl = $('#tjp-gwae-link'); gl.href = 'gwae/#g' + r.code; gl.textContent = '144괘 풀이에서 제' + r.code + '괘의 바탕·전개·끝맺음 자세히 보기 →';
 
-    $('#tjp-months').innerHTML = TJ.monthly(fy, dayStem).map(function (mo) {
+    var list = TJ.monthly(fy, dayStem), now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()), cur = 0;
+    function md(t) { var d = new Date(t); return (d.getUTCMonth() + 1) + '월 ' + d.getUTCDate() + '일'; }
+    list.forEach(function (mo, i) { if (mo.from !== null && mo.to !== null && today >= mo.from && today <= mo.to) cur = i; });
+    $('#tjp-12').innerHTML = list.map(function (mo, i) {
+      return '<button type="button" class="' + mo.tone + '" data-i="' + i + '" aria-pressed="false">' + mo.m + '월<small>' + mo.key + '</small></button>';
+    }).join('');
+    function pick(i) {
+      var mo = list[i];
+      $('#tjp-12').querySelectorAll('button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      $('#tjp-one').innerHTML = '<b>음력 ' + mo.m + '월 · ' + mo.key + '</b>' + (mo.from !== null && mo.to !== null ? '<small>양력 ' + md(mo.from) + ' ~ ' + md(mo.to) + '</small>' : '') + '<p>' + mo.line + '</p>';
+    }
+    $('#tjp-12').onclick = function (e) { var b = e.target.closest('button'); if (b) pick(+b.getAttribute('data-i')); };
+    pick(cur);
+
+    $('#tjp-months').innerHTML = list.map(function (mo) {
       return '<div class="fortune-row"><span class="f-label" style="width: 66px;">음력 ' + mo.m + '월</span>' +
         '<span class="f-text"><b>' + mo.ganji.kor + '월 · ' + mo.sip + '</b>: ' + mo.line + '</span></div>';
     }).join('');

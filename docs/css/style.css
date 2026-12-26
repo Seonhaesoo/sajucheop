@@ -641,7 +641,8 @@ button { font-family: inherit; border: none; background: none; cursor: pointer; 
 }
 .myeongsik-foot span, .myeongsik-foot a { font-size: 12.5px; line-height: 1.4; padding: 5px 10px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--dark-muted); text-decoration: none; white-space: nowrap; }
 .myeongsik-foot b { color: var(--dark-text); font-weight: 700; }
-.myeongsik-foot a { color: var(--el-hwa-d); font-weight: 700; }
+.myeongsik-foot { align-items: center; }
+.myeongsik-foot a { color: var(--el-hwa-d); font-weight: 700; padding: 11px 13px; }
 
 /* 오행 글자색 — 다크 카드 */
 .el-d-목 { color: var(--el-mok-d); }
@@ -1117,6 +1118,27 @@ a.btn-primary { text-decoration: none; }
   letter-spacing: 3px;
 }
 .tj-gloss { font-size: 13.5px; color: #CFC5B4; margin-top: 8px; }
+
+/* 결과: 우리말 뜻을 크게, 한자는 아래 작게 — 토막 중간에서 줄이 바뀌지 않게 (2026-12-26) */
+#tjp-result .tj-gloss { margin-top: 10px; font-family: var(--serif); font-size: 19px; line-height: 1.5; font-weight: 700; color: #F6F1E8; word-break: keep-all; }
+#tjp-result .tj-han { margin-top: 10px; font-size: 15px; font-weight: 400; letter-spacing: 2px; color: #CFC5B4; }
+#tjp-result .tj-gloss span, #tjp-result .tj-han span { display: inline-block; }
+.tj-find { display: flex; justify-content: center; gap: 20px; margin-top: 6px; }
+.tj-find a { padding: 11px 4px; font-size: 13.5px; text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
+.tj12-key { display: flex; align-items: center; margin: 8px 0; font-size: 12.5px; color: var(--muted); }
+.tj12-key i { width: 11px; height: 11px; margin-right: 5px; border: 1px solid var(--line); border-radius: 3px; background: #fff; }
+.tj12-key i:not(:first-child) { margin-left: 12px; }
+.tj12-key .good { background: #E4F0E0; border-color: #BFD8B8; }
+.tj12-key .warn { background: #FBE6E1; border-color: #EDC3BA; }
+.tj12 .wr-months button { min-height: 52px; font-weight: 700; }
+.tj12 .wr-months button small { margin-top: 2px; font-size: 12px; font-weight: 400; color: var(--ink-body); }
+.tj12 h3 small { font-family: var(--sans); font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.tj12-one { min-height: 122px; margin-top: 14px; }
+.tj12-one b { display: block; font-size: 15px; }
+.tj12-one small { font-size: 12.5px; color: var(--muted); }
+.tj12-one p { margin-top: 5px; font-size: 14.5px; line-height: 1.7; color: var(--ink-body); word-break: keep-all; }
+@media (min-width: 700px) { .tj12-one { min-height: 76px; } }
+.tj-all summary { padding: 15px 18px; font-size: 14.5px; font-weight: 700; cursor: pointer; }
 
 /* 이름 짓기 */
 .nm-row { display: flex; gap: 10px; margin-top: 12px; align-items: center; }
@@ -2433,8 +2455,9 @@ body.invite-mode .resume-chip { display: none !important; }
 .wkr-row.care .ln i { border-color: var(--seal); color: var(--seal); }
 
 /* 결과 화면 — 생일첩 링크 */
-.result-links { margin-top: 6px; font-size: 12.5px; }
-.result-links a { color: var(--seal-deep); text-decoration: none; border-bottom: 1px solid var(--underline); padding-bottom: 1px; }
+.result-links { margin-top: 6px; font-size: 13px; text-align: center; }
+.result-links a { display: inline-block; padding: 11px 4px; }
+.result-links a { color: var(--seal-deep); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 3px; }
 .result-links a:hover { color: var(--seal); }
 
 /* 첩 시리즈 메뉴바 — 헤더 위 한 줄(자매 사이트). 칩을 헤더에 늘어놓으면 375px에서 넘쳐서 바로 뺐음 */
@@ -2940,6 +2963,13 @@ body .cp-dyn.cp-dyn .cp-note { color: #777; }
 .glance .gl-r:last-child { border-bottom: 0; }
 .glance .gl-r > b { font-size: 12.5px; font-weight: 500; color: var(--muted); padding-top: 1px; }
 .glance strong { color: var(--ink); font-weight: 700; }
+.r-ny { position: relative; display: block; margin: 10px 20px 0; padding: 14px 58px 14px 18px; background: var(--seal); color: #F6F1E8; border-radius: 14px; text-decoration: none; word-break: keep-all; }
+.r-ny:hover { background: var(--seal-deep); color: #F6F1E8; }
+.r-ny small { display: block; font-size: 12.5px; font-weight: 700; color: #FBE3C4; }
+.r-ny b { display: block; margin: 3px 0 2px; font-family: var(--serif); font-size: 17.5px; line-height: 1.4; }
+.r-ny b span { display: inline-block; }
+.r-ny > span { display: block; font-size: 13.5px; color: #FBEFE0; }
+.r-ny i { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); font-style: normal; font-family: var(--serif); font-size: 32px; line-height: 1; opacity: .55; }
 .go-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 20px 0; }
 .go-grid:empty, .glance:empty { display: none; }
 .go-t { position: relative; display: block; text-align: left; font: inherit; padding: 12px 40px 12px 14px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; color: var(--ink); text-decoration: none; cursor: pointer; }

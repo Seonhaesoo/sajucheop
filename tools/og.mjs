@@ -19,6 +19,7 @@ const STATIC = [
   { key: 'wolun', kicker: '이달의 띠별 운세', title: '이번 달\n내 띠 운세는', sub: '12띠 점수 · 좋은 날·조심할 날 · 절기 기준' },
   { key: 'ddi-gunghap', kicker: '띠 궁합', title: '우리 띠는\n잘 맞을까', sub: '12띠 × 12띠 점수 · 연애·결혼·친구·가족' },
   { key: 'gunghap', kicker: '일간 궁합', title: '생년월일로 보는\n두 사람의 궁합', sub: '일간·일지·오행 균형 · 100가지 만남' },
+  { key: 'name-gunghap', kicker: '이름 궁합', title: '우리 이름은\n몇 점일까', sub: '획수를 더해 두 자리가 남을 때까지 · 재미로 보는 놀이' },
   { key: 'today-ddi', kicker: '오늘의 띠별 운세', title: '오늘 내 띠는\n몇 점일까', sub: '12띠 점수 · 재물·애정·일·건강 · 행운의 시간과 색' },
   { key: 'ilju', kicker: '60일주 사전', title: '태어난 날의 두 글자,\n나는 어떤 사람', sub: '갑자일주부터 계해일주까지 · 성격·연애·직업' },
   { key: 'naming', kicker: '이름 짓기', title: '아기 이름,\n어떤 한자가 좋을까', sub: '81수리 · 발음오행 · 사주에 부족한 오행 채우기' },
@@ -112,7 +113,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const pwDir = process.env.PLAYWRIGHT_DIR;
   const { chromium } = await import(pwDir ? pathToFileURL(path.join(pwDir, 'playwright', 'index.mjs')).href : 'playwright');
   fs.mkdirSync(OUT, { recursive: true });
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   const only = (process.argv[2] || '').split(',').filter(Boolean);   /* node tools/og.mjs 2027,wolun — 일부만 다시 그리기 */
   const skipExisting = process.argv.includes('--new');               /* --new: 없는 것만 */

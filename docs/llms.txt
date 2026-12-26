@@ -45,7 +45,7 @@
   - [일간(日干)이란? 사주의 주인공](https://sajucheop.com/guide/ilgan.html) · [오행 완전 정리](https://sajucheop.com/guide/ohaeng.html) · [십성 한눈에](https://sajucheop.com/guide/sipseong.html)
   - [대운이란? 10년마다 바뀌는 인생의 계절](https://sajucheop.com/guide/daeun.html) · [신강·신약](https://sajucheop.com/guide/singang.html) · [용신 찾는 다섯 가지 방법](https://sajucheop.com/guide/yongsin.html)
   - [궁합 보는 법 — 네 단계](https://sajucheop.com/guide/gunghap-howto.html) · [삼재 뜻과 띠별 삼재 연도](https://sajucheop.com/guide/samjae.html) · [손없는날 뜻과 계산법](https://sajucheop.com/guide/son-eomneun-nal.html)
-- [일간 궁합](https://sajucheop.com/gunghap/): 두 사람의 일간 10×10 조합을 합·충·십성으로 읽는다. [띠 궁합](https://sajucheop.com/ddi-gunghap/)
+- [일간 궁합](https://sajucheop.com/gunghap/): 두 사람의 일간 10×10 조합을 합·충·십성으로 읽는다. [띠 궁합](https://sajucheop.com/ddi-gunghap/) · [이름 궁합](https://sajucheop.com/gunghap/name/) — 두 이름 획수를 더해 보는 놀이
 - [중국 황실 달력 성별 계산기](https://sajucheop.com/jungguk-dallyeok/): 엄마 생년월일과 출산 예정일로 음력 나이·임신 음력 달을 계산해 표에서 찾기. 2026·2027 표. 속설이며 확률은 반반.
 - [음력 양력 변환 · 음력 기념일](https://sajucheop.com/lunar/): 제사·음력 생신 10년치 양력 날짜, .ics 캘린더.
 - [삼재 계산](https://sajucheop.com/samjae/) · [손없는날 달력](https://sajucheop.com/son/)

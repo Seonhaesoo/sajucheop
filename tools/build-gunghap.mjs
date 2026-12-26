@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadEngine, ROOT_DIR } from './engine.mjs';
-import { shell, esc, breadcrumb, picker, PICKER_STYLE } from './page-shell.mjs';
+import { shell, esc, breadcrumb, picker, PICKER_STYLE, isGoogleNoindex } from './page-shell.mjs';
 import { josa } from './ddi-data.mjs';
 import { DAY_MASTERS } from './en-daymaster-data.mjs';
 
@@ -13,7 +13,7 @@ const SITE = 'https://sajucheop.com';
 const DOCS = path.join(ROOT_DIR, 'docs');
 const PUBLISHED = '2026-09-05';
 const MODIFIED_TXT = '2026-10-03';   /* 본문 문장 다듬기(번역투) — dateModified·사이트맵 lastmod */
-const MODIFIED_HUB = '2026-11-02';   /* /gunghap/ 인덱스만 — 100칸 링크 표를 고르기 상자 + 천간합 10쌍 링크로 (구글 제외 페이지로 가는 링크 묶음 줄이기). 짝 100장은 그대로 */
+const MODIFIED_HUB = '2026-12-26';   /* /gunghap/ 인덱스만 — 100칸 링크 표를 고르기 상자 + 천간합 10쌍 링크로 (구글 제외 페이지로 가는 링크 묶음 줄이기). 짝 100장은 그대로 */
 const SLUG = ['gapmok', 'eulmok', 'byeonghwa', 'jeonghwa', 'muto', 'gito', 'gyeonggeum', 'singeum', 'imsu', 'gyesu'];
 const GUIDE = SLUG.map((s) => 'ilgan-' + s);
 const STEM_HAP = { 0: 5, 5: 0, 1: 6, 6: 1, 2: 7, 7: 2, 3: 8, 8: 3, 4: 9, 9: 4 };
@@ -269,6 +269,7 @@ for (let a = 0; a < 10; a++) {
     <script src="/js/manseryeok.js" defer></script>
     <script src="/js/gunghap.js" defer></script>
     <script src="/js/gunghap-two.js" defer></script>
+    <a class="ng-link" href="${rel}gunghap/name/"><b>생일을 모르면 이름으로</b><span>두 이름 획수를 더해 보는 이름 궁합 놀이 →</span></a>
     <div class="ga-body">
       <div style="overflow-x: auto;">
       <table class="gp-table">
@@ -287,15 +288,15 @@ for (let a = 0; a < 10; a++) {
       <a class="btn-primary" href="#g2"><span class="seal-dot" aria-hidden="true"></span><span>생년월일로 실제 궁합 보기</span></a>
     </div>
   </article>`;
-  write('gunghap', shell({ rel, title, desc, canonical: SITE + '/gunghap/', nav: NAV(rel), extraHead: STYLE + PICKER_STYLE + `\n  <link rel="alternate" hreflang="ko" href="${SITE}/gunghap/">
+  write('gunghap', shell({ rel, noMid: true, title, desc, canonical: SITE + '/gunghap/', nav: NAV(rel), extraHead: STYLE + PICKER_STYLE + `\n  <style>.ng-link { display: block; margin: 0 0 22px; padding: 13px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--muted); font-size: 13.5px; line-height: 1.55; text-decoration: none; } .ng-link b { display: block; font-size: 15px; color: var(--ink); }</style>\n  <link rel="alternate" hreflang="ko" href="${SITE}/gunghap/">
   <link rel="alternate" hreflang="ja" href="${SITE}/ja/match/">\n  <link rel="alternate" hreflang="en" href="${SITE}/en/guide/compatibility/">`, ogTitle: '일간 궁합표 100',
     jsonld: breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '일간 궁합', url: SITE + '/gunghap/' }]), body }));
-  urls.unshift(SITE + '/gunghap/');
+  urls.unshift(SITE + '/gunghap/', SITE + '/gunghap/name/');   /* 이름 궁합은 build-name-gunghap.mjs 가 만든다 */
 }
 
 fs.writeFileSync(path.join(DOCS, 'sitemap-gunghap.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-  .concat(urls.map((u) => `  <url><loc>${u}</loc><lastmod>${u === SITE + '/gunghap/' ? MODIFIED_HUB : MODIFIED_TXT}</lastmod></url>`)).concat(['</urlset>', '']).join('\n'));
+  .concat(urls.filter((u) => !isGoogleNoindex(u.slice(SITE.length))).map((u) => `  <url><loc>${u}</loc><lastmod>${/\/gunghap\/(name\/)?$/.test(u) ? MODIFIED_HUB : MODIFIED_TXT}</lastmod></url>`)).concat(['</urlset>', '']).join('\n'));
 const robotsPath = path.join(DOCS, 'robots.txt');
 const robots = fs.readFileSync(robotsPath, 'utf8');
 if (!robots.includes('sitemap-gunghap.xml')) fs.writeFileSync(robotsPath, robots.trimEnd() + '\nSitemap: https://sajucheop.com/sitemap-gunghap.xml\n');
-console.log(`일간 궁합 — ${urls.length - 1}장 + 인덱스, sitemap-gunghap.xml`);
+console.log(`일간 궁합 — ${urls.length - 2}장 + 인덱스, sitemap-gunghap.xml`);

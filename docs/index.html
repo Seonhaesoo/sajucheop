@@ -92,6 +92,7 @@
             <a href="today/ddi/">오늘의 띠별 운세</a>
             <a href="ddi-gunghap/">띠 궁합</a>
             <a href="tojeong/">토정비결</a>
+            <a href="gunghap/name/">이름 궁합</a>
             <a href="naming/">이름 짓기 <i class="mp-beta">베타</i></a>
             <a href="naming/pulyi/">이름 풀이</a>
             <a href="manse/">만세력</a>
@@ -413,6 +414,7 @@
         <a href="ilju/">일주 사전</a>
         <a href="gunghap/">일간 궁합</a>
         <a href="ddi-gunghap/">띠 궁합</a>
+        <a href="gunghap/name/">이름 궁합</a>
         <a href="today/ddi/">띠별 운세</a>
         <a href="wolun/">이달의 운세</a>
         <a href="2027/">2027 신년운세</a>
@@ -454,8 +456,11 @@
     <div class="result-summary rise">
       <div class="result-name" id="r-name">나의 사주</div>
       <div class="result-birth" id="r-birth"></div>
-      <div class="result-links" id="r-links"></div>
     </div>
+
+    <!-- 2026-12-26 쉬운 말 요약과 2027년을 명식표 위로 -->
+    <div class="card rise glance" id="r-glance"></div>
+    <a class="rise r-ny" id="r-ny" href="2027/"></a>
 
     <div id="r-notices" class="rise"></div>
 
@@ -468,7 +473,6 @@
       <div class="myeongsik-foot" id="r-foot"></div>
     </div>
 
-    <div class="card rise glance" id="r-glance"></div>
     <div class="card rise worry" id="r-worry" hidden></div>
     <div class="go-grid rise" id="r-go"></div>
 
@@ -530,6 +534,7 @@
         <button class="act-btn act-kakao btn-kakao js-kakao-invite" hidden>카톡 궁합</button>
         <button class="act-btn act-link js-invite-fallback" id="btn-make-gunghap">궁합 청하기</button>
       </div>
+      <div class="result-links" id="r-links"></div>
     </div>
 
     <div class="bottom-space"></div>

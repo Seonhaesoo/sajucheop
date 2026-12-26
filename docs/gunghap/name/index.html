@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JCDJSNZX4J"></script>
+  <script>if(location.hostname.indexOf('localhost')<0&&location.hostname.indexOf('127.0.0.1')<0&&location.protocol!=='file:'&&!navigator.webdriver&&!/bot|crawl|spider|slurp|yeti|daumoa|bingpreview|headless|lighthouse|scrap|facebookexternalhit|compatible;|mediapartners|adsbot/i.test(navigator.userAgent)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-JCDJSNZX4J');}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이름 궁합 테스트 — 두 이름 획수로 보는 궁합 점수</title>
+  <meta name="description" content="두 사람 이름을 넣으면 획수를 더해 가는 과정과 궁합 점수를 바로 보여 줘요. 내가 먼저일 때와 상대가 먼저일 때 점수도 함께, 여기서 쓰는 한글 획수표도 있어요.">
+  <link rel="canonical" href="https://sajucheop.com/gunghap/name/">
+  <meta name="robots" content="max-image-preview:large">
+  <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#F6F1E8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="사주첩">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" media="(min-width: 768px)">
+  <link rel="stylesheet" href="../../css/style.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"사주첩","item":"https://sajucheop.com/"},{"@type":"ListItem","position":2,"name":"일간 궁합","item":"https://sajucheop.com/gunghap/"},{"@type":"ListItem","position":3,"name":"이름 궁합","item":"https://sajucheop.com/gunghap/name/"}]}</script>
+  <meta property="og:title" content="이름 궁합 — 우리 이름은 몇 점?">
+  <meta property="og:description" content="두 사람 이름을 넣으면 획수를 더해 가는 과정과 궁합 점수를 바로 보여 줘요. 내가 먼저일 때와 상대가 먼저일 때 점수도 함께, 여기서 쓰는 한글 획수표도 있어요.">
+  <meta property="og:image" content="https://sajucheop.com/og/name-gunghap.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    .ga-lead, .ng-ex + ol { word-break: keep-all; }
+    .g2 .ng-pair input::placeholder { font-size: 15px; font-weight: 400; }
+    #ng, #ng-out { scroll-margin-top: 12px; }
+    .ng-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: end; }
+    .ng-pair label { min-width: 0; font-size: 13.5px; font-weight: 700; color: #E0B04A; }
+    .ng-pair input { margin-top: 6px; text-align: center; }
+    .g2 .ng-pair input[type=text] { height: 48px; font-size: 18px; }
+    .ng-pair i { font-style: normal; font-size: 18px; line-height: 48px; color: #F08265; }
+    .ng-out { margin: 0 0 22px; padding: 22px 12px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; text-align: center; outline: none; }
+    .ng-out[hidden] { display: none; }
+    .ng-row { display: flex; justify-content: center; gap: 4px; margin-bottom: 5px; animation: ng-in .36s ease both; }
+    .ng-row span { flex: 0 1 34px; min-width: 0; height: 32px; line-height: 32px; font-size: 17px; font-variant-numeric: tabular-nums; border-radius: 8px; background: var(--paper); color: var(--ink); }
+    .ng-names { animation: none; }
+    .ng-names span { background: none; font-family: var(--serif); font-size: 21px; font-weight: 700; }
+    .ng-names .me { color: var(--seal); }
+    .ng-row.last span { background: var(--seal); color: #F6F1E8; font-weight: 700; }
+    .ng-end { animation: ng-in .4s ease both; }
+    .still .ng-row { animation: none; }
+    .ng-pct { margin: 10px 0 0; font-family: var(--serif); font-size: 56px; line-height: 1.15; font-weight: 700; color: var(--seal); }
+    .ng-pct small { font-size: 24px; margin-left: 2px; }
+    .ng-line { margin: 4px 8px 0; font-size: 16px; line-height: 1.6; font-weight: 700; color: var(--ink); word-break: keep-all; }
+    .ng-turn { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 380px; margin: 18px auto 0; }
+    .ng-turn button, .ng-btns button { min-height: 46px; padding: 0 6px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+    .ng-turn button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .ng-gap { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+    .ng-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-width: 380px; margin: 14px auto 0; }
+    .ng-btns button:first-child { background: var(--seal); border-color: var(--seal); color: #F6F1E8; font-weight: 700; }
+    .ng-said { min-height: 20px; margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+    .ng-real { display: block; max-width: 380px; margin: 8px auto 0; padding: 13px 14px; border-radius: 12px; background: var(--dark-card); color: #CFC5B4; font-size: 14px; line-height: 1.5; text-decoration: none; }
+    .ng-real b { display: block; font-size: 16px; color: #E0B04A; }
+    .ng-real:hover { color: #F3EDE0; }
+    .ng-tbl { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin: 10px 0 14px; }
+    .ng-tbl span { padding: 7px 0; text-align: center; font-size: 13px; color: var(--muted); background: #FFFDF9; border: 1px solid var(--line-soft); border-radius: 8px; }
+    .ng-tbl b { display: block; font-size: 18px; line-height: 1.3; color: var(--ink); }
+    .ng-ex { margin: 14px 0; padding: 18px 10px 12px; text-align: center; background: var(--card); border: 1px solid var(--line-soft); border-radius: 14px; }
+    @keyframes ng-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .ng-row, .ng-end { animation: none; } }
+  </style>
+<script>(function(w,d){var later=[],wait=[],turn=/[?&]ad=([nc])/.exec(location.search);w.__adN=turn?turn[1]==='n':Math.random()<.5;w.__cpLater=function(f){later.push(f)};w.__cpRun=function(){w.__adN=false;while(later.length)later.shift()()};function g(cb){if(w.PartnersCoupang)return cb();wait.push(cb);if(wait.length>1)return;var s=d.createElement('script');s.src='https://ads-partners.coupang.com/g.js';s.onload=function(){while(wait.length)wait.shift()()};d.head.appendChild(s)}w.__cpSlot=function(sub){var slot=d.currentScript.parentNode,box=slot.parentNode;function go(){box.style.display='';g(function(){new w.PartnersCoupang.G({id:1019568,trackingCode:"AF3659962",subId:sub,template:"carousel",width:String(Math.min(680,Math.max(280,slot.clientWidth||680))),height:"200",container:slot})})}if(w.__adN){box.style.display='none';later.push(go)}else go()}})(window,document)</script>
+</head>
+<body>
+<div class="app doc">
+
+  <header class="doc-header">
+    <a class="brand" href="../../">
+      <svg width="26" height="26" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="27" height="27" rx="5" fill="#B8382D"></rect>
+        <text x="15" y="13.5" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="10" font-weight="600" fill="#F6F1E8">四</text>
+        <text x="15" y="25" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="10" font-weight="600" fill="#F6F1E8">柱</text>
+      </svg>
+      <span class="brand-name" style="font-size: 16px;">사주첩</span>
+    </a>
+    <nav class="doc-nav">
+      <a href="../../">사주 보기</a>
+      <a href="../../gunghap/">생일 궁합</a>
+      <a href="../../ddi-gunghap/">띠 궁합</a>
+      <a href="https://saengil.sajucheop.com/">생일 사전</a>
+      <a href="https://dream.sajucheop.com/">꿈해몽</a>
+      <a href="https://tarot.sajucheop.com/">타로</a>
+    </nav>
+  </header>
+
+
+  <article class="guide-article">
+    <div class="ga-overline"><a href="../../gunghap/" style="color: inherit; text-decoration: none;">궁합</a> · 재미로 보기</div>
+    <h1 class="ga-title">이름 궁합</h1>
+    <p class="ga-lead">공책에 적어 보던 그 놀이예요.<br>두 이름의 획수를 더하고 더해 두 자리가 남으면, 그게 점수!</p>
+    <div class="quick-saju g2" id="ng">
+      <form action="." onsubmit="return false;">
+        <div class="ng-pair">
+          <label for="ng-a">나<input type="text" id="ng-a" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="내 이름"></label>
+          <i aria-hidden="true">♥</i>
+          <label for="ng-b">상대<input type="text" id="ng-b" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="상대 이름"></label>
+        </div>
+        <p class="g2-msg" role="alert"></p>
+        <button type="submit" class="qs-btn">이름 궁합 보기</button>
+      </form>
+      <p class="qs-note">성까지 붙여 2~4글자 · 이름은 저장하거나 보내지 않아요</p>
+    </div>
+    <div class="ng-out" id="ng-out" tabindex="-1" aria-label="이름 궁합 결과" hidden></div>
+    <script src="/js/name-gunghap.js" defer></script>
+    <div class="ga-body">
+      <h2>이렇게 세요</h2>
+      <div class="ng-ex"><div class="ng-pyr still" role="img" aria-label="이몽룡과 성춘향의 이름 궁합 36%"><div class="ng-row ng-names"><span class="me">이</span><span class="you">성</span><span class="me">몽</span><span class="you">춘</span><span class="me">룡</span><span class="you">향</span></div><div class="ng-row"><span>2</span><span>5</span><span>6</span><span>7</span><span>7</span><span>7</span></div><div class="ng-row"><span>7</span><span>1</span><span>3</span><span>4</span><span>4</span></div><div class="ng-row"><span>8</span><span>4</span><span>7</span><span>8</span></div><div class="ng-row"><span>2</span><span>1</span><span>5</span></div><div class="ng-row last"><span>3</span><span>6</span></div></div></div>
+      <ol>
+        <li>두 이름을 한 글자씩 번갈아 적고, 글자마다 획수를 세요. 이름 길이가 다르면 남는 글자는 뒤에 이어 적어요.</li>
+        <li>옆에 있는 두 수를 더해 아래에 적어요. 두 자리 수가 되면 끝자리만 써요.</li>
+        <li>두 자리가 남으면 끝. 위 보기는 <b>36%</b>예요.</li>
+      </ol>
+      <h2>여기서 쓰는 획수표</h2>
+      <div class="ng-tbl"><span><b>ㄱ</b>1</span><span><b>ㄴ</b>1</span><span><b>ㄷ</b>2</span><span><b>ㄹ</b>3</span><span><b>ㅁ</b>3</span><span><b>ㅂ</b>4</span><span><b>ㅅ</b>2</span><span><b>ㅇ</b>1</span><span><b>ㅈ</b>3</span><span><b>ㅊ</b>4</span><span><b>ㅋ</b>2</span><span><b>ㅌ</b>3</span><span><b>ㅍ</b>4</span><span><b>ㅎ</b>3</span></div>
+      <div class="ng-tbl"><span><b>ㅏ</b>2</span><span><b>ㅑ</b>3</span><span><b>ㅓ</b>2</span><span><b>ㅕ</b>3</span><span><b>ㅗ</b>2</span><span><b>ㅛ</b>3</span><span><b>ㅜ</b>2</span><span><b>ㅠ</b>3</span><span><b>ㅡ</b>1</span><span><b>ㅣ</b>1</span><span><b>ㅐ</b>3</span><span><b>ㅒ</b>4</span><span><b>ㅔ</b>3</span><span><b>ㅖ</b>4</span></div>
+      <p>ㄲ·ㅘ·ㄺ처럼 겹친 글자는 낱글자 획수를 더해요. </p>
+      <p><span style="white-space: nowrap;">ㅈ·ㅊ·ㅎ은</span> 사람마다 세는 법이 달라요. 다르게 세면 점수도 바뀌어요.</p>
+      <p class="callout">이름 궁합은 놀이라서 사주와는 관계가 없어요. 제대로 보고 싶다면 <a href="../../gunghap/#g2">두 사람 생일로 보는 궁합</a>을 보세요. <a href="../../ddi-gunghap/">띠 궁합</a>과 <a href="../../naming/pulyi/">이름 풀이</a>도 있어요.</p>
+    </div>
+  </article>
+<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
+
+  <figure class="share-card"><img src="/og/name-gunghap.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="이름 궁합 — 우리 이름은 몇 점?"><figcaption>이 페이지를 공유하면 이 그림이 함께 보여요</figcaption></figure>
+
+  <footer class="site-footer" style="margin-top: 30px;">
+    <div class="footer-row">
+      <span class="copy">© 사주첩</span>
+      <nav class="footer-links">
+        <a href="../../guide/">서재</a><a href="../../about/">소개</a><a href="../../about/method/">계산 방법</a><a href="../../terms.html">이용약관</a><a href="../../privacy.html">개인정보</a><a href="https://saengil.sajucheop.com/">생일 사전</a><a href="https://dream.sajucheop.com/">꿈해몽</a><a href="https://tarot.sajucheop.com/">타로</a>
+      </nav>
+    </div>
+    <p class="footer-note">이름 궁합은 재미로 보는 놀이입니다.</p>
+  </footer>
+<script src="/js/cp-stick.js" data-sub="sajucheop" defer></script>
+<script src="/js/nshop.js" defer></script>
+<script src="/js/pwa.js" defer></script>
+
+</div>
+</body>
+</html>
