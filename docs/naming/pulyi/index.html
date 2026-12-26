@@ -432,7 +432,10 @@
 
   /* 주소 조각에서 되살리기 */
   (function fromHash() {
-    var hsh = location.hash.replace(/^#/, ''); if (!hsh) return;
+    var hsh = location.hash.replace(/^#/, '');
+    /* 2026-12-26 한자 사전에서 고른 이름은 주소에 싣지 않고 이 탭에만 잠깐 둔다 — 읽자마자 지운다 */
+    if (!hsh) { try { hsh = sessionStorage.getItem('sj.hanja.go') || ''; sessionStorage.removeItem('sj.hanja.go'); } catch (e) { hsh = ''; } }
+    if (!hsh) return;
     var p = {}; hsh.split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); });
     if (!p.s || !p.n) return;
     $('#np-sur').value = p.s.slice(0, 1); $('#np-name').value = p.n.slice(0, 2);

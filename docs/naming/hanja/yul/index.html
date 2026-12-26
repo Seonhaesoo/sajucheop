@@ -70,9 +70,14 @@
     .hj-rs span + span::before { content: ' · '; }
     .hj-rs em { font-style: normal; } .hj-rs em::before { content: ' ('; } .hj-rs em::after { content: ')'; }
     .hj-list .hj-el { font-size: 12.5px; padding: 2px 9px; }
-    .hj-f { display: flex; flex-wrap: wrap; gap: 5px; margin: 4px 0 6px; }
-    .hj-f button { font: inherit; font-size: 13px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: #FFFDF9; color: var(--ink); cursor: pointer; }
+    .hj-f { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 4px 0 6px; }
+    .hj-fe { grid-column: 1 / -1; display: flex; gap: 5px; }
+    .hj-f button { flex: 1 1 0; min-width: 0; min-height: 42px; font: inherit; font-size: 15px; padding: 0 4px; border-radius: 10px; border: 1px solid var(--line); background: #FFFDF9; color: var(--ink); cursor: pointer; }
+    .hj-f button i { font-style: normal; font-size: 12px; opacity: .7; }
     .hj-f button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .hj-f button:disabled { opacity: .35; cursor: default; }
+    .hj-f select { min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #FFFDF9; color: var(--ink); }
+    .hj-f select.on { border-color: var(--seal); background: #FBF3E6; }
     .hj-go { display: block; margin: 4px 0 26px; padding: 13px; border-radius: 14px; background: var(--ink); color: #fff !important; text-align: center; font-weight: 700; font-size: 14.5px; text-decoration: none !important; }
     @media (max-width: 480px) { .hj-grid { grid-template-columns: repeat(4, 1fr); } .hj-table td.h { font-size: 22px; } }
   </style>
@@ -106,25 +111,16 @@
     <h1 class="ga-title">이름 한자 '율' —<br>6자의 뜻·원획·자원오행</h1>
     <div class="ga-body">
       <h2>'율' 한자 6자</h2>
-      <div class="hj-f" role="group" aria-label="자원오행으로 거르기"><button type="button" data-el="" aria-pressed="true">전체 6</button><button type="button" data-el="목" aria-pressed="false">木 1</button><button type="button" data-el="화" aria-pressed="false">火 2</button><button type="button" data-el="토" aria-pressed="false">土 1</button><button type="button" data-el="수" aria-pressed="false">水 2</button></div>
+      <div class="hj-f"><span class="hj-fe" role="group" aria-label="자원오행으로 거르기"><button type="button" data-el="" aria-pressed="true">전체</button><button type="button" data-el="목" aria-pressed="false" aria-label="목 1자">木 <i>1</i></button><button type="button" data-el="화" aria-pressed="false" aria-label="화 2자">火 <i>2</i></button><button type="button" data-el="토" aria-pressed="false" aria-label="토 1자">土 <i>1</i></button><button type="button" data-el="수" aria-pressed="false" aria-label="수 2자">水 <i>2</i></button></span><select data-f="t" aria-label="뜻으로 거르기"><option value="">뜻 전체</option><option value="0">밝음·빛 (1)</option><option value="2">물·강·바다 (2)</option><option value="8">지혜·배움 (1)</option></select><select data-f="w" aria-label="획수로 거르기"><option value="">획수 전체</option><option value="8">8획 (1)</option><option value="9">9획 (1)</option><option value="10">10획 (1)</option><option value="12">12획 (1)</option><option value="16">16획 (2)</option></select></div>
       <ul class="hj-list" data-s="율" data-rel="../../../">
-        <li id="h-栗" data-el="목"><span class="hj-c">栗</span><div><b>밤 률</b><i class="hj-edu">교육용</i><small>이름 첫소리에선 '율'</small><small class="hj-rs"><span>木 나무 목</span><span>10획</span></small></div><span class="hj-el 목">목(木)</span></li>
-        <li id="h-燏" data-el="화"><span class="hj-c">燏</span><div><b>불빛 율</b><small class="hj-rs"><span>火·灬 불 화</span><span>16획</span></small></div><span class="hj-el 화">화(火)</span></li>
-        <li id="h-律" data-el="화"><span class="hj-c">律</span><div><b>법칙 률</b><i class="hj-edu">교육용</i><small>이름 첫소리에선 '율'</small><small class="hj-rs"><span>彳 두인변</span><span>9획</span></small></div><span class="hj-el 화">화(火)</span></li>
-        <li id="h-汩" data-el="수"><span class="hj-c">汩</span><div><b>물 흐를 율</b><small class="hj-rs"><span>水·氵 물 수</span><span>8획<em>쓰는 획수 7획</em></span></small></div><span class="hj-el 수">수(水)</span></li>
-        <li id="h-潏" data-el="수"><span class="hj-c">潏</span><div><b>샘솟을 율</b><small class="hj-rs"><span>水·氵 물 수</span><span>16획<em>쓰는 획수 15획</em></span></small></div><span class="hj-el 수">수(水)</span></li>
-        <li id="h-嵂" data-el="토"><span class="hj-c">嵂</span><div><b>가파를 률</b><small>이름 첫소리에선 '율'</small><small class="hj-rs"><span>山 메 산</span><span>12획</span></small></div><span class="hj-el 토">토(土)</span></li>
+        <li id="h-栗" data-el="목" data-w="10" data-t=""><span class="hj-c">栗</span><div><b>밤 률</b><i class="hj-edu">교육용</i><small>이름 첫소리에선 '율'</small><small class="hj-rs"><span>木 나무 목</span><span>10획</span></small></div><span class="hj-el 목">목(木)</span></li>
+        <li id="h-燏" data-el="화" data-w="16" data-t="0"><span class="hj-c">燏</span><div><b>불빛 율</b><small class="hj-rs"><span>火·灬 불 화</span><span>16획</span></small></div><span class="hj-el 화">화(火)</span></li>
+        <li id="h-律" data-el="화" data-w="9" data-t="8"><span class="hj-c">律</span><div><b>법칙 률</b><i class="hj-edu">교육용</i><small>이름 첫소리에선 '율'</small><small class="hj-rs"><span>彳 두인변</span><span>9획</span></small></div><span class="hj-el 화">화(火)</span></li>
+        <li id="h-汩" data-el="수" data-w="8" data-t="2"><span class="hj-c">汩</span><div><b>물 흐를 율</b><small class="hj-rs"><span>水·氵 물 수</span><span>8획<em>쓰는 획수 7획</em></span></small></div><span class="hj-el 수">수(水)</span></li>
+        <li id="h-潏" data-el="수" data-w="16" data-t="2"><span class="hj-c">潏</span><div><b>샘솟을 율</b><small class="hj-rs"><span>水·氵 물 수</span><span>16획<em>쓰는 획수 15획</em></span></small></div><span class="hj-el 수">수(水)</span></li>
+        <li id="h-嵂" data-el="토" data-w="12" data-t=""><span class="hj-c">嵂</span><div><b>가파를 률</b><small>이름 첫소리에선 '율'</small><small class="hj-rs"><span>山 메 산</span><span>12획</span></small></div><span class="hj-el 토">토(土)</span></li>
       </ul>
-      <script>/* 2026-12-20 한자를 누르면 그 한자로 이름 풀이(/naming/pulyi/#s=&n=&nh=) — 글 영역 비교(contentKey)에서 빠지도록 안내·스타일도 스크립트로 */
-(function(){var L=document.querySelector('.hj-list');if(!L)return;var S=L.getAttribute('data-s')||'',R=L.getAttribute('data-rel')||'/';
-var st=document.createElement('style');st.textContent='.hj-list li{cursor:pointer}.hj-tip{margin:0 0 4px!important;font-size:12.5px!important;color:var(--muted)!important}.hj-try{grid-column:1/-1;margin:8px 0 2px;padding:12px;border-radius:12px;background:#FBF3E6;border:1px solid #E8D5B5;cursor:default}.hj-try p{margin:0 0 8px!important;font-size:14px!important;font-weight:600;color:var(--ink)!important}.hj-try .r{display:grid;grid-template-columns:56px 1fr auto;gap:6px}.hj-try input{min-width:0;min-height:42px;padding:0 10px;border:1px solid var(--line);border-radius:9px;font:16px inherit;background:#fff}.hj-try button{min-height:42px;padding:0 14px;border:0;border-radius:9px;background:#2A2420;color:#F3EDE0;font-weight:700;font-size:14px;cursor:pointer}.hj-try small{display:block;margin-top:6px;font-size:12px;color:var(--faint)}';document.head.appendChild(st);
-var tip=document.createElement('p');tip.className='hj-tip';tip.textContent='한자를 누르면 그 한자로 이름 풀이를 바로 볼 수 있어요.';L.parentNode.insertBefore(tip,L);
-var f=document.createElement('form');f.className='hj-try';f.setAttribute('novalidate','');f.innerHTML='<p></p><div class="r"><input name="s" maxlength="1" placeholder="성" aria-label="성"><input name="n" maxlength="2" placeholder="이름 2자" aria-label="이름"><button type="submit">이름 풀이</button></div><small></small>';
-var jb=function(w){var c=w.charCodeAt(w.length-1)-44032;return c>=0&&c<11172?c%28:0},ro=function(w){var b=jb(w);return b&&b!==8?'으로':'로'},iga=function(w){return jb(w)?'이':'가'};var ev=function(n,p){try{if(window.gtag)gtag('event',n,p||{})}catch(x){}};
-L.addEventListener('click',function(e){if(e.target.closest('.hj-try'))return;var li=e.target.closest('li');if(!li)return;var h=li.id.slice(2),rd=(li.querySelector('b').textContent||'').trim();f.h=h;f.rd=rd.slice(-1);f.querySelector('p').textContent=h+'('+rd+')'+ro(rd)+' 이름 풀어 보기';f.querySelector('small').textContent="'"+S+"'"+iga(S)+" 들어간 이름을 적으면 획수·음양·81수리로 풀어 드려요.";if(f.parentNode!==li){li.appendChild(f);ev('hanja_try',{h:h})}f.elements.s.focus()});
-f.addEventListener('submit',function(e){e.preventDefault();var s=f.elements.s.value.trim(),n=f.elements.n.value.trim(),sm=f.querySelector('small');if(!/^[가-힣]$/.test(s)||!/^[가-힣]{1,2}$/.test(n)){sm.textContent='성 1자와 이름 1~2자를 한글로 적어 주세요.';return}var i=n.indexOf(S);if(i<0)i=n.indexOf(f.rd);if(i<0){sm.textContent="이름에 '"+S+"'"+iga(S)+" 들어가야 이 한자를 넣을 수 있어요.";return}var nh=n.length===1?f.h:(i===0?f.h+',':','+f.h);ev('hanja_try_go',{h:f.h});location.href=R+'naming/pulyi/#s='+encodeURIComponent(s)+'&n='+encodeURIComponent(n)+'&nh='+encodeURIComponent(nh)});
-})();</script>
-      <script>(function(){var f=document.querySelector('.hj-f');if(!f)return;var li=document.querySelectorAll('.hj-list li');f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.getAttribute('data-el');[].forEach.call(f.children,function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});[].forEach.call(li,function(l){l.hidden=!!v&&l.getAttribute('data-el')!==v;});});})();</script>
+      <script src="../../../js/hanja-list.js" defer></script>
       <a class="hj-go" href="../../../naming/">내 사주에 맞는 오행으로 이름 짓기 →</a>
       <div class="hj-meta"><span>발음오행 <b>토(土)</b></span><span>자리 <b>뒤 글자에 많이</b></span><span>느낌 <b>남녀 모두</b></span><span>한자 <b>6자</b></span><span>교육용 기초한자 <b>2자</b></span></div>
       <p class="ga-lead">'율' 음은 이름에 아주 자주 쓰여요. 같은 '율' 음이라도 어떤 한자를 고르느냐에 따라 뜻과 획수, 자원오행이 달라져요. 위 6자는 모두 대법원 인명용 한자(교육용 기초한자 포함)에 드는 글자예요. 사전 음이 '률'인 글자는 이름 첫소리에서 두음법칙에 따라 '율' 음으로 읽어요.</p>
