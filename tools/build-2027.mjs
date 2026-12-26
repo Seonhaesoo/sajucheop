@@ -16,6 +16,7 @@ import { TRAIT, josa, ddiDreamLink, DREAM_SITE } from './ddi-data.mjs';
 import { publishedTime, NAME_INDEX } from './solar-terms-data.mjs';
 import { YEAR, DDI, REL, DDI_TEXT, DDI_TEXT_MORE, DDI_EL_LINE, DDI_ONE, SAMJAE_TEXT, STEM_REL_TEXT, STEM_LINE, AGE_TEXT, MONTH_LINE, MONTH_LINE_PLAIN, MONTH_SIP, MONTH_WHY, ILGAN_SEUN, ILJI_TEXT, ILJI_EL_MONEY, UN_TEXT, UN_WORK, UN_STRENGTH, STRENGTH_LINE, SIP_GROUP, SEUN_GROUP_VAR, SIP_KW, REL_KW, REL_KW_NONE, UN_KW, YEAR_REL_SCORE, YEAR_EL_ADJ, SAMJAE_ADJ, yearGrade } from './newyear-2027-data.mjs';
 import { coupangBox } from './coupang.mjs';
+import { FIND_HUB, FIND_DDI } from './ny-find.mjs';   /* 허브 맨 위 '태어난 해로 바로 찾기' */
 
 const { M, W } = loadEngine(['tojeong']);   /* tojeong — 허브의 '2027 토정비결' 상자에 태세수를 도구(docs/js/tojeong.js)와 같은 값으로 */
 const I = M._internals;
@@ -720,7 +721,7 @@ const yearOpts = (() => { const o = []; for (let y = BIRTH_TO; y >= BIRTH_FROM; 
 const yearPicker = (id, base) => picker({ id, title: '출생연도로 2027년 운세 보기', button: '보기',
   selects: [{ name: 'y', label: '태어난 해', options: yearOpts }],
   go: `(function(){var SL=${DDI_SLUGS};var y=+v.y;return '${base}'+SL[((y-4)%12+12)%12]+'/'+y+'/';})()`,
-  note: `${BIRTH_FROM}~${BIRTH_TO}년생, 띠마다 다섯·여섯 해가 있습니다. 1월·2월 초 출생은 입춘 전이면 앞 해의 띠로 보세요.`,
+  note: `${BIRTH_FROM}~${BIRTH_TO}년생, 띠마다 다섯·여섯 해가 있습니다. 1월·2월 초에 태어났다면 <a href="#ny-find">맨 위에서 생일로 찾아 주세요</a>.`,
   fallback: '주소는 /2027/ddi/띠/출생연도/ 꼴이고, 띠별 페이지 아래의 나이별 목록에서도 갈 수 있습니다.' });
 const iljuOpts = iljuList.slice().sort((a, b) => a.s - b.s || a.b - b.b).map((x) => [x.slug, `${x.kor}일주(${x.han}) · ${M.STEMS[x.s].kor}${M.STEMS[x.s].el} 일간`]);
 const iljuPicker = (id, base, rel) => picker({ id, title: '내 일주로 2027년 운세 보기', button: '보기',
@@ -783,9 +784,13 @@ const iljuPicker = (id, base, rel) => picker({ id, title: '내 일주로 2027년
       <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>띠 말고 내 사주로 2027 보기</span></a>
     </div>
   </article>`;
-  write(url.slice(1), shell({ rel, title, desc, canonical: SITE + url, nav: NAV(rel), extraHead: STYLE + PICKER_STYLE + '\n  <script defer src="/js/push.js"></script>', ogTitle: '2027년 띠별 운세',
+  const page = shell({ rel, title, desc, canonical: SITE + url, nav: NAV(rel), extraHead: STYLE + PICKER_STYLE + '\n  <script defer src="/js/push.js"></script>', ogTitle: '2027년 띠별 운세',
     jsonld: [breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '2027 정미년 운세', url: SITE + '/2027/' }, { name: '띠별 운세', url: SITE + url }]), article({ title, desc, url, modified: MODIFIED_DDI_INDEX }),
-      faq(ddiIndexFaq.map(([q, a]) => [q, stripTags(a)]))], body }));
+      faq(ddiIndexFaq.map(([q, a]) => [q, stripTags(a)]))], body });
+  /* 찾기 상자는 shell 뒤에 넣는다 — shell 이 본문 길이로 바로 사주·광고 자리를 정해서, 먼저 넣으면 자리가 밀린다 */
+  const meta = '<p class="ga-meta">사주첩 · 2027 신년운세</p>\n';
+  if (!page.includes(meta)) warnings.push('/2027/ddi/ 찾기 상자 자리 없음');
+  write(url.slice(1), page.replace(meta, () => meta + FIND_DDI + '\n'));
   urls.unshift(SITE + url);
 }
 
@@ -893,6 +898,7 @@ ${paras([
   hub = replaceBetween(hub, '<!-- ny:tojeong -->', '<!-- /ny:tojeong -->', tojeongCard);
   hub = replaceBetween(hub, '<!-- ny:faq -->', '<!-- /ny:faq -->', faqHtml);
   hub = replaceBetween(hub, '<!-- ny:faq-ld -->', '<!-- /ny:faq-ld -->', faqLd);
+  hub = replaceBetween(hub, '<!-- ny:find -->', '<!-- /ny:find -->', FIND_HUB);
   hub = replaceBetween(hub, '<!-- ny:glance -->', '<!-- /ny:glance -->', glance);
   hub = replaceBetween(hub, '<!-- ny:year-links -->', '<!-- /ny:year-links -->', yearLinks);
   hub = replaceBetween(hub, '<!-- ny:ddi-cards -->', '<!-- /ny:ddi-cards -->', cards);
