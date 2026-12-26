@@ -85,6 +85,41 @@
     .ny-group { margin-top: 22px; } .ny-group h2 a { text-decoration: none; }
     @media (max-width: 480px) { .ny-grid.four { grid-template-columns: repeat(3, 1fr); } .ny-hero .ny-han { font-size: 36px; } .ny-two { grid-template-columns: 1fr; } }
   </style>
+  <style>
+    .guide-article.ny-top { padding-top: 20px; }
+    .ny-top .ga-title { margin: 8px 0 0; font-size: 25px; line-height: 1.35; word-break: keep-all; }
+    .ny-top .ga-title span { font-size: 17px; }
+    .ny-sum { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFDF9; }
+    .ny-s1 { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #221D17; color: #F6F1E8; }
+    .ny-s1 .ny-pt { flex: none; text-align: center; color: #E0B04A; font-size: 40px; font-weight: 700; line-height: 1; }
+    .ny-s1 .ny-pt small { font-size: 15px; } .ny-s1 .ny-pt i { display: block; margin-bottom: 5px; font-style: normal; font-size: 12px; font-weight: 500; color: #CFC5B4; }
+    .ny-s1 .ny-say { min-width: 0; font-size: 14.5px; line-height: 1.5; word-break: keep-all; } .ny-s1 .ny-say b { display: block; font-size: 16px; }
+    .ny-s1 .ny-badges { justify-content: flex-start; margin-top: 6px; }
+    .ny-s1 .ny-tag { border-color: #6A5E52; color: #F6F1E8; } .ny-s1 .ny-tag.good { border-color: var(--seal); } .ny-s1 .ny-tag.warn { background: #F6F1E8; color: #211C15; }
+    .ny-s2 { display: block; padding: 12px 14px 12px; color: var(--ink); text-decoration: none; }
+    .ny-s2:hover { color: var(--ink); }
+    .ny-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ny-strip i { display: flex; flex-direction: column; justify-content: flex-end; height: 50px; font-style: normal; font-size: 12px; line-height: 16px; text-align: center; color: var(--muted); }
+    .ny-strip i::before { content: ''; height: 18px; margin-bottom: 3px; border-radius: 4px; background: #DDD2BF; }
+    .ny-strip .good::before { height: 30px; background: var(--seal); } .ny-strip .warn::before { height: 9px; background: #211C15; }
+    .ny-strip .good { color: var(--seal); font-weight: 700; } .ny-strip .warn { color: var(--ink); font-weight: 700; }
+    .ny-gb { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.5; font-weight: 700; word-break: keep-all; }
+    .ny-gb em { display: inline-block; min-width: 76px; font-style: normal; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .ny-gb em::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; background: #211C15; } .ny-gb.good em::before { background: var(--seal); }
+    .ny-top .ga-body h2.ny-h { margin: 16px 0 0; font-size: 16px; }
+    .ny-top .ga-body .ny-topics { list-style: none; margin: 6px 0 0; padding: 0; }
+    .ny-top .ga-body .ny-topics li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+    .ny-topics a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 0; color: var(--ink); font-size: 14.5px; line-height: 1.45; text-decoration: none; word-break: keep-all; }
+    .ny-topics b { flex: none; width: 38px; color: var(--seal); }
+    .ny-top .ga-body .ny-born { margin: 14px 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .ny-bl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
+    .ny-bl a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--line); border-radius: 9px; background: #FFFDF9; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.35; text-decoration: none; white-space: nowrap; letter-spacing: -.3px; }
+    .ny-bl small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .ny-top .ga-body .quick-saju { margin-top: 18px; }
+    .ny-top .ga-body .ny-glance { margin: 12px 0 14px; gap: 0; } .ny-top .ga-body .ny-glance li { margin: 0; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; line-height: 1.5; }
+    .ny-top .ga-body h2[id] { scroll-margin-top: 16px; }
+    .ny-top .ny-meta { margin: 12px 0; }
+  </style>
   <script defer src="/js/push.js"></script>
   <link rel="alternate" hreflang="ko" href="https://sajucheop.com/2027/ddi/rabbit/">
   <link rel="alternate" hreflang="en" href="https://sajucheop.com/en/2027/rabbit/">
@@ -115,25 +150,25 @@
   </header>
 
 
-  <article class="guide-article">
+  <article class="guide-article ny-top">
     <div class="ga-overline"><a href="../../../2027/" style="color: inherit; text-decoration: none;">2027 정미년 운세</a> · 띠별</div>
-    <div class="ny-hero"><div class="ny-over">2 0 2 7 · 丁未年</div><div class="ny-han">卯 · 토끼띠</div><div class="ny-score">91<span>점</span></div><div class="ny-bar"><i style="width: 91%"></i></div><div class="ny-sub">크게 순한 해 · 사람이 모이고 결실이 나는 해 — 날삼재 마무리를 겸해서</div><div class="ny-badges"><span class="ny-tag good">삼합(三合)</span><span class="ny-tag warn">날삼재</span></div></div>
-    <h1 class="ga-title">2027년 토끼띠 운세 —<br>사람이 모이고 결실이 나는 해</h1>
-    <div class="ny-meta"><span>띠 지지 <b>卯 묘목</b></span><span>세운 <b>丁未 정미</b></span><span>관계 <b>삼합(三合)</b></span><span>점수 <b>91점 · 크게 순한 해</b></span><span>삼재 <b>날삼재</b></span></div>
-    <p class="ga-meta">사주첩 · 2027 신년운세 · 토끼띠 · 1951년생·1963년생·1975년생·1987년생·1999년생 등</p>
-    <p class="ga-lead">토끼띠의 묘목(卯木)은 해묘미(亥卯未) 삼합의 한 축으로 미토(未土)와 손을 잡습니다. 사람이 모이고 판이 커지는 결실의 기운이 드는 해입니다. 다만 2025년부터 이어진 삼재의 마지막 해인 날삼재와 겹치니 새 판을 벌이기보다 3년간 벌여 둔 것을 거두고 정리하는 데 그 기운을 쓰는 것이 맞습니다.</p>
+    <h1 class="ga-title"><span>2027년 토끼띠 운세 —</span><br>사람이 모이고 결실이 나는 해</h1>
+    <div class="ny-sum">
+      <div class="ny-s1"><div class="ny-pt"><i>卯 토끼띠</i>91<small>점</small></div><div class="ny-say"><b>크게 순한 해</b>날삼재 마무리를 겸해서<div class="ny-badges"><span class="ny-tag good">삼합(三合)</span><span class="ny-tag warn">날삼재</span></div></div></div>
+      <a class="ny-s2" href="#months"><span class="ny-strip" aria-hidden="true"><i class="good">2</i><i class="neutral">3</i><i class="warn">4</i><i class="neutral">5</i><i class="warn">6</i><i class="good">7</i><i class="warn">8</i><i class="warn">9</i><i class="good">10</i><i class="good">11</i><i class="warn">12</i><i class="neutral">1</i></span>
+        <span class="ny-gb good"><em>좋은 달</em> 2·7·10·11월</span> <span class="ny-gb"><em>조심할 달</em> 4·6·8·9·12월</span></a>
+    </div>
 
     <div class="ga-body">
-      <h2>한눈에 보는 2027</h2>
-      <ul class="ny-glance">
-        <li><b>점수</b><span>91점 · 크게 순한 해</span></li>
-        <li><b>정미년과 관계</b><span>삼합(三合)</span></li>
-        <li><b>삼재</b><span>날삼재</span></li>
-        <li><b>좋은 달</b><span>2·7·10·11월</span></li>
-        <li><b>조심할 달</b><span>4·6·8·9·12월</span></li>
-        <li><b>힘이 되는 띠</b><span>개띠 · 양띠 · 돼지띠</span></li>
-        <li><b>기댈 기운</b><span>물 · 검정·남색</span></li>
+      <h2 class="ny-h">한눈에 보는 2027</h2>
+      <ul class="ny-topics">
+        <li><a href="#money"><b>돈</b><span>재물은 함께 벌인 일에서 거둡니다.</span></a></li>
+        <li><a href="#work"><b>일</b><span>직장에서는 팀 단위의 성과와 오래 준비한 프로젝트의 마무리가 옵니다.</span></a></li>
+        <li><a href="#love"><b>연애</b><span>애정은 사람이 모이는 만큼 기회도 늘어납니다.</span></a></li>
+        <li><a href="#health"><b>건강</b><span>건강은 삼재의 마지막 해라 마무리 점검이 필요합니다.</span></a></li>
       </ul>
+      <p class="ny-born">태어난 해를 누르면 내 나이 운세가 나와요</p>
+      <nav class="ny-bl" aria-label="토끼띠 출생연도"><a href="../../../2027/ddi/rabbit/1999/">99년생<small>29세</small></a><a href="../../../2027/ddi/rabbit/1987/">87년생<small>41세</small></a><a href="../../../2027/ddi/rabbit/1975/">75년생<small>53세</small></a><a href="../../../2027/ddi/rabbit/1963/">63년생<small>65세</small></a><a href="../../../2027/ddi/rabbit/1951/">51년생<small>77세</small></a></nav>
       <section class="quick-saju" aria-label="바로 사주 보기">
     <p class="qs-over">바로 보기</p>
     <h2 class="qs-title">띠 말고, 내 생일로 보는 2027년</h2>
@@ -148,37 +183,45 @@
   </section>
   <script src="/js/quick-saju.js" defer></script>
 <h2>총운 — 삼합(三合)의 해, 91점</h2>
+      <p>토끼띠의 묘목(卯木)은 해묘미(亥卯未) 삼합의 한 축으로 미토(未土)와 손을 잡습니다. 사람이 모이고 판이 커지는 결실의 기운이 드는 해입니다. 다만 2025년부터 이어진 삼재의 마지막 해인 날삼재와 겹치니 새 판을 벌이기보다 3년간 벌여 둔 것을 거두고 정리하는 데 그 기운을 쓰는 것이 맞습니다.</p>
+      <ul class="ny-glance">
+        <li><b>띠 글자</b><span>卯 묘목</span></li>
+        <li><b>정미년과 관계</b><span>삼합(三合)</span></li>
+        <li><b>삼재</b><span>날삼재</span></li>
+        <li><b>힘이 되는 띠</b><span>개띠 · 양띠 · 돼지띠</span></li>
+        <li><b>기댈 기운</b><span>물 · 검정·남색</span></li>
+      </ul>
       <p>삼합은 사람이 모이고 판이 커지는 기운입니다. 정미년에는 내가 속한 모임·조직·관계망에서 결실이 나고, 오래 함께해 온 사람들과의 일이 성과로 이어집니다. 그런데 이 해는 삼재의 마지막 해인 날삼재와 겹칩니다. 날삼재는 나가는 삼재라 정리와 마무리에 좋고, 삼합의 결실 기운과 만나면 &quot;3년 동안 벌인 것을 거두는 해&quot;가 됩니다. 새 판을 크게 벌이는 대신 매듭을 짓고 정리하는 데 힘을 쓰면, 2028년을 가볍게 맞이합니다.</p>
       <p>나무의 띠라 정화(丁火)를 살리는 자리이니, 표현하고 움직이는 만큼 결과가 보이는 대신 기운이 빨리 닳습니다. 쉬는 날을 먼저 정해 두세요. 토끼띠는 부드러운 조율자입니다. 분위기를 읽고 사람을 편하게 만드는 사람. 갈등을 피하지만 속은 단단합니다. 조심할 점도 있습니다. 거절을 못 해 떠안고, 우유부단하다는 소리를 듣기도 합니다.</p>
       <p class="callout"><b>날삼재</b>: 삼재는 12년 주기 가운데 3년을 조심하는 민속 관념으로, 해묘미(돼지·토끼·양) 그룹은 2025년 들삼재, 2026년 눌삼재, 2027년 날삼재를 지납니다. 날삼재는 나가는 삼재라 예부터 마무리와 정리에 좋다고 봤습니다. 겁낼 것은 아니고, 3년간 벌여 둔 것을 정리하고 새 판은 2028년 입춘 이후로 두는 정도로 참고하면 충분합니다. 삼재는 명리학의 본론이 아니라 민속 참고 항목입니다. <a href="../../../samjae/">내 삼재 기간 계산하기</a></p>
-      <h2>재물운</h2>
+      <h2 id="money">재물운</h2>
       <p>재물은 함께 벌인 일에서 거둡니다. 공동 사업·투자 모임·오래 부어 온 것의 만기처럼 여럿이 쌓은 것이 결실로 돌아옵니다. 다만 날삼재라 새 투자는 규모를 줄이고, 들어온 것은 빚을 갚거나 기반을 다지는 데 먼저 쓰세요. 사람이 모이는 해라 돈 부탁도 늘어나니 기준을 미리 정해 두는 것이 좋습니다.</p>
-      <h2>직장·사업운</h2>
+      <h2 id="work">직장·사업운</h2>
       <p>직장에서는 팀 단위의 성과와 오래 준비한 프로젝트의 마무리가 옵니다. 함께 일한 사람들과 결과를 나누는 해라 공을 혼자 가져가려 하면 오히려 잃습니다. 이직이나 창업처럼 판을 새로 짜는 일은 날삼재가 끝난 뒤인 2028년 입춘 이후로 두고, 올해는 경력과 인맥을 정리하고 다음 자리를 준비하는 것이 순서입니다.</p>
       <p>일에서 토끼띠는 협업과 대인 업무에 강하고, 세련된 마무리가 장점입니다.</p>
       
 <div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
-<h2>연애·가정운</h2>
+<h2 id="love">연애·가정운</h2>
       <p>애정은 사람이 모이는 만큼 기회도 늘어납니다. 미혼이라면 모임·동호회·오랜 친구 관계에서 인연이 생기고, 오래 알던 사람이 연인이 되는 흐름입니다. 기혼이라면 가족·친척이 모이는 일이 많아지고 집안 경사가 생길 수 있습니다. 날삼재의 정리 기운이 함께 있으니 애매하게 끌어온 관계는 이 해에 정리되기도 합니다.</p>
       <p>토끼띠는 다정하고 세심하지만 마음을 다 보이기까지 시간이 걸립니다.</p>
-      <h2>건강운</h2>
+      <h2 id="health">건강운</h2>
       <p>건강은 삼재의 마지막 해라 마무리 점검이 필요합니다. 큰 병보다 3년간 미뤄 온 피로가 한 번에 나오는 그림입니다. 상반기에 검진을 받고, 모임이 많아지는 만큼 술과 늦은 식사를 조절하세요. 정화의 불 기운이 있어 심장·눈·수면 쪽을 챙기면 한 해가 편합니다.</p>
 
-      <h2>월별 흐름 — 열두 달의 결</h2>
+      <h2 id="months">월별 흐름 — 열두 달의 결</h2>
       <p>정미년 열두 달의 월건(月建)과 토끼띠 지지 卯의 관계로 읽은 달별 흐름입니다. 달의 경계는 1일이 아니라 절기(입춘·경칩·청명…)라 날짜를 함께 적었습니다.</p>
       <ul class="ny-months">
-        <li><div class="ny-m-head">2월 <b>壬寅</b>월 <small>2/4~3/6</small> <span class="ny-tag good">방합</span></div><div class="ny-m-line">같은 방향의 기운이 모이는 달이라 내 색이 또렷해지고 표현이 힘을 얻습니다.</div></li>
-        <li><div class="ny-m-head">3월 <b>癸卯</b>월 <small>3/6~4/5</small> <span class="ny-tag neutral">동일</span></div><div class="ny-m-line">같은 기운이 몰리는 달입니다. 존재감이 커지고 책임도 커집니다. 컨디션 관리가 성과를 정합니다.</div></li>
-        <li><div class="ny-m-head">4월 <b>甲辰</b>월 <small>4/5~5/6</small> <span class="ny-tag warn">해</span></div><div class="ny-m-line">엇갈리는 달이라 내 뜻이 다르게 전해질 수 있어요. 짧고 분명하게 말하세요.</div></li>
-        <li><div class="ny-m-head">5월 <b>乙巳</b>월 <small>5/6~6/6</small> <span class="ny-tag neutral">무난</span></div><div class="ny-m-line">큰 합충 없이 흐르는 달이니 정한 것을 꾸준히 밀고 가세요.</div></li>
-        <li><div class="ny-m-head">6월 <b>丙午</b>월 <small>6/6~7/7</small> <span class="ny-tag neutral">파</span></div><div class="ny-m-line">깨지고 다시 짜는 달입니다. 낡은 것을 정리하는 데는 오히려 좋습니다.</div></li>
-        <li><div class="ny-m-head">7월 <b>丁未</b>월 <small>7/7~8/8</small> <span class="ny-tag good">삼합</span></div><div class="ny-m-line">사람이 모이는 달이라 기회도 늘고 지출도 늘어요. 판을 키울 때는 몫을 먼저 정하세요.</div></li>
-        <li><div class="ny-m-head">8월 <b>戊申</b>월 <small>8/8~9/8</small> <span class="ny-tag neutral">원진</span></div><div class="ny-m-line">원진의 달이라 이유 없이 불편한 관계가 생길 수 있어요. 거리를 두면 지나가요.</div></li>
-        <li><div class="ny-m-head">9월 <b>己酉</b>월 <small>9/8~10/8</small> <span class="ny-tag warn">충</span></div><div class="ny-m-line">움직임이 큰 달입니다. 미뤄 둔 정리·이사·전환에는 힘이 실리고, 지키려는 것은 흔들립니다.</div></li>
-        <li><div class="ny-m-head">10월 <b>庚戌</b>월 <small>10/8~11/8</small> <span class="ny-tag good">육합</span></div><div class="ny-m-line">인연의 달이라 관계가 부드러워지고 도움이 옵니다. 거절이 어려워지니 조건은 분명히 하세요.</div></li>
-        <li><div class="ny-m-head">11월 <b>辛亥</b>월 <small>11/8~12/7</small> <span class="ny-tag good">삼합</span></div><div class="ny-m-line">삼합의 달이라 사람이 모이고 판이 커집니다. 함께 하는 일에서 결과가 납니다.</div></li>
-        <li><div class="ny-m-head">12월 <b>壬子</b>월 <small>12/7~1/6</small> <span class="ny-tag warn">형</span></div><div class="ny-m-line">다듬어지는 달입니다. 약속과 문서를 꼼꼼히 하면 오히려 기준이 정리됩니다.</div></li>
-        <li><div class="ny-m-head">2028년 1월 <b>癸丑</b>월 <small>1/6~2/4</small> <span class="ny-tag neutral">무난</span></div><div class="ny-m-line">무난한 달이라 사건보다 습관이 결과를 정합니다. 루틴을 지키세요.</div></li>
+        <li><div class="ny-m-head">2월 <b>壬寅</b>월 <small>2/4~3/6</small> <span class="ny-tag good">힘이 붙는 달 · 방합</span></div><div class="ny-m-line">같은 방향의 기운이 모이는 달이라 내 색이 또렷해지고 표현이 힘을 얻습니다.</div></li>
+        <li><div class="ny-m-head">3월 <b>癸卯</b>월 <small>3/6~4/5</small> <span class="ny-tag neutral">겹치는 달 · 동일</span></div><div class="ny-m-line">같은 기운이 몰리는 달입니다. 존재감이 커지고 책임도 커집니다. 컨디션 관리가 성과를 정합니다.</div></li>
+        <li><div class="ny-m-head">4월 <b>甲辰</b>월 <small>4/5~5/6</small> <span class="ny-tag warn">오해 조심 · 해</span></div><div class="ny-m-line">엇갈리는 달이라 내 뜻이 다르게 전해질 수 있어요. 짧고 분명하게 말하세요.</div></li>
+        <li><div class="ny-m-head">5월 <b>乙巳</b>월 <small>5/6~6/6</small> <span class="ny-tag neutral">무난한 달</span></div><div class="ny-m-line">큰 합충 없이 흐르는 달이니 정한 것을 꾸준히 밀고 가세요.</div></li>
+        <li><div class="ny-m-head">6월 <b>丙午</b>월 <small>6/6~7/7</small> <span class="ny-tag warn">어긋남 조심 · 파</span></div><div class="ny-m-line">깨지고 다시 짜는 달입니다. 낡은 것을 정리하는 데는 오히려 좋습니다.</div></li>
+        <li><div class="ny-m-head">7월 <b>丁未</b>월 <small>7/7~8/8</small> <span class="ny-tag good">사람이 모이는 달 · 삼합</span></div><div class="ny-m-line">사람이 모이는 달이라 기회도 늘고 지출도 늘어요. 판을 키울 때는 몫을 먼저 정하세요.</div></li>
+        <li><div class="ny-m-head">8월 <b>戊申</b>월 <small>8/8~9/8</small> <span class="ny-tag warn">거리 두기 · 원진</span></div><div class="ny-m-line">원진의 달이라 이유 없이 불편한 관계가 생길 수 있어요. 거리를 두면 지나가요.</div></li>
+        <li><div class="ny-m-head">9월 <b>己酉</b>월 <small>9/8~10/8</small> <span class="ny-tag warn">흔들리는 달 · 충</span></div><div class="ny-m-line">움직임이 큰 달입니다. 미뤄 둔 정리·이사·전환에는 힘이 실리고, 지키려는 것은 흔들립니다.</div></li>
+        <li><div class="ny-m-head">10월 <b>庚戌</b>월 <small>10/8~11/8</small> <span class="ny-tag good">잘 맞는 달 · 육합</span></div><div class="ny-m-line">인연의 달이라 관계가 부드러워지고 도움이 옵니다. 거절이 어려워지니 조건은 분명히 하세요.</div></li>
+        <li><div class="ny-m-head">11월 <b>辛亥</b>월 <small>11/8~12/7</small> <span class="ny-tag good">사람이 모이는 달 · 삼합</span></div><div class="ny-m-line">삼합의 달이라 사람이 모이고 판이 커집니다. 함께 하는 일에서 결과가 납니다.</div></li>
+        <li><div class="ny-m-head">12월 <b>壬子</b>월 <small>12/7~1/6</small> <span class="ny-tag warn">마찰 조심 · 형</span></div><div class="ny-m-line">다듬어지는 달입니다. 약속과 문서를 꼼꼼히 하면 오히려 기준이 정리됩니다.</div></li>
+        <li><div class="ny-m-head">2028년 1월 <b>癸丑</b>월 <small>1/6~2/4</small> <span class="ny-tag neutral">무난한 달</span></div><div class="ny-m-line">무난한 달이라 사건보다 습관이 결과를 정합니다. 루틴을 지키세요.</div></li>
       </ul>
 
       <h2>좋은 달·조심할 달</h2>

@@ -174,7 +174,9 @@ function monthRows(myBranch, dayStem) {
     const line = variants[(mo.i + myBranch) % variants.length];
     const sip = dayStem == null ? null : M.sipseongOf(dayStem, mo.stem);
     const head = `${lab.yearNote}${lab.name} <b>${lab.ganji}</b>월 <small>${lab.range}</small>`;
-    const tag = `<span class="ny-tag ${REL[rel] ? REL[rel].badge : 'neutral'}">${REL_KO[rel]}</span>`;
+    /* 띠 페이지(dayStem 없음)는 색을 위쪽 막대·조심할 달 목록과 맞추고 쉬운 말을 앞에 */
+    const tag = dayStem == null ? `<span class="ny-tag ${relTone(rel)}">${MONTH_PLAIN[rel]}${rel === 'none' ? '' : ` · ${REL_KO[rel]}`}</span>`
+      : `<span class="ny-tag ${REL[rel] ? REL[rel].badge : 'neutral'}">${REL_KO[rel]}</span>`;
     const sipTxt = sip ? `<span class="ny-sip">월간 ${sip} · ${MONTH_SIP[sip]} 달</span>` : '';
     return `<li><div class="ny-m-head">${head} ${tag}</div>${sipTxt}<div class="ny-m-line">${line}</div></li>`;
   }).join('\n        ');
@@ -318,6 +320,57 @@ const firstSentence = (s) => s.split(/(?<=[.!?다요])\s/)[0].replace(/\.$/, '')
 const checkDesc = (url, desc) => { if (desc.length > 160) warnings.push(`설명문 ${desc.length}자 > 160: ${url}`); return desc; };
 const hero = (over, han, sub, badges, scoreHtml) => `<div class="ny-hero"><div class="ny-over">${over}</div><div class="ny-han">${han}</div>${scoreHtml || ''}<div class="ny-sub">${sub}</div>${badges ? `<div class="ny-badges">${badges}</div>` : ''}</div>`;
 const scoreHtml = (score) => `<div class="ny-score">${score}<span>점</span></div><div class="ny-bar"><i style="width: ${score}%"></i></div>`;
+/* 띠 12장·출생연도 66장 첫 화면(2026-12-26) — 휴대폰에서 점수·한 줄·좋은 달·분야별 한 줄이 먼저, 바로 아래 생일 입력칸. 문장은 모두 본문에 있는 것 */
+const STYLE_TOP = `
+  <style>
+    .guide-article.ny-top { padding-top: 20px; }
+    .ny-top .ga-title { margin: 8px 0 0; font-size: 25px; line-height: 1.35; word-break: keep-all; }
+    .ny-top .ga-title span { font-size: 17px; }
+    .ny-sum { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFDF9; }
+    .ny-s1 { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #221D17; color: #F6F1E8; }
+    .ny-s1 .ny-pt { flex: none; text-align: center; color: #E0B04A; font-size: 40px; font-weight: 700; line-height: 1; }
+    .ny-s1 .ny-pt small { font-size: 15px; } .ny-s1 .ny-pt i { display: block; margin-bottom: 5px; font-style: normal; font-size: 12px; font-weight: 500; color: #CFC5B4; }
+    .ny-s1 .ny-say { min-width: 0; font-size: 14.5px; line-height: 1.5; word-break: keep-all; } .ny-s1 .ny-say b { display: block; font-size: 16px; }
+    .ny-s1 .ny-badges { justify-content: flex-start; margin-top: 6px; }
+    .ny-s1 .ny-tag { border-color: #6A5E52; color: #F6F1E8; } .ny-s1 .ny-tag.good { border-color: var(--seal); } .ny-s1 .ny-tag.warn { background: #F6F1E8; color: #211C15; }
+    .ny-s2 { display: block; padding: 12px 14px 12px; color: var(--ink); text-decoration: none; }
+    .ny-s2:hover { color: var(--ink); }
+    .ny-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ny-strip i { display: flex; flex-direction: column; justify-content: flex-end; height: 50px; font-style: normal; font-size: 12px; line-height: 16px; text-align: center; color: var(--muted); }
+    .ny-strip i::before { content: ''; height: 18px; margin-bottom: 3px; border-radius: 4px; background: #DDD2BF; }
+    .ny-strip .good::before { height: 30px; background: var(--seal); } .ny-strip .warn::before { height: 9px; background: #211C15; }
+    .ny-strip .good { color: var(--seal); font-weight: 700; } .ny-strip .warn { color: var(--ink); font-weight: 700; }
+    .ny-gb { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.5; font-weight: 700; word-break: keep-all; }
+    .ny-gb em { display: inline-block; min-width: 76px; font-style: normal; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .ny-gb em::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; background: #211C15; } .ny-gb.good em::before { background: var(--seal); }
+    .ny-top .ga-body h2.ny-h { margin: 16px 0 0; font-size: 16px; }
+    .ny-top .ga-body .ny-topics { list-style: none; margin: 6px 0 0; padding: 0; }
+    .ny-top .ga-body .ny-topics li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+    .ny-topics a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 0; color: var(--ink); font-size: 14.5px; line-height: 1.45; text-decoration: none; word-break: keep-all; }
+    .ny-topics b { flex: none; width: 38px; color: var(--seal); }
+    .ny-top .ga-body .ny-born { margin: 14px 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .ny-bl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
+    .ny-bl a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--line); border-radius: 9px; background: #FFFDF9; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.35; text-decoration: none; white-space: nowrap; letter-spacing: -.3px; }
+    .ny-bl small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .ny-top .ga-body .quick-saju { margin-top: 18px; }
+    .ny-top .ga-body .ny-glance { margin: 12px 0 14px; gap: 0; } .ny-top .ga-body .ny-glance li { margin: 0; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; line-height: 1.5; }
+    .ny-top .ga-body h2[id] { scroll-margin-top: 16px; }
+    .ny-top .ny-meta { margin: 12px 0; }
+  </style>`;
+const topLine = (s) => { const m = /^.+?[.!?](?=\s|$)/.exec(s); return m ? m[0] : s; };
+/* 점수 줄 + 열두 달 막대(본문 '좋은 달·조심할 달'과 같은 기준). 막대는 그림이라 읽어 주기에서 빼고 달 이름은 글로 */
+function topSummary(b, { label, bold, line, badges }) {
+  const ms = monthPickShort(b);
+  const bars = MONTHS.map((mo) => `<i class="${relTone(primaryRel(mo.branch, b))}">${mo.start.m}</i>`).join('');
+  return `<div class="ny-sum">
+      <div class="ny-s1"><div class="ny-pt"><i>${label}</i>${SCORES[b]}<small>점</small></div><div class="ny-say"><b>${bold}</b>${line}<div class="ny-badges">${badges}</div></div></div>
+      <a class="ny-s2" href="#months"><span class="ny-strip" aria-hidden="true">${bars}</span>
+        <span class="ny-gb good"><em>좋은 달</em> ${ms.good}</span> <span class="ny-gb"><em>조심할 달</em> ${ms.bad}</span></a>
+    </div>`;
+}
+const topTopics = (t) => `<ul class="ny-topics">
+        ${[['money', '돈'], ['work', '일'], ['love', '연애'], ['health', '건강']].map(([k, n]) => `<li><a href="#${k}"><b>${n}</b><span>${esc(topLine(t[k]))}</span></a></li>`).join('\n        ')}
+      </ul>`;
 const relBadge = (key) => `<span class="ny-tag ${REL[key].badge}">${REL[key].label}</span>`;
 const yearsOf = (b) => { const ys = []; for (let y = BIRTH_FROM; y <= BIRTH_TO; y++) if (((y - 4) % 12 + 12) % 12 === b) ys.push(y); return ys; };
 const ganjiOfYear = (y) => ({ s: ((y - 4) % 10 + 10) % 10, b: ((y - 4) % 12 + 12) % 12 });
@@ -458,41 +511,40 @@ DDI.forEach((d, b) => {
   }).join('\n        ');
   const others = DDI.map((x, i) => `<a href="${rel}2027/ddi/${x.slug}/"${i === b ? ' class="cur"' : ''}><b>${x.han}</b><small>${x.animal}띠 <i>${SCORES[i]}</i><br>${REL[x.rel].label}</small></a>`).join('\n        ');
   const body = `
-  <article class="guide-article">
+  <article class="guide-article ny-top">
     <div class="ga-overline"><a href="${rel}2027/" style="color: inherit; text-decoration: none;">2027 정미년 운세</a> · 띠별</div>
-    ${hero('2 0 2 7 · 丁未年', `${d.han} · ${d.animal}띠`, `${grade.label} · ${esc(one)}`, relBadge(d.rel) + (d.samjae ? `<span class="ny-tag warn">${d.samjae}</span>` : ''), scoreHtml(score))}
-    <h1 class="ga-title">2027년 ${d.animal}띠 운세 —<br>${esc(tail)}</h1>
-    <div class="ny-meta"><span>띠 지지 <b>${d.han} ${M.BRANCHES[b].kor}${d.el}</b></span><span>세운 <b>丁未 정미</b></span><span>관계 <b>${R.label}</b></span><span>점수 <b>${score}점 · ${grade.label}</b></span><span>삼재 <b>${d.samjae || '해당 없음'}</b></span></div>
-    <p class="ga-meta">사주첩 · 2027 신년운세 · ${d.animal}띠 · ${recent.map((y) => y + '년생').join('·')} 등</p>
-    <p class="ga-lead">${esc(d.opener)}</p>
+    <h1 class="ga-title"><span>2027년 ${d.animal}띠 운세 —</span><br>${esc(tail)}</h1>
+    ${topSummary(b, { label: `${d.han} ${d.animal}띠`, bold: grade.label, line: esc(one.startsWith(tail + ' — ') ? one.slice(tail.length + 3) : one), badges: relBadge(d.rel) + (d.samjae ? `<span class="ny-tag warn">${d.samjae}</span>` : '') })}
 
     <div class="ga-body">
-      <h2>한눈에 보는 2027</h2>
+      <h2 class="ny-h">한눈에 보는 2027</h2>
+      ${topTopics(T)}
+      <p class="ny-born">태어난 해를 누르면 내 나이 운세가 나와요</p>
+      <nav class="ny-bl" aria-label="${d.animal}띠 출생연도">${years.slice().reverse().map((y) => `<a href="${rel}2027/ddi/${d.slug}/${y}/">${yy2(y)}년생<small>${Y - y + 1}세</small></a>`).join('')}</nav>
+      <h2>총운 — ${R.label}의 해, ${score}점</h2>
+      <p>${esc(d.opener)}</p>
       <ul class="ny-glance">
-        <li><b>점수</b><span>${score}점 · ${grade.label}</span></li>
+        <li><b>띠 글자</b><span>${d.han} ${M.BRANCHES[b].kor}${d.el}</span></li>
         <li><b>정미년과 관계</b><span>${R.label}</span></li>
         <li><b>삼재</b><span>${d.samjae || '해당 없음'}</span></li>
-        <li><b>좋은 달</b><span>${ms.good}</span></li>
-        <li><b>조심할 달</b><span>${ms.bad}</span></li>
         <li><b>힘이 되는 띠</b><span>${friends.length ? friends.join(' · ') : '정해진 짝 없음'}</span></li>
         <li><b>기댈 기운</b><span>${lean.name} · ${lean.color}</span></li>
       </ul>
-      <h2>총운 — ${R.label}의 해, ${score}점</h2>
       <p>${esc(T.overall)}</p>
       <p>${esc(DDI_EL_LINE[d.el])} ${d.animal}띠는 ${esc(TR.key)}입니다. ${esc(TR.short)} 조심할 점도 있습니다. ${esc(TR.weak)}</p>
       ${samjae ? `<p class="callout"><b>${d.samjae}</b>: ${esc(samjae)} <a href="${rel}samjae/">내 삼재 기간 계산하기</a></p>` : ''}
-      <h2>재물운</h2>
+      <h2 id="money">재물운</h2>
       <p>${esc(T.money)}</p>
-      <h2>직장·사업운</h2>
+      <h2 id="work">직장·사업운</h2>
       <p>${esc(T.work)}</p>
       <p>일에서 ${d.animal}띠는 ${esc(TR.work)}</p>
-      <h2>연애·가정운</h2>
+      <h2 id="love">연애·가정운</h2>
       <p>${esc(T.love)}</p>
       <p>${d.animal}띠는 ${esc(TR.love)}</p>
-      <h2>건강운</h2>
+      <h2 id="health">건강운</h2>
       <p>${esc(T.health)}</p>
 
-      <h2>월별 흐름 — 열두 달의 결</h2>
+      <h2 id="months">월별 흐름 — 열두 달의 결</h2>
       <p>정미년 열두 달의 월건(月建)과 ${d.animal}띠 지지 ${d.han}의 관계로 읽은 달별 흐름입니다. 달의 경계는 1일이 아니라 절기(입춘·경칩·청명…)라 날짜를 함께 적었습니다.</p>
       <ul class="ny-months">
         ${monthRows(b, null)}
@@ -538,7 +590,7 @@ DDI.forEach((d, b) => {
     </div>
   </article>`;
   write(url.slice(1), shell({
-    rel, title, desc, canonical: SITE + url, nav: NAV(rel), extraHead: STYLE + `\n  <script defer src="/js/push.js"></script>\n  <link rel="alternate" hreflang="ko" href="${SITE}${url}">\n  <link rel="alternate" hreflang="en" href="${SITE}/en/2027/${d.slug}/">\n  <link rel="alternate" hreflang="ja" href="${SITE}/ja/2027/${d.slug}/">`, og: `2027-${d.slug}`, ogTitle: `2027년 ${d.animal}띠 운세 ${score}점 — ${tail}`,
+    rel, title, desc, canonical: SITE + url, nav: NAV(rel), extraHead: STYLE + STYLE_TOP + `\n  <script defer src="/js/push.js"></script>\n  <link rel="alternate" hreflang="ko" href="${SITE}${url}">\n  <link rel="alternate" hreflang="en" href="${SITE}/en/2027/${d.slug}/">\n  <link rel="alternate" hreflang="ja" href="${SITE}/ja/2027/${d.slug}/">`, og: `2027-${d.slug}`, ogTitle: `2027년 ${d.animal}띠 운세 ${score}점 — ${tail}`,
     jsonld: [breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '2027 정미년 운세', url: SITE + '/2027/' }, { name: `${d.animal}띠`, url: SITE + url }]), article({ title, desc, url }),
       faq(faqList)],
     body
@@ -562,33 +614,34 @@ DDI.forEach((d, b) => {
     const desc2 = checkDesc(url2, `${yy}년생(${y}년생) ${d.animal}띠의 2027년 운세. 세는나이 ${age}세(만 ${age - 2}~${age - 1}세), ${S.plain}. 좋은 달 ${ms.good}, 조심할 달 ${ms.bad}. 재물·직장·연애·건강과 열두 달 흐름을 쉬운 말로 풀었어요.`);
     const sibYears = years.map((yy) => `<a href="${rel2}2027/ddi/${d.slug}/${yy}/"${yy === y ? ' class="cur"' : ''}><b>${yy}</b><small>${Y - yy + 1}세</small></a>`).join('\n        ');
     const body2 = `
-  <article class="guide-article">
+  <article class="guide-article ny-top">
     <div class="ga-overline"><a href="${rel2}2027/" style="color: inherit; text-decoration: none;">2027 정미년 운세</a> · <a href="${rel2}2027/ddi/${d.slug}/" style="color: inherit; text-decoration: none;">${d.animal}띠</a> · ${y}년생</div>
-    ${hero('2 0 2 7 · 丁未年', `${st.han}${br.han}`, `${y}년생 ${COLOR[g.s]} ${d.animal}띠 — ${ganjiKor}년생 · ${d.animal}띠 ${score}점`, `<span class="ny-tag">세는나이 ${age}세</span>` + relBadge(d.rel) + (d.samjae ? `<span class="ny-tag warn">${d.samjae}</span>` : ''))}
-    <h1 class="ga-title">${yy}년생 ${d.animal}띠 2027년 운세 —<br>${S.plain}</h1>
-    <div class="ny-meta"><span>연주 <b>${ganjiKor}(${st.han}${br.han})</b></span><span>연간 <b>${st.kor}${st.el}</b></span><span>2027년 <b>세는나이 ${age}세 · 만 ${age - 2}~${age - 1}세</b></span><span>띠 관계 <b>${R.label} · ${score}점</b></span><span class="ny-good">좋은 달 <b>${ms.good}</b></span><span>조심할 달 <b>${ms.bad}</b></span></div>
-    <p class="ga-meta">사주첩 · 2027 신년운세 · ${d.animal}띠 ${y}년생</p>
-    <p class="ga-lead">${y}년에 태어난 ${d.animal}띠는 연주가 ${ganjiKor}(${st.han}${br.han}), 오행 색으로는 ${COLOR[g.s]} ${d.animal}입니다. ${josa(`태어난 해의 천간 ${st.kor}${st.el}(${st.han})이`)} 2027년의 정화(丁火)를 어떻게 맞느냐에 따라 같은 띠라도 이 해가 달라집니다.</p>
+    <h1 class="ga-title"><span>${yy}년생 ${d.animal}띠 2027년 운세 —</span><br>${S.plain}</h1>
+    ${topSummary(b, { label: `${d.animal}띠`, bold: `세는나이 ${age}세 · 만 ${age - 2}~${age - 1}세`, line: esc(STEM_LINE[key]), badges: relBadge(d.rel) + (d.samjae ? `<span class="ny-tag warn">${d.samjae}</span>` : '') })}
 
     <div class="ga-body">
+      <h2 class="ny-h">한눈에 보는 2027</h2>
+      ${topTopics({ money: S.money, work: S.work, love: TY.love, health: TY.health })}
       <h2>${S.name} — ${josa(`${st.kor}${st.el}(${st.han})과`)} 정화(丁火)</h2>
+      <p>${y}년에 태어난 ${d.animal}띠는 연주가 ${ganjiKor}(${st.han}${br.han}), 오행 색으로는 ${COLOR[g.s]} ${d.animal}입니다. ${josa(`태어난 해의 천간 ${st.kor}${st.el}(${st.han})이`)} 2027년의 정화(丁火)를 어떻게 맞느냐에 따라 같은 띠라도 이 해가 달라집니다.</p>
+      <div class="ny-meta"><span>연주 <b>${ganjiKor}(${st.han}${br.han})</b></span><span>연간 <b>${st.kor}${st.el}</b></span><span>띠 관계 <b>${R.label}</b></span></div>
       <p>${esc(S.overall)}</p>
       <h2>${d.animal}띠로 보는 정미년 — ${R.label}, ${score}점</h2>
       <p>${esc(d.opener)}</p>
       <p>${esc(TY.overall)} <a href="${rel2}2027/ddi/${d.slug}/">${d.animal}띠 2027년 운세 전체와 월별 흐름 보기</a></p>
       ${samjae ? `<p class="callout"><b>${d.samjae}</b>: ${esc(firstSentence(samjae))} 자세한 내용은 <a href="${rel2}samjae/">삼재 계산</a>에서.</p>` : ''}
-      <h2>재물운</h2>
+      <h2 id="money">재물운</h2>
       <p>${esc(S.money)}</p>
       <p>${esc(TY.money)}</p>
-      <h2>직장·사업운</h2>
+      <h2 id="work">직장·사업운</h2>
       <p>${esc(S.work)}</p>
       <p>${esc(TY.work)}</p>
-      <h2>연애·가정운</h2>
+      <h2 id="love">연애·가정운</h2>
       <p>${esc(TY.love)}</p>
-      <h2>건강운</h2>
+      <h2 id="health">건강운</h2>
       <p>${esc(TY.health)}</p>
 
-      <h2>월별 운세 — ${yy}년생 ${d.animal}띠의 열두 달</h2>
+      <h2 id="months">월별 운세 — ${yy}년생 ${d.animal}띠의 열두 달</h2>
       <p>${josa(`띠 글자 ${br.kor}(${br.han})와 그달의 글자가 잘 맞으면 순한 달, 부딪히면 조심할 달로 봤습니다. 태어난 해의 천간 ${st.kor}(${st.han})과 그달 천간이 합을 이루거나 부딪히는 달은 따로 표시했습니다.`)} 달의 경계는 1일이 아니라 절기라서 날짜를 함께 적었습니다.</p>
       <ul class="ny-months">
         ${yearMonthRows(b, g.s, 1 + yi)}
@@ -614,7 +667,7 @@ DDI.forEach((d, b) => {
     </div>
   </article>`;
     write(url2.slice(1), shell({
-      rel: rel2, title: title2, desc: desc2, canonical: SITE + url2, nav: NAV(rel2), extraHead: STYLE + '\n  <script defer src="/js/push.js"></script>', og: `2027-${d.slug}`, ogTitle: `${yy}년생 ${d.animal}띠 2027년 운세 — ${S.plain}`,
+      rel: rel2, title: title2, desc: desc2, canonical: SITE + url2, nav: NAV(rel2), extraHead: STYLE + STYLE_TOP + '\n  <script defer src="/js/push.js"></script>', og: `2027-${d.slug}`, ogTitle: `${yy}년생 ${d.animal}띠 2027년 운세 — ${S.plain}`,
       jsonld: [breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '2027 정미년 운세', url: SITE + '/2027/' }, { name: `${d.animal}띠`, url: SITE + url }, { name: `${y}년생`, url: SITE + url2 }]), article({ title: title2, desc: desc2, url: url2 }),
         faq([
           [`${y}년생은 2027년에 몇 살인가요?`, `세는나이 ${age}세, 만나이는 생일 전 ${age - 2}세·생일 후 ${age - 1}세입니다. ${y}년생은 ${ganjiKor}년(${st.han}${br.han}) ${COLOR[g.s]} ${d.animal}띠입니다.`],

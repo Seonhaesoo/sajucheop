@@ -85,6 +85,41 @@
     .ny-group { margin-top: 22px; } .ny-group h2 a { text-decoration: none; }
     @media (max-width: 480px) { .ny-grid.four { grid-template-columns: repeat(3, 1fr); } .ny-hero .ny-han { font-size: 36px; } .ny-two { grid-template-columns: 1fr; } }
   </style>
+  <style>
+    .guide-article.ny-top { padding-top: 20px; }
+    .ny-top .ga-title { margin: 8px 0 0; font-size: 25px; line-height: 1.35; word-break: keep-all; }
+    .ny-top .ga-title span { font-size: 17px; }
+    .ny-sum { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; background: #FFFDF9; }
+    .ny-s1 { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: #221D17; color: #F6F1E8; }
+    .ny-s1 .ny-pt { flex: none; text-align: center; color: #E0B04A; font-size: 40px; font-weight: 700; line-height: 1; }
+    .ny-s1 .ny-pt small { font-size: 15px; } .ny-s1 .ny-pt i { display: block; margin-bottom: 5px; font-style: normal; font-size: 12px; font-weight: 500; color: #CFC5B4; }
+    .ny-s1 .ny-say { min-width: 0; font-size: 14.5px; line-height: 1.5; word-break: keep-all; } .ny-s1 .ny-say b { display: block; font-size: 16px; }
+    .ny-s1 .ny-badges { justify-content: flex-start; margin-top: 6px; }
+    .ny-s1 .ny-tag { border-color: #6A5E52; color: #F6F1E8; } .ny-s1 .ny-tag.good { border-color: var(--seal); } .ny-s1 .ny-tag.warn { background: #F6F1E8; color: #211C15; }
+    .ny-s2 { display: block; padding: 12px 14px 12px; color: var(--ink); text-decoration: none; }
+    .ny-s2:hover { color: var(--ink); }
+    .ny-strip { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; align-items: end; }
+    .ny-strip i { display: flex; flex-direction: column; justify-content: flex-end; height: 50px; font-style: normal; font-size: 12px; line-height: 16px; text-align: center; color: var(--muted); }
+    .ny-strip i::before { content: ''; height: 18px; margin-bottom: 3px; border-radius: 4px; background: #DDD2BF; }
+    .ny-strip .good::before { height: 30px; background: var(--seal); } .ny-strip .warn::before { height: 9px; background: #211C15; }
+    .ny-strip .good { color: var(--seal); font-weight: 700; } .ny-strip .warn { color: var(--ink); font-weight: 700; }
+    .ny-gb { display: block; margin-top: 7px; font-size: 14.5px; line-height: 1.5; font-weight: 700; word-break: keep-all; }
+    .ny-gb em { display: inline-block; min-width: 76px; font-style: normal; font-size: 13px; font-weight: 500; color: var(--muted); }
+    .ny-gb em::before { content: ''; display: inline-block; width: 9px; height: 9px; margin-right: 5px; border-radius: 3px; background: #211C15; } .ny-gb.good em::before { background: var(--seal); }
+    .ny-top .ga-body h2.ny-h { margin: 16px 0 0; font-size: 16px; }
+    .ny-top .ga-body .ny-topics { list-style: none; margin: 6px 0 0; padding: 0; }
+    .ny-top .ga-body .ny-topics li { margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+    .ny-topics a { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 7px 0; color: var(--ink); font-size: 14.5px; line-height: 1.45; text-decoration: none; word-break: keep-all; }
+    .ny-topics b { flex: none; width: 38px; color: var(--seal); }
+    .ny-top .ga-body .ny-born { margin: 14px 0 6px; font-size: 14px; font-weight: 700; color: var(--ink); }
+    .ny-bl { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 5px; }
+    .ny-bl a { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 48px; border: 1px solid var(--line); border-radius: 9px; background: #FFFDF9; color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.35; text-decoration: none; white-space: nowrap; letter-spacing: -.3px; }
+    .ny-bl small { font-size: 12px; font-weight: 400; color: var(--muted); }
+    .ny-top .ga-body .quick-saju { margin-top: 18px; }
+    .ny-top .ga-body .ny-glance { margin: 12px 0 14px; gap: 0; } .ny-top .ga-body .ny-glance li { margin: 0; padding: 6px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; line-height: 1.5; }
+    .ny-top .ga-body h2[id] { scroll-margin-top: 16px; }
+    .ny-top .ny-meta { margin: 12px 0; }
+  </style>
   <script defer src="/js/push.js"></script>
   <link rel="alternate" hreflang="ko" href="https://sajucheop.com/2027/ddi/monkey/">
   <link rel="alternate" hreflang="en" href="https://sajucheop.com/en/2027/monkey/">
@@ -115,25 +150,25 @@
   </header>
 
 
-  <article class="guide-article">
+  <article class="guide-article ny-top">
     <div class="ga-overline"><a href="../../../2027/" style="color: inherit; text-decoration: none;">2027 정미년 운세</a> · 띠별</div>
-    <div class="ny-hero"><div class="ny-over">2 0 2 7 · 丁未年</div><div class="ny-han">申 · 원숭이띠</div><div class="ny-score">76<span>점</span></div><div class="ny-bar"><i style="width: 76%"></i></div><div class="ny-sub">무난한 해 · 실속의 해 — 저축·기술·자격처럼 남는 것을</div><div class="ny-badges"><span class="ny-tag neutral">무난</span></div></div>
-    <h1 class="ga-title">2027년 원숭이띠 운세 —<br>실속을 챙기는 해</h1>
-    <div class="ny-meta"><span>띠 지지 <b>申 신금</b></span><span>세운 <b>丁未 정미</b></span><span>관계 <b>무난</b></span><span>점수 <b>76점 · 무난한 해</b></span><span>삼재 <b>해당 없음</b></span></div>
-    <p class="ga-meta">사주첩 · 2027 신년운세 · 원숭이띠 · 1956년생·1968년생·1980년생·1992년생 등</p>
-    <p class="ga-lead">원숭이띠의 신금(申金)은 미토(未土)가 낳아 주는 자리입니다. 흙이 쇠를 생하니 큰 사건 없이도 실속이 쌓이는 해입니다. 화려한 확장보다 저축·기술·자격처럼 남는 것을 택하면 연말에 손에 든 것이 분명해집니다. 정화(丁火)가 쇠를 달구는 면이 있어 상반기에는 압박, 하반기에는 단련의 결과가 나옵니다.</p>
+    <h1 class="ga-title"><span>2027년 원숭이띠 운세 —</span><br>실속을 챙기는 해</h1>
+    <div class="ny-sum">
+      <div class="ny-s1"><div class="ny-pt"><i>申 원숭이띠</i>76<small>점</small></div><div class="ny-say"><b>무난한 해</b>실속의 해 — 저축·기술·자격처럼 남는 것을<div class="ny-badges"><span class="ny-tag neutral">무난</span></div></div></div>
+      <a class="ny-s2" href="#months"><span class="ny-strip" aria-hidden="true"><i class="warn">2</i><i class="warn">3</i><i class="good">4</i><i class="good">5</i><i class="neutral">6</i><i class="neutral">7</i><i class="neutral">8</i><i class="good">9</i><i class="good">10</i><i class="warn">11</i><i class="good">12</i><i class="neutral">1</i></span>
+        <span class="ny-gb good"><em>좋은 달</em> 4·5·9·10·12월</span> <span class="ny-gb"><em>조심할 달</em> 2·3·11월</span></a>
+    </div>
 
     <div class="ga-body">
-      <h2>한눈에 보는 2027</h2>
-      <ul class="ny-glance">
-        <li><b>점수</b><span>76점 · 무난한 해</span></li>
-        <li><b>정미년과 관계</b><span>무난</span></li>
-        <li><b>삼재</b><span>해당 없음</span></li>
-        <li><b>좋은 달</b><span>4·5·9·10·12월</span></li>
-        <li><b>조심할 달</b><span>2·3·11월</span></li>
-        <li><b>힘이 되는 띠</b><span>뱀띠 · 쥐띠 · 용띠</span></li>
-        <li><b>기댈 기운</b><span>흙 · 노랑·베이지·갈색</span></li>
+      <h2 class="ny-h">한눈에 보는 2027</h2>
+      <ul class="ny-topics">
+        <li><a href="#money"><b>돈</b><span>투자와 계약은 급할 이유가 없는 해입니다.</span></a></li>
+        <li><a href="#work"><b>일</b><span>이직과 학업에서는 급할 이유가 없는 해입니다.</span></a></li>
+        <li><a href="#love"><b>연애</b><span>가정에서는 잔잔한 해가 관계에 공을 들이기 가장 좋은 해입니다.</span></a></li>
+        <li><a href="#health"><b>건강</b><span>계절로 보면 특별히 위험한 달은 적지만, 내 띠와 충이 드는 달과 환절기만 살피면 됩니다.</span></a></li>
       </ul>
+      <p class="ny-born">태어난 해를 누르면 내 나이 운세가 나와요</p>
+      <nav class="ny-bl" aria-label="원숭이띠 출생연도"><a href="../../../2027/ddi/monkey/2004/">04년생<small>24세</small></a><a href="../../../2027/ddi/monkey/1992/">92년생<small>36세</small></a><a href="../../../2027/ddi/monkey/1980/">80년생<small>48세</small></a><a href="../../../2027/ddi/monkey/1968/">68년생<small>60세</small></a><a href="../../../2027/ddi/monkey/1956/">56년생<small>72세</small></a></nav>
       <section class="quick-saju" aria-label="바로 사주 보기">
     <p class="qs-over">바로 보기</p>
     <h2 class="qs-title">띠 말고, 내 생일로 보는 2027년</h2>
@@ -148,37 +183,45 @@
   </section>
   <script src="/js/quick-saju.js" defer></script>
 <h2>총운 — 무난의 해, 76점</h2>
+      <p>원숭이띠의 신금(申金)은 미토(未土)가 낳아 주는 자리입니다. 흙이 쇠를 생하니 큰 사건 없이도 실속이 쌓이는 해입니다. 화려한 확장보다 저축·기술·자격처럼 남는 것을 택하면 연말에 손에 든 것이 분명해집니다. 정화(丁火)가 쇠를 달구는 면이 있어 상반기에는 압박, 하반기에는 단련의 결과가 나옵니다.</p>
+      <ul class="ny-glance">
+        <li><b>띠 글자</b><span>申 신금</span></li>
+        <li><b>정미년과 관계</b><span>무난</span></li>
+        <li><b>삼재</b><span>해당 없음</span></li>
+        <li><b>힘이 되는 띠</b><span>뱀띠 · 쥐띠 · 용띠</span></li>
+        <li><b>기댈 기운</b><span>흙 · 노랑·베이지·갈색</span></li>
+      </ul>
       <p>무난한 해를 잘 쓰는 원칙은 &quot;하나를 정해 끝까지&quot;입니다. 밀어주는 힘도 흔드는 힘도 크지 않으니, 결과는 내가 정한 방향을 얼마나 꾸준히 갔는지로 정해집니다. 정미년의 정화(丁火)는 오래 타는 불이라 서두르지 않는 사람에게 유리하고, 미토(未土)의 늦여름 흙은 여물게 하는 땅이라 벌여 둔 것을 익히기에 좋습니다. 올해의 목표를 한 문장으로 적어 두고 달마다 확인하세요.</p>
       <p>쇠의 띠라 정화(丁火)가 나를 달구는 자리이니, 책임과 평가가 무거운 대신 버틴 만큼 급이 오릅니다. 휴식을 일정에 먼저 넣으세요. 원숭이띠는 재치 있는 해결사입니다. 머리 회전이 빠르고 손재주가 좋은 사람. 어떤 상황에서도 길을 찾아냅니다. 조심할 점도 있습니다. 가볍다는 오해를 받고, 한 우물을 파는 데 약합니다.</p>
       
-      <h2>재물운</h2>
+      <h2 id="money">재물운</h2>
       <p>투자와 계약은 급할 이유가 없는 해입니다. 밀어주는 기운이 없으니 큰돈을 걸기보다 공부한 것에만, 잃어도 되는 만큼만 두세요. 대신 장기 적금·연금·자격처럼 시간이 쌓아 주는 것에는 정미년의 지속 기운이 잘 맞습니다. 계약은 조건이 확실할 때만 하고, 서두르라는 말에는 하루 재우고 답하세요.</p>
-      <h2>직장·사업운</h2>
+      <h2 id="work">직장·사업운</h2>
       <p>이직과 학업에서는 급할 이유가 없는 해입니다. 이직은 조건이 확실할 때만 움직이고, 아니면 지금 자리에서 실력을 깊게 파세요. 그 깊이가 다음 해의 발탁으로 이어집니다. 학업은 자격·학위·어학처럼 시간이 걸리는 장기 목표가 잘 되고, 시험은 준비한 만큼 나옵니다. 평범한 해를 실력으로 채운 사람이 다음 해에 눈에 띕니다.</p>
       <p>일에서 원숭이띠는 아이디어와 임기응변이 무기이고, 여러 일을 동시에 굴리는 데 능합니다.</p>
       
 <div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box"><aside class="cp-box cp-dyn"><p class="cp-h">쿠팡 추천 상품</p><div class="cp-dyn-slot"><script>__cpSlot("sajucheop")</script></div><p class="cp-note">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></aside></div>
-<h2>연애·가정운</h2>
+<h2 id="love">연애·가정운</h2>
       <p>가정에서는 잔잔한 해가 관계에 공을 들이기 가장 좋은 해입니다. 부모·형제·자녀와의 관계에 큰 사건이 없으니 그동안 못 했던 대화와 여행을 이 해에 두세요. 집을 손보거나 살림을 정리하는 일도 잘 됩니다. 자녀가 있다면 아이의 리듬을 지켜 주는 것이 가장 좋은 교육인 해이고, 부모의 건강은 정기적으로 살피세요.</p>
       <p>원숭이띠는 유머로 다가가고 지루함을 못 견딥니다. 진지한 순간엔 딴청을 피우기도 합니다.</p>
-      <h2>건강운</h2>
+      <h2 id="health">건강운</h2>
       <p>계절로 보면 특별히 위험한 달은 적지만, 내 띠와 충이 드는 달과 환절기만 살피면 됩니다. 여름의 불 기운에 더위와 열을 조심하고, 가을 환절기에 호흡기를, 겨울에는 관절과 혈압을 챙기세요. 검진은 상반기에 받아 두고, 잔잔한 해에 미뤄 온 치료를 마쳐 두면 다음 해가 가볍습니다.</p>
 
-      <h2>월별 흐름 — 열두 달의 결</h2>
+      <h2 id="months">월별 흐름 — 열두 달의 결</h2>
       <p>정미년 열두 달의 월건(月建)과 원숭이띠 지지 申의 관계로 읽은 달별 흐름입니다. 달의 경계는 1일이 아니라 절기(입춘·경칩·청명…)라 날짜를 함께 적었습니다.</p>
       <ul class="ny-months">
-        <li><div class="ny-m-head">2월 <b>壬寅</b>월 <small>2/4~3/6</small> <span class="ny-tag warn">충</span></div><div class="ny-m-line">부딪히는 달이라 일정이 바뀌고 계획이 어긋나기 쉬워요. 여유 시간을 두고 운전·이동에 주의하세요.</div></li>
-        <li><div class="ny-m-head">3월 <b>癸卯</b>월 <small>3/6~4/5</small> <span class="ny-tag neutral">원진</span></div><div class="ny-m-line">원진의 달이라 이유 없이 불편한 관계가 생길 수 있어요. 거리를 두면 지나가요.</div></li>
-        <li><div class="ny-m-head">4월 <b>甲辰</b>월 <small>4/5~5/6</small> <span class="ny-tag good">삼합</span></div><div class="ny-m-line">모임과 협력의 기운이 큰 달입니다. 오래 준비한 일의 결실을 이 달에 거두세요.</div></li>
-        <li><div class="ny-m-head">5월 <b>乙巳</b>월 <small>5/6~6/6</small> <span class="ny-tag good">육합</span></div><div class="ny-m-line">인연의 달이라 관계가 부드러워지고 도움이 옵니다. 거절이 어려워지니 조건은 분명히 하세요.</div></li>
-        <li><div class="ny-m-head">6월 <b>丙午</b>월 <small>6/6~7/7</small> <span class="ny-tag neutral">무난</span></div><div class="ny-m-line">큰 합충 없이 흐르는 달이니 정한 것을 꾸준히 밀고 가세요.</div></li>
-        <li><div class="ny-m-head">7월 <b>丁未</b>월 <small>7/7~8/8</small> <span class="ny-tag neutral">무난</span></div><div class="ny-m-line">잔잔한 달입니다. 쌓는 일, 배우는 일, 정리하는 일에 맞습니다.</div></li>
-        <li><div class="ny-m-head">8월 <b>戊申</b>월 <small>8/8~9/8</small> <span class="ny-tag neutral">동일</span></div><div class="ny-m-line">내 띠의 달이라 이름이 오르는 대신 시선이 몰립니다. 무리한 약속은 피하고 맡은 것 하나를 끝내세요.</div></li>
-        <li><div class="ny-m-head">9월 <b>己酉</b>월 <small>9/8~10/8</small> <span class="ny-tag good">방합</span></div><div class="ny-m-line">같은 방향의 기운이 모이는 달이라 내 색이 또렷해지고 표현이 힘을 얻습니다.</div></li>
-        <li><div class="ny-m-head">10월 <b>庚戌</b>월 <small>10/8~11/8</small> <span class="ny-tag good">방합</span></div><div class="ny-m-line">기운이 한쪽으로 몰리는 달입니다. 앞에 서는 일에 유리하고 독단은 조심하세요.</div></li>
-        <li><div class="ny-m-head">11월 <b>辛亥</b>월 <small>11/8~12/7</small> <span class="ny-tag warn">해</span></div><div class="ny-m-line">엇갈리는 달이라 내 뜻이 다르게 전해질 수 있어요. 짧고 분명하게 말하세요.</div></li>
-        <li><div class="ny-m-head">12월 <b>壬子</b>월 <small>12/7~1/6</small> <span class="ny-tag good">삼합</span></div><div class="ny-m-line">삼합의 달이라 사람이 모이고 판이 커집니다. 함께 하는 일에서 결과가 납니다.</div></li>
-        <li><div class="ny-m-head">2028년 1월 <b>癸丑</b>월 <small>1/6~2/4</small> <span class="ny-tag neutral">무난</span></div><div class="ny-m-line">잔잔한 달입니다. 쌓는 일, 배우는 일, 정리하는 일에 맞습니다.</div></li>
+        <li><div class="ny-m-head">2월 <b>壬寅</b>월 <small>2/4~3/6</small> <span class="ny-tag warn">흔들리는 달 · 충</span></div><div class="ny-m-line">부딪히는 달이라 일정이 바뀌고 계획이 어긋나기 쉬워요. 여유 시간을 두고 운전·이동에 주의하세요.</div></li>
+        <li><div class="ny-m-head">3월 <b>癸卯</b>월 <small>3/6~4/5</small> <span class="ny-tag warn">거리 두기 · 원진</span></div><div class="ny-m-line">원진의 달이라 이유 없이 불편한 관계가 생길 수 있어요. 거리를 두면 지나가요.</div></li>
+        <li><div class="ny-m-head">4월 <b>甲辰</b>월 <small>4/5~5/6</small> <span class="ny-tag good">사람이 모이는 달 · 삼합</span></div><div class="ny-m-line">모임과 협력의 기운이 큰 달입니다. 오래 준비한 일의 결실을 이 달에 거두세요.</div></li>
+        <li><div class="ny-m-head">5월 <b>乙巳</b>월 <small>5/6~6/6</small> <span class="ny-tag good">잘 맞는 달 · 육합</span></div><div class="ny-m-line">인연의 달이라 관계가 부드러워지고 도움이 옵니다. 거절이 어려워지니 조건은 분명히 하세요.</div></li>
+        <li><div class="ny-m-head">6월 <b>丙午</b>월 <small>6/6~7/7</small> <span class="ny-tag neutral">무난한 달</span></div><div class="ny-m-line">큰 합충 없이 흐르는 달이니 정한 것을 꾸준히 밀고 가세요.</div></li>
+        <li><div class="ny-m-head">7월 <b>丁未</b>월 <small>7/7~8/8</small> <span class="ny-tag neutral">무난한 달</span></div><div class="ny-m-line">잔잔한 달입니다. 쌓는 일, 배우는 일, 정리하는 일에 맞습니다.</div></li>
+        <li><div class="ny-m-head">8월 <b>戊申</b>월 <small>8/8~9/8</small> <span class="ny-tag neutral">겹치는 달 · 동일</span></div><div class="ny-m-line">내 띠의 달이라 이름이 오르는 대신 시선이 몰립니다. 무리한 약속은 피하고 맡은 것 하나를 끝내세요.</div></li>
+        <li><div class="ny-m-head">9월 <b>己酉</b>월 <small>9/8~10/8</small> <span class="ny-tag good">힘이 붙는 달 · 방합</span></div><div class="ny-m-line">같은 방향의 기운이 모이는 달이라 내 색이 또렷해지고 표현이 힘을 얻습니다.</div></li>
+        <li><div class="ny-m-head">10월 <b>庚戌</b>월 <small>10/8~11/8</small> <span class="ny-tag good">힘이 붙는 달 · 방합</span></div><div class="ny-m-line">기운이 한쪽으로 몰리는 달입니다. 앞에 서는 일에 유리하고 독단은 조심하세요.</div></li>
+        <li><div class="ny-m-head">11월 <b>辛亥</b>월 <small>11/8~12/7</small> <span class="ny-tag warn">오해 조심 · 해</span></div><div class="ny-m-line">엇갈리는 달이라 내 뜻이 다르게 전해질 수 있어요. 짧고 분명하게 말하세요.</div></li>
+        <li><div class="ny-m-head">12월 <b>壬子</b>월 <small>12/7~1/6</small> <span class="ny-tag good">사람이 모이는 달 · 삼합</span></div><div class="ny-m-line">삼합의 달이라 사람이 모이고 판이 커집니다. 함께 하는 일에서 결과가 납니다.</div></li>
+        <li><div class="ny-m-head">2028년 1월 <b>癸丑</b>월 <small>1/6~2/4</small> <span class="ny-tag neutral">무난한 달</span></div><div class="ny-m-line">잔잔한 달입니다. 쌓는 일, 배우는 일, 정리하는 일에 맞습니다.</div></li>
       </ul>
 
       <h2>좋은 달·조심할 달</h2>
