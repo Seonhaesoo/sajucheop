@@ -235,7 +235,7 @@ for (let a = 0; a < 10; a++) {
     <div class="ga-overline">일간 궁합</div>
     <h1 class="ga-title">일간 궁합표 —<br>열 가지 일간, 백 가지 만남</h1>
     <p class="ga-meta">세로가 나, 가로가 상대 · 합(合)은 붉게, 충(沖)은 짙게</p>
-    <p class="ga-lead">사주 궁합의 첫 줄은 두 사람의 일간이 맺는 관계입니다. 합이면 끌리고, 충이면 부딪히고, 상생이면 한쪽이 살리고, 상극이면 한쪽이 다듬습니다. 내 일간을 모르면 <a href="${rel}">생일만 넣으면 10초</a>에 나옵니다.</p>
+    <p class="ga-lead">두 사람 생일을 넣으면 궁합이 바로 나와요. 일간끼리 보는 궁합표는 그 아래에 있어요.</p>
     <section class="quick-saju g2" id="g2" aria-labelledby="g2-title">
       <p class="qs-over">두 사람 궁합</p>
       <h2 class="qs-title" id="g2-title">두 사람 생일로 바로 보기</h2>
@@ -268,6 +268,7 @@ for (let a = 0; a < 10; a++) {
     <script src="/js/vendor-korean-lunar.js" defer></script>
     <script src="/js/manseryeok.js" defer></script>
     <script src="/js/gunghap.js" defer></script>
+    <script src="/js/gunghap-card.js" defer></script>
     <script src="/js/gunghap-two.js" defer></script>
     <a class="ng-link" href="${rel}gunghap/name/"><b>생일을 모르면 이름으로</b><span>두 이름 획수를 더해 보는 이름 궁합 놀이 →</span></a>
     <div class="ga-body">

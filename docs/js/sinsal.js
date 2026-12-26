@@ -142,6 +142,7 @@
       return '<span>' + STARS[k].ko + (ny ? '<small>' + ny + '년에 와요</small>' : '') + '</span>';
     }).join('') + '</p><p class="ss-w">없다고 모자란 게 아니에요. 매력도 공부 운도 사주 전체에서 나와요. 연도가 적힌 신살은 그해에 잠깐 들어와요.</p></div>';
     if (more.length) h += '<p class="ss-w ss-more">' + more.join(', ') + '도 있지만, 일주가 아닌 자리라 가볍게만 봐요.</p>';
+    if (p.hour && r.time.summerTime) h += '<p class="ss-w ss-more">그때가 서머타임 기간이라 1시간 당겨 계산했어요.</p>';
     if (!p.hour) h += '<p class="ss-w ss-more">태어난 시간을 넣으면 시주까지 찾아요.</p>';
     h += '<div class="ss-btns"><a href="../">사주 전체 풀이 보기</a><button type="button">다른 생일 넣기</button></div>';
     out.innerHTML = h;

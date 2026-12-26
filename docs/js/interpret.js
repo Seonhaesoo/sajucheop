@@ -149,6 +149,13 @@
     return parts.join(' ');
   }
 
+  /* 절기 앞뒤 두 시간 안에 태어났을 때 — 입춘이면 해가 바뀌는 자리라 년주도 함께 */
+  function termNotice(w) {
+    var hrs = Math.max(1, Math.round(w.hours * 10) / 10);
+    return '절기 경계에 가까운 출생이에요. ' + w.term + (w.side === 'before' ? ' 들기 약 ' + hrs + '시간 전이라' : ' 든 지 약 ' + hrs + '시간 뒤라') +
+      ', 출생 시각이 조금만 달라도 ' + (w.term === '입춘' ? '년주와 월주가' : '월주가') + ' 바뀔 수 있어요.';
+  }
+
   function elementHeadline(result) {
     var els = result.elements;
     var sorted = Object.keys(els).sort(function (a, b) { return els[b] - els[a]; });
@@ -458,6 +465,7 @@
     ilganText: ilganText,
     elementComment: elementComment,
     elementHeadline: elementHeadline,
+    termNotice: termNotice,
     sipseongSummary: sipseongSummary,
     daeunText: daeunText,
     strengthText: strengthText,

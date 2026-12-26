@@ -156,6 +156,7 @@ ${faqHtml}
     </div>
   </article>
 <script src="${rel}js/manseryeok.js"></script>
+<script src="${rel}js/kr-clock.js"></script>
 <script src="${rel}js/en-names.js"></script>
 <script src="${rel}js/en-name-gen.js"></script>`
 });

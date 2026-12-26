@@ -57,6 +57,10 @@
   $('#bz-no-time').addEventListener('change', syncForm);
   $('#bz-solar').addEventListener('change', syncForm);
   syncForm();
+  if (window.KrClock) window.KrClock($('#bz-tz'), [$('#bz-date'), $('#bz-time'), $('#bz-no-time')], function () {
+    var d = $('#bz-date').value.split('-'), t = ($('#bz-time').value || '12:00').split(':');
+    return { y: +d[0], m: +d[1], d: +d[2], h: +t[0], mi: +t[1], unknown: $('#bz-no-time').checked };
+  }, 'en');
 
   /* ---------- rendering ---------- */
   var last = null;

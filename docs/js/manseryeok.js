@@ -9,10 +9,10 @@
  *  - 시주: 시두법 (야자시 방식: 23시 이후 출생은 익일 천간 기준)
  *  - 진태양시: 출생지 경도 보정 (기본 서울 126.978°E)
  *  - 표준시 이력: 1954-03-21 ~ 1961-08-09 UTC+8:30 반영
+ *  - 서머타임: 1948~51, 1955~60, 1987~88년 시행 기간 안의 시각은 1시간을 빼고 계산 (2026-12-26)
  *
  * 한계 (UI에서 고지)
  *  - 절기 시각 정밀도 약 ±수 분 (경계 ±2시간 이내 출생은 경고 표시)
- *  - 1948~1960, 1987~1988년 서머타임 미반영 (경고 표시)
  *  - 음력 입력 미지원 (양력 전용)
  * ============================================================ */
 (function () {
@@ -134,9 +134,22 @@
     return 540; // UTC+9
   }
 
-  /* 서머타임 시행 연도 (미반영 — 경고용) */
-  function isDstEraYear(y) {
-    return (y >= 1948 && y <= 1951) || (y >= 1955 && y <= 1960) || y === 1987 || y === 1988;
+  /* 서머타임 — IANA tzdata Asia/Seoul(2026c)의 시행 기간. [시작 월, 일, 끝 월, 일]
+   * 1948~60년은 시작 날 0시에 1시로 당기고 끝 날 24시에 23시로 되돌렸다. 1987·88년은 새벽 2시에 3시로, 새벽 3시에 2시로.
+   * 되돌린 날 두 번 있는 한 시간은 서머타임 쪽으로 본다. */
+  var SUMMER_TIME = {
+    1948: [6, 1, 9, 12], 1949: [4, 3, 9, 10], 1950: [4, 1, 9, 9], 1951: [5, 6, 9, 8],
+    1955: [5, 5, 9, 8], 1956: [5, 20, 9, 29], 1957: [5, 5, 9, 21], 1958: [5, 4, 9, 20], 1959: [5, 3, 9, 19], 1960: [5, 1, 9, 17],
+    1987: [5, 10, 10, 11], 1988: [5, 8, 10, 9]
+  };
+  /* 그 시각(시계에 적힌 시각)이 서머타임 기간이면 60, 아니면 0 */
+  function summerTimeMinutes(y, m, d, minOfDay) {
+    var p = SUMMER_TIME[y];
+    if (!p) return 0;
+    var late = y >= 1987, at = daysFromCivil(y, m, d) * 1440 + minOfDay;
+    var from = daysFromCivil(y, p[0], p[1]) * 1440 + (late ? 180 : 60);
+    var to = daysFromCivil(y, p[2], p[3]) * 1440 + (late ? 180 : 1440);
+    return at >= from && at < to ? 60 : 0;
   }
 
   /* ---------- 천문 계산: 태양 시황경 ---------- */
@@ -308,17 +321,20 @@
     var tzOverride = (typeof opts.tzOffsetMinutes === 'number');
     var offsetMin = tzOverride ? opts.tzOffsetMinutes : utcOffsetMinutes(y, mo, d);
     var meridian = offsetMin / 4; // 표준자오선 (도)
+    /* 시계에 적힌 시각 → 표준시. 오프셋을 직접 준 경우(영문판 등)는 그 값에 서머타임이 이미 들어 있다 */
+    var summerMin = tzOverride ? 0 : summerTimeMinutes(y, mo, d, hh * 60 + mi);
+    var stdMin = hh * 60 + mi - summerMin;
     var solarCorrMin = applySolar ? Math.round((lon - meridian) * 4) : 0;
 
     // 보정 적용한 '명리 시각' (분 단위, 날짜 이월 처리)
     var dn = daysFromCivil(y, mo, d);
-    var corrTotal = hh * 60 + mi + solarCorrMin;
+    var corrTotal = stdMin + solarCorrMin;
     var corrDn = dn + Math.floor(corrTotal / 1440);
     var corrMin = ((corrTotal % 1440) + 1440) % 1440;
     var corrCivil = civilFromDays(corrDn);
 
     // UT 기준 율리우스일 (절기 판정용 — 표준시 그대로 사용)
-    var jdUt = dn + JDN_EPOCH - 0.5 + (hh * 60 + mi - offsetMin) / 1440;
+    var jdUt = dn + JDN_EPOCH - 0.5 + (stdMin - offsetMin) / 1440;
 
     /* --- 년주 --- */
     var ipchun = ipchunJd(y);
@@ -464,7 +480,7 @@
         solarCorrectionMin: solarCorrMin,
         corrected: { y: corrCivil.y, m: corrCivil.m, d: corrCivil.d, minOfDay: corrMin },
         yajasi: yajasi,
-        dstEraWarning: tzOverride ? false : isDstEraYear(y)
+        summerTime: summerMin > 0
       },
       pillars: { year: yearP, month: monthP, day: dayP, hour: hourP },
       effYear: effYear,
@@ -527,6 +543,7 @@
       ipchunJd: ipchunJd,
       findTermJd: findTermJd,
       utcOffsetMinutes: utcOffsetMinutes,
+      summerTimeMinutes: summerTimeMinutes,
       daysInMonth: daysInMonth,
       isLeap: isLeap,
       JDN_EPOCH: JDN_EPOCH

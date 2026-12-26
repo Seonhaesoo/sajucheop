@@ -174,6 +174,7 @@ ${faqHtml}
   </article>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="${rel}js/manseryeok.js"></script>
+<script src="${rel}js/kr-clock.js"></script>
 <script src="${rel}js/en-daymaster.js"></script>
 <script src="${rel}js/en-pillar-slugs.js"></script>
 <script src="${rel}js/shensha.js"></script>

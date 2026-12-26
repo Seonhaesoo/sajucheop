@@ -7,12 +7,15 @@ import { loadEngine, ROOT_DIR } from './engine.mjs';
 import { shell, esc, breadcrumb } from './page-shell.mjs';
 import { ILJU, UN_LINE, SPOUSE_LINE } from './ilju-data.mjs';
 import { josa } from './ddi-data.mjs';
+import { TOP } from './ilju-top.mjs';
 
-const { M, C } = loadEngine();
+const { M, C, W } = loadEngine(['shensha', 'sinsal']);
+const T = W.Shensha.T, STARS = W.Sinsal.STARS;
 const SITE = 'https://sajucheop.com';
 const DOCS = path.join(ROOT_DIR, 'docs');
 const PUBLISHED = '2026-09-05';
-const MODIFIED_TXT = '2026-10-03';   /* 본문 문장 다듬기(번역투) — dateModified·사이트맵 lastmod */
+const MODIFIED_TXT = '2026-12-26';   /* 첫 화면에 짧은 답, 신살 — dateModified·사이트맵 lastmod */
+const MODIFIED_INDEX = '2026-10-03';
 const GUIDE = ['ilgan-gapmok', 'ilgan-eulmok', 'ilgan-byeonghwa', 'ilgan-jeonghwa', 'ilgan-muto', 'ilgan-gito', 'ilgan-gyeonggeum', 'ilgan-singeum', 'ilgan-imsu', 'ilgan-gyesu'];
 const STEM_HAP = { 0: 5, 5: 0, 1: 6, 6: 1, 2: 7, 7: 2, 3: 8, 8: 3, 4: 9, 9: 4 };
 const STEM_CHUNG = { 0: 6, 6: 0, 1: 7, 7: 1, 2: 8, 8: 2, 3: 9, 9: 3 };
@@ -54,6 +57,14 @@ function relWord(a, b) {
   return parts.join(' · ') || '무난한 사이';
 }
 
+/* 일주 두 글자만으로 정해지는 신살 — 규칙은 js/shensha.js 와 같은 표. 도화·역마·화개처럼 다른 기둥이 있어야 정해지는 별은 /sinsal/ 에서 찾는다 */
+function dayStars(e) {
+  const on = { hongyeom: T.HONGYEOM[e.s].includes(e.b), nobleman: T.NOBLE[e.s].includes(e.b), munchang: T.MUNCHANG[e.s] === e.b, tiger: T.TIGER.includes(e.han), kui: !!T.KUI[e.han], blade: T.BLADE[e.s] === e.b };
+  return W.Sinsal.ORDER.filter((k) => on[k]);
+}
+const JOB = (e) => e.work.split(/처럼| 일이/)[0];
+list.forEach((e) => { if (!TOP[e.kor] || TOP[e.kor].length !== 3) throw new Error('짧은 답 없음: ' + e.kor); });
+
 const STYLE = `<style>
     .ij-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
     .ij-meta span { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
@@ -71,6 +82,24 @@ const STYLE = `<style>
     .ij-grid a.cur { border-color: var(--seal); background: #FBF3E6; }
     .ij-group { margin-top: 22px; }
     .ij-group h2 a { text-decoration: none; }
+  </style>`;
+/* 일주 한 장의 첫 화면 답 — 인덱스에는 넣지 않는다 */
+const STYLE_TOP = `
+  <style>
+    .ij-top { display: flex; align-items: center; gap: 14px; }
+    .ij-top .ij-han { margin: 0; font-size: 44px; letter-spacing: 0; writing-mode: vertical-rl; }
+    .ij-top .ga-title { margin: 0; }
+    .ij-top p { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+    .ij-ans { margin: 16px 0 0; padding: 4px 16px; background: #FFFDF9; border: 1px solid var(--line); border-radius: 16px; }
+    .ij-ans > div { display: grid; grid-template-columns: 66px 1fr; gap: 10px; padding: 11px 0; font-size: 15px; line-height: 1.5; }
+    .ij-ans > div + div { border-top: 1px dashed var(--line); }
+    .ij-ans dt { font-size: 13.5px; line-height: 1.7; font-weight: 700; color: var(--seal); }
+    .ij-ans dd { margin: 0; color: var(--ink); word-break: keep-all; }
+    .ij-ans dd small { color: var(--muted); font-size: 13px; }
+    .ij-ans dd a { display: inline-flex; align-items: center; min-height: 40px; margin: -8px 14px -8px 0; font-weight: 700; color: var(--ink); text-decoration: underline; text-decoration-color: var(--underline); text-underline-offset: 4px; }
+    .ij-two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 6px; }
+    .ij-two a { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 6px; border: 1px solid var(--ink); border-radius: 12px; font-size: 14.5px; font-weight: 700; text-align: center; text-decoration: none; word-break: keep-all; color: var(--ink); }
+    .ij-two a:first-child { background: var(--ink); color: #F6F1E8; }
   </style>`;
 const NAV = (rel) => [{ href: rel, label: '사주 보기' }, { href: rel + 'guide/', label: '서재' }, { href: rel + 'ilju/', label: '일주 사전' }];
 
@@ -100,31 +129,37 @@ list.forEach((e, i) => {
   const scored = list.filter((x) => x !== e).map((x) => ({ x, sc: pairScore(e, x) })).sort((p, q) => q.sc - p.sc);
   const best = scored.slice(0, 5), worst = scored.slice(-3).reverse();
   const fmtPair = ({ x, sc }) => `<li><b><a href="${rel}ilju/${x.slug}/">${x.kor}일주(${x.han})</a></b> <span class="ij-tag">${relWord(e, x)}</span> — ${x.alias}</li>`;
+  const [good, weak, loveTop] = TOP[e.kor];
+  const stars = dayStars(e);
+  const starA = (k) => `<a href="${rel}${STARS[k].guide ? 'guide/' + STARS[k].guide + '.html' : 'sinsal/'}">${STARS[k].ko}</a>`;
+  const kuiNote = stars.includes('kui') && T.KUI[e.han] !== 'core' ? ' 무술·무진 일주는 괴강으로 보는 곳도, 안 보는 곳도 있습니다.' : '';
+  const starTop = stars.length ? stars.map(starA).join('') : '일주에는 없어요 <small>다른 기둥에 있을 수 있어요</small>';
+  const starBody = (stars.length ? `<ul class="ij-list">
+        ${stars.map((k) => `<li><b>${starA(k)}</b> <span class="ij-tag">${STARS[k].han}</span> — ${STARS[k].one}</li>`).join('\n        ')}
+      </ul>${kuiNote ? `\n      <p>${kuiNote.trim()}</p>` : ''}
+      <p>` : '<p>일주 두 글자만으로 붙는 신살은 없습니다. ') + `도화살·역마살·화개살은 태어난 해와 달까지 봐야 합니다. <a href="${rel}sinsal/">생일로 내 신살 찾기</a></p>`;
 
-  const title = `${e.kor}일주(${e.han}) — ${e.alias}, 성격·연애·직업·궁합`;
-  const desc = `${e.kor}일주는 ${st.kor}${st.el} 일간이 ${br.kor}${br.el} 위에 앉은 자리. 일지 ${mainSip}, 12운성 ${e.un}. ${e.core.split('. ')[0]}. 잘 맞는 일주와 조심할 일주까지.`;
+  const title = `${e.kor}일주(${e.han}) 특징 — 성격·연애·직업·궁합`;
+  const desc = `${e.kor}일주는 ${good}. ${weak}. 연애, 어울리는 일, 신살, 잘 맞는 일주와 2027년 운세까지.`;
 
   const body = `
   <article class="guide-article">
     <div class="ga-overline"><a href="${rel}ilju/" style="color: inherit; text-decoration: none;">60일주 사전</a> · ${i + 1} / 60</div>
-    <div class="ij-han">${e.han}</div>
-    <h1 class="ga-title">${e.kor}일주 —<br>${esc(e.alias)}</h1>
-    <div class="ij-meta">
-      <span>일간 <b>${st.kor}${st.el}</b></span><span>일지 <b>${br.kor}${br.el}</b></span><span>일지 십성 <b>${mainSip}</b></span><span>12운성 <b>${e.un}</b></span>
-    </div>
-    <p class="ga-meta">사주첩 서재 · 일간 캐릭터 「${esc(ch.name)}」 · ${ch.keywords.join(' · ')}</p>
-    <p class="ga-lead">${esc(e.core.split('. ')[0])}.</p>
+    <div class="ij-top"><div class="ij-han" aria-hidden="true">${e.han}</div>
+      <div><h1 class="ga-title">${e.kor}일주 특징</h1><p>${esc(e.alias)}</p></div></div>
+    <dl class="ij-ans">
+      <div><dt>좋은 점</dt><dd>${good}</dd></div>
+      <div><dt>아쉬운 점</dt><dd>${weak}</dd></div>
+      <div><dt>연애</dt><dd>${loveTop}</dd></div>
+      <div><dt>어울리는 일</dt><dd>${esc(JOB(e))}</dd></div>
+      <div><dt>잘 맞는 짝</dt><dd>${best.slice(0, 3).map(({ x }) => `<a href="${rel}ilju/${x.slug}/">${x.kor}</a>`).join('')}</dd></div>
+      <div><dt>신살</dt><dd>${starTop}</dd></div>
+    </dl>
+    <div class="ij-two"><a href="${rel}2027/ilju/${e.slug}/">${e.kor}일주 2027년 운세</a><a href="${rel}sinsal/">내 신살 찾기</a></div>
 
     <div class="ga-body">
-      <h2>어떤 사람인가</h2>
+      <h2>${e.kor}일주 성격</h2>
       <p>${esc(e.core)}</p>
-      <p>${st.kor}${st.el} 일간은 <a href="${rel}guide/${GUIDE[e.s]}.html">${esc(ch.metaphor)}</a>처럼 ${esc(ch.essence)}입니다. ${josa(`여기에 일지 ${br.kor}(${br.han})가`)} 어떤 방을 내어주느냐에 따라 ${e.kor}일주만의 색이 정해집니다.</p>
-
-      <h2>${josa(`일지 ${br.kor}(${br.han})가`)} 말하는 것</h2>
-      <p>일지는 나의 안방이자 배우자 자리입니다. ${br.kor} 안에는 하늘 글자가 ${hidden.length}개 숨어 있습니다(지장간):</p>
-      <p>${hiddenHtml}</p>
-      <p>${SPOUSE_LINE[mainSip]}</p>
-      <p>${UN_LINE[e.un]}</p>
 
       <h2>연애와 배우자</h2>
       <p>${esc(e.love)}</p>
@@ -133,7 +168,7 @@ list.forEach((e, i) => {
       <p>${esc(e.work)}</p>
 
       <h2>잘 맞는 일주</h2>
-      <p>천간의 합·생과 일지의 합을 기준으로 고른 다섯입니다. 일주만으로 보는 궁합이라 참고용이고, 여덟 글자를 다 넣으면 <a href="${rel}">링크 궁합</a>에서 점수와 십성 케미가 나옵니다.</p>
+      <p>천간의 합·생과 일지의 합을 기준으로 고른 다섯입니다. 일주만으로 보는 궁합이라 참고용이고, 여덟 글자를 다 넣으면 <a href="${rel}gunghap/">두 사람 궁합</a>에서 점수까지 나옵니다.</p>
       <ul class="ij-list">
         ${best.map(fmtPair).join('\n        ')}
       </ul>
@@ -141,6 +176,18 @@ list.forEach((e, i) => {
       <ul class="ij-list">
         ${worst.map(fmtPair).join('\n        ')}
       </ul>
+
+      <h2>${e.kor}일주의 신살</h2>
+      ${starBody}
+
+      <h2>두 글자를 풀어 보면</h2>
+      <div class="ij-meta">
+        <span>일간 <b>${st.kor}${st.el}</b></span><span>일지 <b>${br.kor}${br.el}</b></span><span>일지 십성 <b>${mainSip}</b></span><span>12운성 <b>${e.un}</b></span>
+      </div>
+      <p>일간은 나, 일지는 나의 안방이자 배우자 자리입니다. ${st.kor}${st.el} 일간은 <a href="${rel}guide/${GUIDE[e.s]}.html">${esc(ch.metaphor)}</a>처럼 ${esc(ch.essence)}입니다. ${br.kor}(${br.han}) 안에는 하늘 글자가 ${hidden.length}개 숨어 있습니다(지장간).</p>
+      <p>${hiddenHtml}</p>
+      <p>${SPOUSE_LINE[mainSip]}</p>
+      <p>${UN_LINE[e.un]}</p>
 
       <h2>한 줄 조언</h2>
       <p><b>${esc(e.advice)}</b></p>
@@ -164,7 +211,7 @@ list.forEach((e, i) => {
   const enUrl = `${SITE}/en/guide/day-pillar/${PY_S[e.s]}-${PY_B[e.b]}/`;
   write(url.slice(1), shell({
     rel, title, desc, canonical: SITE + url, nav: NAV(rel), ogTitle: `${e.kor}일주(${e.han}) — ${e.alias}`,
-    extraHead: STYLE + `\n  <link rel="alternate" hreflang="ko" href="${SITE}${url}">\n  <link rel="alternate" hreflang="en" href="${enUrl}">`,
+    extraHead: STYLE + STYLE_TOP + `\n  <link rel="alternate" hreflang="ko" href="${SITE}${url}">\n  <link rel="alternate" hreflang="en" href="${enUrl}">`,
     jsonld: [breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '60일주 사전', url: SITE + '/ilju/' }, { name: `${e.kor}일주`, url: SITE + url }]),
       { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: desc, datePublished: PUBLISHED, dateModified: MODIFIED_TXT, inLanguage: 'ko', author: { '@type': 'Organization', name: '사주첩' }, publisher: { '@type': 'Organization', name: '사주첩' }, mainEntityOfPage: SITE + url }],
     body
@@ -203,7 +250,7 @@ list.forEach((e, i) => {
 
 /* 사이트맵 + robots */
 fs.writeFileSync(path.join(DOCS, 'sitemap-ilju.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-  .concat(urls.map((u) => `  <url><loc>${u}</loc><lastmod>${MODIFIED_TXT}</lastmod></url>`)).concat(['</urlset>', '']).join('\n'));
+  .concat(urls.map((u) => `  <url><loc>${u}</loc><lastmod>${u.endsWith('/ilju/') ? MODIFIED_INDEX : MODIFIED_TXT}</lastmod></url>`)).concat(['</urlset>', '']).join('\n'));
 const robotsPath = path.join(DOCS, 'robots.txt');
 let robots = fs.readFileSync(robotsPath, 'utf8');
 if (!robots.includes('sitemap-ilju.xml')) fs.writeFileSync(robotsPath, robots.trimEnd() + '\nSitemap: https://sajucheop.com/sitemap-ilju.xml\n');

@@ -514,6 +514,9 @@ fs.mkdirSync(path.dirname(file), { recursive: true });
 fs.writeFileSync(file, shell({ rel: REL, title, desc, canonical: SITE + URL, nav: NAV, extraHead: STYLE, jsonld, body, og: 'naming',
   footerNote: '본 도구는 전통 성명학의 규칙을 그대로 계산해 보여 주는 참고용 콘텐츠입니다. 81수리 길흉은 전통 작명 관습이며 검증된 근거가 아닙니다.' }));
 
+/* 같은 자료를 이름 짓기(/naming/) 첫 화면의 이름 보기도 쓴다 — js/name-check.js */
+fs.writeFileSync(path.join(DOCS, 'js', 'name-data.js'), '/* 이름 한자·성씨 한자 — tools/build-naming-pulyi.mjs 가 생성. dict[음] = [[한자, 뜻, 원획, 쓰는 획수, 자원오행, 사전 주소, 까닭]], sur[음] = [[한자, 원획, 쓰는 획수, 까닭]] */\nwindow.NAME_DATA = ' + JSON.stringify({ dict: DICT, sur: SUR }) + ';\n');
+
 /* 사이트맵 — 이 한 장. robots.txt 에 없으면 적어 두면 build-feeds 가 색인에 넣는다 */
 fs.writeFileSync(path.join(DOCS, 'sitemap-naming.xml'), ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   `  <url><loc>${SITE}${URL}</loc><lastmod>${modified}</lastmod></url>`, '</urlset>', ''].join('\n'));

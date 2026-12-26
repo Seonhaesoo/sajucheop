@@ -150,6 +150,10 @@
     $('#kn-out').hidden = false;
     track('en_name_gen', { mode: mode, style: style });
   }
+  if (window.KrClock) window.KrClock($('#kn-tz'), [$('#kn-date'), $('#kn-time'), $('#kn-no-time')], function () {
+    var d = $('#kn-date').value.split('-'), t = ($('#kn-time').value || '12:00').split(':');
+    return { y: +d[0], m: +d[1], d: +d[2], h: +t[0], mi: +t[1], unknown: $('#kn-no-time').checked };
+  }, 'en');
   $('#kn-go').addEventListener('click', run);
   $('#kn-more').addEventListener('click', function () { if (!state.need) return; state.seed += 1; renderNames(); track('en_name_more'); });
   $('#kn-surname').addEventListener('change', function () { if (state.need) renderNames(); });

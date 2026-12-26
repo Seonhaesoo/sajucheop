@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="max-image-preview:large">
   <title>아기 이름 짓기 무료 — 81수리·발음오행·작명 한자 사전 | 사주첩</title>
-  <meta name="description" content="81수리 네 격, 발음오행, 사주에 부족한 오행을 채우는 글자까지 보는 무료 작명 도구. 이름 평가와 추천, 획수·자원오행을 정리한 작명 한자 사전.">
+  <meta name="description" content="아기 이름을 넣으면 획수·오행·발음을 한 화면에서 바로 보여 줘요. 사주에 없는 기운을 채우는 한자 표시, 이름 추천, 뜻과 획수로 찾는 이름 한자 645자까지 무료.">
   <link rel="canonical" href="https://sajucheop.com/naming/">
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
@@ -29,17 +29,64 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <style>
-    .dict-item {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      padding: 11px 2px;
-    }
-    .dict-item + .dict-item { border-top: 1px solid var(--line-soft); }
-    .dict-han { font-family: 'Noto Serif KR', serif; font-size: 22px; width: 34px; flex: none; }
-    .dict-main { flex: 1; min-width: 0; font-size: 13px; }
-    .dict-sub { font-size: 11.5px; color: var(--faint); }
-    .dict-el { flex: none; font-size: 11px; padding: 2px 8px; border: 1px solid var(--line-soft); border-radius: 999px; color: var(--muted); }
+    .nc { margin: 14px 20px 0; padding: 16px; }
+    .nc h2 { margin: 0; font-size: 17px; font-weight: 700; }
+    .nc-in { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+    .nc-in label { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .nc-in input { display: block; width: 100%; box-sizing: border-box; height: 52px; margin-top: 4px; padding: 0 12px; border: 1px solid var(--underline); border-radius: 12px; background: #fff; font: 700 21px var(--sans); color: var(--ink); }
+    .nc-in input::placeholder { color: var(--ghost); font-weight: 400; }
+    .nc p { margin: 0; word-break: keep-all; }
+    #nc-hint, .nc-wait { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+    #nc-tiles { display: flex; align-items: center; gap: 4px; }
+    #nc-tiles:not(:empty) { margin-top: 12px; }
+    .nc-tile { flex: 1 1 0; max-width: 130px; min-width: 0; padding: 8px 2px 7px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+    .nc-tile.on { border-color: var(--seal); box-shadow: inset 0 0 0 1px var(--seal); }
+    .nc-tile b { display: block; font-size: 15px; }
+    .nc-tile em { display: block; font: 600 25px/1.3 var(--serif); }
+    .nc-tile small { display: block; font-size: 12.5px; color: var(--ink-body); }
+    .nc-tile[aria-expanded="true"] small { color: var(--seal); font-weight: 700; }
+    .nc-tile u { display: inline-block; margin-top: 5px; padding: 1px 7px; border-radius: 99px; font-size: 11.5px; text-decoration: none; background: var(--paper); white-space: nowrap; }
+    .nc-rel { flex: none; width: 42px; font-size: 10.5px; word-break: keep-all; line-height: 1.3; text-align: center; color: var(--muted); }
+    .nc-rel i { display: block; width: 14px; height: 14px; margin: 0 auto 3px; border-radius: 50%; border: 2px solid var(--underline); box-sizing: border-box; }
+    .nc-rel.good { color: #2F6B45; } .nc-rel.good i { background: #3B9C69; border-color: #3B9C69; }
+    .nc-rel.warn { color: var(--seal); } .nc-rel.warn i { background: var(--seal); border-color: var(--seal); border-radius: 2px; transform: rotate(45deg) scale(.85); }
+    .nc-lab { padding-top: 12px; font-size: 13.5px; color: var(--ink-body); }
+    .nc-chips { display: flex; gap: 6px; margin: 7px -16px 0; padding: 0 16px 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .nc-chips button, .nc-chips label { flex: none; width: 78px; box-sizing: border-box; padding: 6px 2px 8px; border: 1px solid var(--line); border-radius: 12px; background: #FFFDF9; color: var(--ink); font: inherit; text-align: center; cursor: pointer; }
+    .nc-chips button[aria-pressed="true"] { border-color: var(--seal); background: #FBF3E6; }
+    .nc-chips b { display: block; font: 600 25px/1.35 var(--serif); }
+    .nc-chips span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+    .nc-chips small { display: block; font-size: 11.5px; color: var(--muted); }
+    .nc-chips label { width: 96px; border-style: dashed; }
+    .nc-chips input { width: 72px; height: 40px; margin-top: 6px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: 16px; text-align: center; }
+    .nc-more { display: flex; align-items: center; min-height: 40px; font-size: 13.5px; font-weight: 700; color: var(--seal); text-decoration: none; }
+    .nc-head { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 12px 16px; border-radius: 12px; background: var(--ink); color: #F6F1E8; }
+    .nc-head div b { display: block; font-size: 20px; } .nc-head div span { font: 600 19px var(--serif); letter-spacing: 3px; color: #E3C58A; }
+    .nc-head p { text-align: right; font-size: 14px; } .nc-head p b { font-size: 30px; line-height: 1; margin-right: 2px; } .nc-head p small { display: block; margin-top: 4px; font-size: 13px; color: #E9DFCC; }
+    .nc-gy { display: flex; gap: 6px; margin-top: 8px; }
+    .nc-gy span { flex: 1 1 0; padding: 7px 0 8px; border-radius: 10px; text-align: center; background: var(--paper); }
+    .nc-gy small, .nc-gy em { display: block; font-size: 12px; font-style: normal; color: var(--ink-body); } .nc-gy b { font-size: 17px; }
+    .nc-gy .good { background: #E4F0E0; } .nc-gy .warn { background: #FBE6E1; }
+    .nc-rows { margin: 6px 0 0; }
+    .nc-rows > div { display: grid; grid-template-columns: 62px 1fr; gap: 8px; padding: 9px 0; font-size: 14px; line-height: 1.55; }
+    .nc-rows > div + div { border-top: 1px dashed var(--line); }
+    .nc-rows dt { font-weight: 700; color: var(--seal); } .nc-rows dd { margin: 0; color: var(--ink-body); word-break: keep-all; }
+    .nc-go { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; margin-top: 8px; }
+    .nc-go a { display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 6px; border: 1px solid var(--ink); border-radius: 12px; color: var(--ink); font-size: 14px; font-weight: 700; text-decoration: none; text-align: center; }
+    .nc-go a:first-child { background: var(--ink); color: #F6F1E8; }
+    .nc-day { display: grid; grid-template-columns: 1.35fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .nc-day select { width: 100%; height: 46px; box-sizing: border-box; padding: 0 8px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 500 15px var(--sans); }
+    .nc-day #nc-h { grid-column: 1 / -1; }
+    #nc-saju { margin-top: 8px; font-size: 13.5px; color: var(--ink-body); }
+    .nc-sex { display: flex; gap: 8px; margin: 12px 0 8px; }
+    #nc-rec { display: grid; gap: 6px; }
+    #nc-rec:not(:empty) { margin-top: 12px; }
+    #nc-rec button { position: relative; min-height: 58px; padding: 8px 60px 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+    #nc-rec b { font-size: 17px; } #nc-rec span { margin-left: 8px; font: 600 16px var(--serif); color: var(--seal); } #nc-rec small { display: block; font-size: 13px; color: var(--muted); }
+    #nc-rec em { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-style: normal; font-weight: 700; font-size: 14px; }
+    #nc-rec-msg:not(:empty) { margin-top: 8px; font-size: 13.5px; color: var(--seal); }
+    .nc-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 20px 0; }
+    .nc-links a { margin: 0; padding: 13px 14px; text-decoration: none; color: var(--ink); } .nc-links b { display: block; font-size: 15px; } .nc-links span { font-size: 12.5px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -63,96 +110,47 @@
     </nav>
   </header>
 
-  <div class="daeun-intro" style="margin-top: 26px;">
-    <h1 style="font-size: 24px;">수리와 오행으로 짓는 이름</h1>
-    <p>81수리 네 격과 발음오행, 그리고 <b>사주에 부족한 오행을 채우는 글자</b>까지 함께 봅니다. 아래에는 획수·자원오행이 정리된 <b>작명 한자 사전</b>도 있어요.</p>
+  <div class="daeun-intro" style="margin-top: 20px;">
+    <h1 style="font-size: 24px;">아기 이름 짓기 · 이름 보기</h1>
+    <p>이름을 넣으면 소리가, 한자를 고르면 획수와 점수가 바로 나와요.</p>
   </div>
 
-  <!-- 성씨 -->
-  <div class="card card-pad" style="margin-top: 8px;">
-    <div class="section-head"><h3 class="section-title" style="font-size: 15px;">성씨</h3></div>
-    <div class="nm-row">
-      <div class="select-wrap" style="flex: 1;"><select id="nmp-sur"></select></div>
+  <form class="card nc" id="nc-form" autocomplete="off" action="." onsubmit="return false;">
+    <div class="nc-in">
+      <label>성<input type="text" id="nc-sur" maxlength="1" placeholder="김"></label>
+      <label>이름<input type="text" id="nc-name" maxlength="2" placeholder="서윤"></label>
     </div>
-    <div class="nm-row" id="nmp-sur-custom" hidden>
-      <input type="text" class="text-input" id="nmp-sur-kor" maxlength="1" placeholder="성 (한글)" style="flex: 1;">
-      <input type="number" class="text-input" id="nmp-sur-strokes" min="1" max="30" placeholder="한자 획수" style="flex: 1;">
-    </div>
-  </div>
+    <p id="nc-hint">한글로 적어 주세요. 외자 이름도 돼요.</p>
+    <div id="nc-tiles"></div>
+    <div id="nc-pick"></div>
+    <div id="nc-out" aria-live="polite"></div>
+    <noscript><p class="nc-wait">자바스크립트를 켜면 볼 수 있어요. 획수와 뜻은 <a href="hanja/">이름 한자 사전</a>에 있어요.</p></noscript>
+  </form>
 
-  <!-- 아기 정보 (선택) -->
-  <div class="card card-pad" style="margin-top: 14px;">
-    <div class="section-head">
-      <h3 class="section-title" style="font-size: 15px;">아기 정보</h3>
-      <span class="section-tag" style="color: #9A8F7E; font-weight: 400;">생일은 선택, 넣으면 오행 보완</span>
+  <section class="card nc" aria-label="아기 생일">
+    <h2>아기 생일도 넣어 볼까요?</h2>
+    <div class="nc-day">
+      <select id="nc-y" aria-label="태어난 해"></select><select id="nc-m" aria-label="태어난 달"></select><select id="nc-d" aria-label="태어난 날"></select>
+      <select id="nc-h" aria-label="태어난 시각"></select>
     </div>
-    <div class="nm-row" role="radiogroup" aria-label="성별">
-      <label class="nm-gender"><input type="radio" name="nmp-gender" value="M" checked><span>남자</span></label>
-      <label class="nm-gender"><input type="radio" name="nmp-gender" value="F"><span>여자</span></label>
-    </div>
-    <div class="nm-row">
-      <div class="select-wrap" style="flex: 1.3;"><select id="nmp-year"></select></div>
-      <div class="select-wrap" style="flex: 1;"><select id="nmp-month"></select></div>
-      <div class="select-wrap" style="flex: 1;"><select id="nmp-day"></select></div>
-    </div>
-    <div class="nm-row">
-      <div class="select-wrap" style="flex: 1;"><select id="nmp-hour"></select></div>
-    </div>
-    <p class="purpose-hint" id="nmp-saju-line" style="margin-top: 10px;">생년월일(양력)을 넣으면 명식을 분석해 부족한 오행을 채우는 글자를 먼저 골라드려요.</p>
-  </div>
+    <p id="nc-saju"></p>
+  </section>
 
-  <!-- 탭 -->
-  <div class="seg-row" id="nmp-tabs" style="margin: 16px 20px 0;">
-    <button type="button" class="seg-btn active" data-tab="rec">이름 추천</button>
-    <button type="button" class="seg-btn" data-tab="eval">이름 평가</button>
-  </div>
+  <section class="card nc" aria-label="이름 추천">
+    <h2>아직 못 정했다면, 이름 추천</h2>
+    <div class="nc-sex" role="radiogroup" aria-label="성별">
+      <label class="nm-gender"><input type="radio" name="nc-g" value="F" checked><span>여자아이</span></label>
+      <label class="nm-gender"><input type="radio" name="nc-g" value="M"><span>남자아이</span></label>
+    </div>
+    <button type="button" class="btn-primary" id="nc-run">어울리는 이름 뽑기</button>
+    <p id="nc-rec-msg" role="status"></p>
+    <div id="nc-rec"></div>
+  </section>
 
-  <!-- 추천 -->
-  <div id="nmp-rec-panel">
-    <div class="btn-stack" style="margin-top: 16px;">
-      <button class="btn-primary" id="nmp-run-rec">이름 추천 받기</button>
-    </div>
-    <div id="nmp-rec-results"></div>
-  </div>
-
-  <!-- 평가 -->
-  <div id="nmp-eval-panel" hidden>
-    <div class="card card-pad" style="margin-top: 16px;">
-      <div class="section-head"><h3 class="section-title" style="font-size: 15px;">이름 글자</h3></div>
-      <div class="nm-char-block" data-idx="0">
-        <div class="nm-row">
-          <input type="text" class="text-input nm-read" maxlength="1" placeholder="첫 글자 음 (예: 서)" style="flex: 1;">
-          <input type="number" class="text-input nm-strokes" min="1" max="30" placeholder="획수 직접" style="width: 96px;" hidden>
-        </div>
-        <div class="nm-chips" hidden></div>
-      </div>
-      <div class="nm-char-block" data-idx="1" style="margin-top: 12px;">
-        <div class="nm-row">
-          <input type="text" class="text-input nm-read" maxlength="1" placeholder="둘째 글자 음 (외자면 비움)" style="flex: 1;">
-          <input type="number" class="text-input nm-strokes" min="1" max="30" placeholder="획수 직접" style="width: 96px;" hidden>
-        </div>
-        <div class="nm-chips" hidden></div>
-      </div>
-      <p class="form-microcopy" style="margin-top: 10px;">음을 넣으면 한자 후보가 떠요. 목록에 없는 한자는 <b>획수 직접</b>에 획수만 넣어도 평가돼요. 점수 대신 글자마다 원획·오행과 4격의 식을 그대로 보고 싶으면 <a href="pulyi/">이름 풀이</a>로 가세요.</p>
-      <button class="btn-primary" id="nmp-run-eval" style="margin-top: 12px;">이름 평가하기</button>
-    </div>
-    <div id="nmp-eval-result"></div>
-  </div>
-
-  <!-- 한자 사전 -->
-  <div class="card card-pad" style="margin-top: 20px;">
-    <div class="section-head">
-      <h3 class="section-title" style="font-size: 16px;">작명 한자 사전</h3>
-      <span class="section-tag" style="color: #9A8F7E; font-weight: 400;" id="nmp-dict-count"></span>
-    </div>
-    <div class="nm-row">
-      <input type="text" class="text-input" id="nmp-dict-q" maxlength="2" placeholder="음으로 검색 (예: 수, 현, 준)" style="flex: 1;">
-    </div>
-    <div class="purpose-chips" id="nmp-dict-els" style="margin-top: 12px;"></div>
-    <div id="nmp-dict-list" style="margin-top: 6px;"></div>
-    <button class="btn-outline" id="nmp-dict-more" style="margin-top: 12px; width: 100%;" hidden>더 보기</button>
-    <p class="form-microcopy" style="margin-top: 12px; text-align: left;">음마다 인명용 한자를 더 많이 모아 뜻·원획·자원오행을 표로 정리한 <a href="hanja/">이름 한자 사전 (70개 음, 645자)</a>도 있어요.</p>
-  </div>
+  <nav class="nc-links" aria-label="이름 도구">
+    <a class="card" href="hanja/"><b>이름 한자 고르기</b><span>645자, 뜻·획수로 찾기</span></a>
+    <a class="card" href="pulyi/"><b>이름 풀이 자세히</b><span>획수 세는 법까지</span></a>
+  </nav>
 
   <p class="form-microcopy" style="margin: 14px 24px 0;">획수는 성명학 원획(강희자전) 기준이며 자전·유파에 따라 다를 수 있어요. 최종 이름은 소리 내어 불러 보고, 출생신고 전 대법원 인명용 한자 여부를 확인하세요.</p>
 
@@ -179,274 +177,14 @@
     <p class="footer-note">본 도구는 전통 성명학 이론을 지수화한 참고용 콘텐츠입니다. 이름은 가족의 마음이 가장 큰 기준입니다.</p>
   </footer>
 
-  <div class="toast" id="toast" role="status"></div>
   <div class="bottom-space"></div>
 
 </div>
 
 <script src="../js/manseryeok.js"></script>
 <script src="../js/naming.js"></script>
-<script>
-(function () {
-  'use strict';
-  var $ = function (s) { return document.querySelector(s); };
-  var M = window.Manseryeok, NM = window.Naming;
-  var EL_LIST = ['목', '화', '토', '금', '수'];
-
-  function toast(msg) {
-    var el = $('#toast');
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(el._t);
-    el._t = setTimeout(function () { el.classList.remove('show'); }, 2600);
-  }
-  function track(name, params) {
-    if (window.gtag) { try { window.gtag('event', name, params || {}); } catch (e) { /* 무시 */ } }
-  }
-  function esc(s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-  }
-
-  /* ---------- 입력 채우기 ---------- */
-
-  var sel = $('#nmp-sur');
-  sel.innerHTML = NM.SURNAMES.map(function (s, i) {
-    return '<option value="' + i + '">' + s.r + ' (' + s.h + ' · ' + s.s + '획)</option>';
-  }).join('') + '<option value="custom">직접 입력…</option>';
-  sel.addEventListener('change', function () {
-    $('#nmp-sur-custom').hidden = sel.value !== 'custom';
-  });
-
-  var nowY = new Date().getFullYear();
-  var opts = '<option value="">연도 (선택)</option>';
-  for (var y = nowY + 1; y >= nowY - 15; y--) opts += '<option value="' + y + '">' + y + '년</option>';
-  $('#nmp-year').innerHTML = opts;
-  opts = '';
-  for (var m = 1; m <= 12; m++) opts += '<option value="' + m + '">' + m + '월</option>';
-  $('#nmp-month').innerHTML = opts;
-  opts = '';
-  for (var d = 1; d <= 31; d++) opts += '<option value="' + d + '">' + d + '일</option>';
-  $('#nmp-day').innerHTML = opts;
-  opts = '<option value="">태어난 시 (몰라도 돼요)</option>';
-  for (var h = 0; h < 24; h++) opts += '<option value="' + h + '">' + String(h).padStart(2, '0') + '시</option>';
-  $('#nmp-hour').innerHTML = opts;
-
-  function surname() {
-    if (sel.value === 'custom') {
-      var kor = $('#nmp-sur-kor').value.trim();
-      var st = +$('#nmp-sur-strokes').value;
-      if (!kor || !st) return null;
-      return { h: kor, r: kor, s: st };
-    }
-    return NM.SURNAMES[+sel.value];
-  }
-
-  function babyLack() {
-    var y = +$('#nmp-year').value;
-    if (!y) return null;
-    var hourV = $('#nmp-hour').value;
-    try {
-      var res = M.compute({
-        year: y, month: +$('#nmp-month').value, day: +$('#nmp-day').value,
-        hour: hourV === '' ? 12 : +hourV, minute: 0,
-        unknownTime: hourV === '',
-        gender: document.querySelector('input[name="nmp-gender"]:checked').value,
-        applySolarTime: true
-      });
-      var els = res.elements;
-      return { lack: Object.keys(els).filter(function (k) { return els[k] === 0; }), els: els };
-    } catch (e) { return null; }
-  }
-
-  function refreshSajuLine() {
-    var b = babyLack();
-    $('#nmp-saju-line').innerHTML = !b
-      ? '생년월일(양력)을 넣으면 명식을 분석해 부족한 오행을 채우는 글자를 먼저 골라드려요.'
-      : (b.lack.length
-        ? '아기 명식에 <b>' + b.lack.join(' · ') + '</b> 기운이 부족해요. 이 기운을 채우는 글자를 먼저 추천해요.'
-        : '아기 명식은 오행이 고루 갖춰져 있어요. 수리·발음 좋은 이름을 추천해요.');
-  }
-  ['nmp-year', 'nmp-month', 'nmp-day', 'nmp-hour'].forEach(function (id) {
-    $('#' + id).addEventListener('change', refreshSajuLine);
-  });
-  document.querySelectorAll('input[name="nmp-gender"]').forEach(function (r) {
-    r.addEventListener('change', refreshSajuLine);
-  });
-
-  /* ---------- 탭 ---------- */
-
-  document.querySelectorAll('[data-tab]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var tab = b.getAttribute('data-tab');
-      document.querySelectorAll('[data-tab]').forEach(function (x) { x.classList.toggle('active', x === b); });
-      $('#nmp-rec-panel').hidden = tab !== 'rec';
-      $('#nmp-eval-panel').hidden = tab !== 'eval';
-    });
-  });
-
-  /* ---------- 추천 ---------- */
-
-  function runRec() {
-    var sur = surname();
-    if (!sur) { toast('성씨를 선택하거나 직접 입력해 주세요.'); return; }
-    var gender = document.querySelector('input[name="nmp-gender"]:checked').value;
-    var b = babyLack();
-    var lack = b ? b.lack : null;
-    track('naming_rec', { page: 'standalone', lack: lack ? lack.join(',') : '' });
-    var list = NM.recommend(sur, gender, lack, 8);
-    $('#nmp-rec-results').innerHTML = (list.length
-      ? list.map(function (it) {
-          var pills = ['수리 사격 모두 길'];
-          if (it.ev.sound.score >= 14) pills.push('발음오행 상생');
-          if (it.ev.jawon.score > 0) pills.push('부족 오행 보완');
-          return '<div class="card card-pad nm-name-card" style="margin-top: 14px;">' +
-            '<div class="nm-name-head">' +
-            '<b class="nm-name-big">' + esc(sur.r) + it.c1.r + it.c2.r + '</b>' +
-            '<span class="nm-name-han">' + esc(sur.h) + it.c1.h + it.c2.h + '</span>' +
-            '<span class="tg-score">' + it.ev.total + '<small>점</small></span>' +
-            '</div>' +
-            '<p class="nm-name-mean">' + it.c1.h + ' ' + it.c1.m + ' (' + it.c1.s + '획·' + it.c1.e + ') + ' +
-            it.c2.h + ' ' + it.c2.m + ' (' + it.c2.s + '획·' + it.c2.e + ')</p>' +
-            '<div class="pill-row" style="margin-top: 8px;">' +
-            pills.map(function (p) { return '<span class="pill">' + p + '</span>'; }).join('') +
-            '</div></div>';
-        }).join('') +
-        '<div class="btn-stack" style="margin-top: 14px;"><button class="btn-outline" id="nmp-reroll">다른 이름 다시 뽑기</button>' +
-        '<p class="form-microcopy">후보는 획수·오행 기준이에요. 소리 내어 불러 보고, 성과 이어 읽었을 때 자연스러운지 꼭 확인하세요.</p></div>'
-      : '<p class="purpose-empty" style="margin: 20px;">조건에 맞는 조합을 찾지 못했어요. 성별을 바꾸거나 생일 없이 다시 시도해 보세요.</p>');
-    var again = $('#nmp-reroll');
-    if (again) again.addEventListener('click', runRec);
-  }
-  $('#nmp-run-rec').addEventListener('click', runRec);
-
-  /* ---------- 평가 ---------- */
-
-  var chosen = [null, null];
-  document.querySelectorAll('.nm-char-block').forEach(function (block) {
-    var idx = +block.getAttribute('data-idx');
-    var read = block.querySelector('.nm-read');
-    var strokes = block.querySelector('.nm-strokes');
-    var chips = block.querySelector('.nm-chips');
-    read.addEventListener('input', function () {
-      chosen[idx] = null;
-      strokes.value = '';
-      var v = read.value.trim();
-      if (!v) { chips.hidden = true; strokes.hidden = true; chips.innerHTML = ''; return; }
-      var list = NM.charsByReading(v);
-      chips.innerHTML = list.length
-        ? list.map(function (c, i) {
-            return '<button type="button" class="nm-chip" data-ci="' + i + '">' + c.h +
-              ' <small>' + c.s + '획 · ' + c.e + ' · ' + c.m + '</small></button>';
-          }).join('')
-        : '<span class="nm-none">목록에 없는 음이에요. 획수를 직접 넣으면 수리로 평가해요.</span>';
-      chips.hidden = false;
-      strokes.hidden = false;
-      chips.querySelectorAll('.nm-chip').forEach(function (chipBtn) {
-        chipBtn.addEventListener('click', function () {
-          var c = list[+chipBtn.getAttribute('data-ci')];
-          chosen[idx] = c;
-          strokes.value = c.s;
-          chips.querySelectorAll('.nm-chip').forEach(function (x) { x.classList.toggle('selected', x === chipBtn); });
-        });
-      });
-    });
-    strokes.addEventListener('input', function () { chosen[idx] = null; });
-  });
-
-  var GYEOK_ICON = { '대길': '◎', '길': '○', '평': '△', '흉': '✕' };
-
-  $('#nmp-run-eval').addEventListener('click', function () {
-    var sur = surname();
-    if (!sur) { toast('성씨를 선택하거나 직접 입력해 주세요.'); return; }
-    var chars = [], missing = false;
-    document.querySelectorAll('.nm-char-block').forEach(function (block) {
-      var idx = +block.getAttribute('data-idx');
-      var readV = block.querySelector('.nm-read').value.trim();
-      if (!readV) return;
-      var st = +block.querySelector('.nm-strokes').value;
-      if (chosen[idx]) chars.push(chosen[idx]);
-      else if (st) chars.push({ h: '', r: readV, s: st, e: null });
-      else missing = true;
-    });
-    if (missing || !chars.length) {
-      toast('이름 글자마다 한자를 고르거나 획수를 넣어주세요.');
-      return;
-    }
-    track('naming_eval', { page: 'standalone' });
-    var b = babyLack();
-    var ev = NM.evaluate(sur, chars, b ? b.lack : null);
-    var nameKor = sur.r + chars.map(function (c) { return c.r; }).join('');
-    var nameHan = chars.every(function (c) { return c.h; })
-      ? sur.h + chars.map(function (c) { return c.h; }).join('') : null;
-
-    $('#nmp-eval-result').innerHTML =
-      '<div class="char-hero" style="margin-top: 14px;">' +
-      '<div class="tj-code">' + esc(nameKor) + (nameHan ? ' (' + esc(nameHan) + ')' : '') + '</div>' +
-      '<div class="gh-score"><span class="t-score">' + ev.total + '</span>점</div>' +
-      '<div class="gh-tier">' + ev.tier + '</div>' +
-      '</div>' +
-      '<div class="card card-pad" style="margin-top: 14px;">' +
-      '<div class="section-head"><h3 class="section-title" style="font-size: 15px;">수리 사격 (81수리)</h3></div>' +
-      ev.gyeok.map(function (g) {
-        return '<div class="fortune-row"><span class="f-label" style="width: 88px;">' + g.name +
-          ' <small style="color: #9A8F7E;">' + g.desc + '</small></span>' +
-          '<span class="f-text"><b>' + GYEOK_ICON[g.su.tier] + ' ' + g.su.v + '수 · ' + g.su.tier + '</b>: ' +
-          g.su.label + '격</span></div>';
-      }).join('') +
-      '</div>' +
-      '<div class="card card-pad" style="margin-top: 14px;">' +
-      '<div class="section-head"><h3 class="section-title" style="font-size: 15px;">소리와 오행</h3></div>' +
-      '<p class="reading-body" style="margin-top: 10px;">' + ev.sound.line + '</p>' +
-      (ev.jawon.line ? '<p class="reading-body" style="margin-top: 8px;">' + ev.jawon.line + '</p>' : '') +
-      '<p class="reading-body" style="margin-top: 8px;">' + ev.eumyang.line + '</p>' +
-      ev.warns.map(function (w) { return '<p class="notice" style="margin-top: 10px;">' + w + '</p>'; }).join('') +
-      '</div>';
-    $('#nmp-eval-result').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-
-  /* ---------- 한자 사전 ---------- */
-
-  var dictEl = null; /* 오행 필터 */
-  var dictShown = 30;
-
-  $('#nmp-dict-els').innerHTML = '<button type="button" class="purpose-chip active" data-el="">전체</button>' +
-    EL_LIST.map(function (e) {
-      return '<button type="button" class="purpose-chip" data-el="' + e + '">' + e + '</button>';
-    }).join('');
-  $('#nmp-dict-els').querySelectorAll('[data-el]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      dictEl = b.getAttribute('data-el') || null;
-      dictShown = 30;
-      $('#nmp-dict-els').querySelectorAll('[data-el]').forEach(function (x) { x.classList.toggle('active', x === b); });
-      renderDict();
-    });
-  });
-  $('#nmp-dict-q').addEventListener('input', function () { dictShown = 30; renderDict(); });
-  $('#nmp-dict-more').addEventListener('click', function () { dictShown += 30; renderDict(); });
-
-  function renderDict() {
-    var q = $('#nmp-dict-q').value.trim();
-    var list = NM.HANJA.filter(function (c) {
-      if (dictEl && c.e !== dictEl) return false;
-      if (q && c.r.indexOf(q) < 0) return false;
-      return true;
-    });
-    /* 음 가나다 → 획수 순 */
-    list.sort(function (a, b) { return a.r === b.r ? a.s - b.s : (a.r < b.r ? -1 : 1); });
-    $('#nmp-dict-count').textContent = list.length + '자';
-    $('#nmp-dict-list').innerHTML = list.slice(0, dictShown).map(function (c) {
-      return '<div class="dict-item">' +
-        '<span class="dict-han">' + c.h + '</span>' +
-        '<span class="dict-main"><b>' + c.r + '</b> · ' + c.m +
-        ' <span class="dict-sub">' + c.s + '획' + (c.g === 'M' ? ' · 남아 어울림' : (c.g === 'F' ? ' · 여아 어울림' : '')) + '</span></span>' +
-        '<span class="dict-el">' + c.e + '</span>' +
-        '</div>';
-    }).join('') || '<p class="purpose-empty" style="margin: 14px 0;">해당하는 글자가 없어요. 다른 음이나 오행으로 찾아보세요.</p>';
-    $('#nmp-dict-more').hidden = list.length <= dictShown;
-  }
-  renderDict();
-})();
-</script>
+<script src="../js/name-data.js"></script>
+<script src="../js/name-check.js"></script>
 <script src="/js/pwa.js" defer></script>
 </body>
 </html>

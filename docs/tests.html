@@ -28,6 +28,7 @@
 <script src="js/naming.js"></script>
 <script src="js/shensha.js"></script>
 <script src="js/sinsal.js"></script>
+<script src="js/year2027.js"></script>
 <script>
 (function () {
   var M = window.Manseryeok, X = M._internals;
@@ -67,6 +68,14 @@
   check('신살 庚午 辛巳 庚辰 壬午 = 괴강만', stars('庚午', '辛巳', '庚辰', '壬午'), ['괴강살:day']);
   check('신살 甲戌 丙寅 甲午 = 년지 술은 일지 오의 화개, 일지 오는 홍염', stars('甲戌', '丙寅', '甲午', null), ['화개살:year', '홍염살:day']);
   check('신살 乙巳 戊子 壬寅 = 귀인·양인·문창·홍염·공망', stars('乙巳', '戊子', '壬寅', null), ['천을귀인:year,month', '양인살:month', '공망:year', '문창귀인:day', '홍염살:month']);
+  check('2027 칸 — 십성 열 가지 모두 돈·일 한 줄, 일지 열둘 모두 연애 한 줄', (function () {
+    var bad = [];
+    for (var i = 0; i < 60; i++) {
+      var y = window.Year2027.read({ pillars: { day: { stem: i % 10, branch: i % 12 } } });
+      if (!y.money || !y.work || !y.love || y.months.length !== 12 || y.months.some(function (m) { return !m.sip || !m.line; })) bad.push(i);
+    }
+    return bad;
+  })(), []);
   check('신살 말 — 별마다 글이 있다', Object.keys(window.Shensha.STARS).concat(Object.keys(window.Shensha.KO_ONLY)).filter(function (k) { return !window.Sinsal.STARS[k] || window.Sinsal.ORDER.indexOf(k) < 0; }), []);
 
   check('일주 2000-01-01 = 戊午', dayGanji(2000, 1, 1), '戊午');
@@ -318,7 +327,7 @@
     M.compute({ year: 2000, month: 1, day: 1, hour: 12, minute: 0, gender: 'F', applySolarTime: false, tzOffsetMinutes: -300 }).pillars.day.stem,
     tzA.pillars.day.stem);
   check('tz 오버라이드 시 한국 서머타임 경고 없음 (1988)',
-    M.compute({ year: 1988, month: 7, day: 1, hour: 12, minute: 0, gender: 'F', applySolarTime: false, tzOffsetMinutes: -300 }).time.dstEraWarning, false);
+    M.compute({ year: 1988, month: 7, day: 1, hour: 12, minute: 0, gender: 'F', applySolarTime: false, tzOffsetMinutes: -300 }).time.summerTime, false);
 
   /* ---- 17. 토정비결 ---- */
   var TJ = window.Tojeong;
@@ -365,10 +374,60 @@
   check('이름 추천: 부족 오행 우선 (첫 글자 수 기운)',
     nmRec.length > 0 && nmRec.every(function (it) { return it.c1.e === '수'; }), true);
 
-  document.getElementById('summary').textContent =
-    '결과: ' + passCount + ' PASS / ' + failCount + ' FAIL';
-  document.getElementById('summary').style.color = failCount ? '#ff7a6e' : '#7fd18a';
-  document.title = (failCount ? 'FAIL ' : 'PASS ') + '사주첩 엔진 테스트';
+  /* ---- 19. 서머타임 — IANA Asia/Seoul 시행 기간 안의 시각만 1시간을 뺀다 ---- */
+  function st(y, m, d, h, mi) { return M.compute({ year: y, month: m, day: d, hour: h, minute: mi || 0, gender: 'F', applySolarTime: true }); }
+  var s88 = st(1988, 7, 1, 10);
+  check('서머타임: 1988-07-01 10:00 → 8:28 진시', [s88.time.summerTime, s88.time.corrected.minOfDay, s88.pillars.hour.branch], [true, 8 * 60 + 28, 4]);
+  var w88 = st(1988, 12, 25, 10);
+  check('서머타임: 1988-12-25 은 기간 밖 → 9:28', [w88.time.summerTime, w88.time.corrected.minOfDay], [false, 9 * 60 + 28]);
+  check('서머타임: 1988년 시작·끝 새벽', [X.summerTimeMinutes(1988, 5, 8, 119), X.summerTimeMinutes(1988, 5, 8, 180), X.summerTimeMinutes(1988, 10, 9, 119), X.summerTimeMinutes(1988, 10, 9, 180)], [0, 60, 60, 0]);
+  check('서머타임: 열두 해의 첫날·전날·끝날·다음 날 (정오)', [[1948, 6, 1, 9, 12], [1949, 4, 3, 9, 10], [1950, 4, 1, 9, 9], [1951, 5, 6, 9, 8], [1955, 5, 5, 9, 8], [1956, 5, 20, 9, 29], [1957, 5, 5, 9, 21], [1958, 5, 4, 9, 20], [1959, 5, 3, 9, 19], [1960, 5, 1, 9, 17], [1987, 5, 10, 10, 10], [1988, 5, 8, 10, 8]].filter(function (p) {
+    var a = X.daysFromCivil(p[0], p[1], p[2]), b = X.daysFromCivil(p[0], p[3], p[4]);
+    return [[a - 1, 0], [a, 60], [b, 60], [b + (p[0] > 1980 ? 2 : 1), 0]].some(function (t) { var c = X.civilFromDays(t[0]); return X.summerTimeMinutes(c.y, c.m, c.d, 720) !== t[1]; });
+  }), []);
+  check('서머타임: 1952~54·1961·1986·1989년 여름은 없음', [1947, 1952, 1953, 1954, 1961, 1986, 1989].filter(function (y) { return X.summerTimeMinutes(y, 7, 1, 720); }), []);
+  var s57 = st(1957, 7, 1, 0, 30);
+  check('서머타임 + UTC+8:30: 1957-07-01 00:30 → 전날 23:28', [s57.time.offsetMinutes, s57.time.corrected.d, s57.time.corrected.minOfDay], [510, 30, 23 * 60 + 28]);
+  check('서머타임: 한국판과 UTC+10 을 고른 영문판의 네 기둥이 같다', JSON.stringify(M.compute({ year: 1988, month: 7, day: 1, hour: 10, minute: 0, gender: 'F', applySolarTime: false }).pillars),
+    JSON.stringify(M.compute({ year: 1988, month: 7, day: 1, hour: 10, minute: 0, gender: 'F', applySolarTime: false, tzOffsetMinutes: 600 }).pillars));
+
+  /* ---- 20. 절기 경계 안내 문장 ---- */
+  var ip = window.Interpret.termNotice(st(2000, 2, 4, 22, 30).jeolipWarning);
+  check('절기 안내: 입춘 뒤 — "뒤라", 년주와 월주', [ip.indexOf('시간 뒤라,') > 0, ip.indexOf('년주와 월주가') > 0, ip.indexOf('뒤이라') < 0], [true, true, true]);
+  check('절기 안내: 입춘 밖은 월주만', window.Interpret.termNotice({ term: '경칩', side: 'before', hours: 1.2 }), '절기 경계에 가까운 출생이에요. 경칩 들기 약 1.2시간 전이라, 출생 시각이 조금만 달라도 월주가 바뀔 수 있어요.');
+
+  function finish() {
+    document.getElementById('summary').textContent =
+      '결과: ' + passCount + ' PASS / ' + failCount + ' FAIL';
+    document.getElementById('summary').style.color = failCount ? '#ff7a6e' : '#7fd18a';
+    document.title = (failCount ? 'FAIL ' : 'PASS ') + '사주첩 엔진 테스트';
+  }
+
+  /* ---- 21. 뒤로 가기 — 첫 화면을 틀에 띄워 결과까지 갔다가 되돌아온다. 이 기기에 저장된 사주는 끝나고 되돌려 놓는다 ---- */
+  var keep = {}, k0;
+  try { for (var li = 0; li < localStorage.length; li++) { k0 = localStorage.key(li); keep[k0] = localStorage.getItem(k0); } } catch (e) { /* 무시 */ }
+  var fr = document.createElement('iframe');
+  fr.style.cssText = 'width:360px;height:640px;border:0;opacity:.01;position:fixed;right:0;bottom:0;pointer-events:none';
+  function until(ok, next) { var t0 = Date.now(); (function poll() { var v = false; try { v = ok(); } catch (e) { /* 아직 */ } if (v || Date.now() - t0 > 15000) next(!!v); else setTimeout(poll, 100); })(); }
+  fr.onload = function () {
+    fr.onload = null;
+    var W = fr.contentWindow, on = function (id) { return W.document.querySelector('#view-' + id).classList.contains('active'); }, url = W.location.href;
+    try { Object.defineProperty(W, 'indexedDB', { value: undefined }); } catch (e) { /* 알림용 복사본은 건드리지 않는다 */ }
+    W.document.querySelector('#in-year').value = '1988';
+    W.document.querySelector('#saju-form').requestSubmit();
+    until(function () { return on('result'); }, function (a) {
+      check('뒤로 가기: 결과가 열리고 주소에 생일이 없다', [a, W.location.href === url, JSON.stringify(W.history.state).indexOf('1988') < 0], [true, true, true]);
+      W.history.back();
+      until(function () { return on('home'); }, function (b) {
+        check('뒤로 가기: 결과에서 생일 입력 화면으로', [b, W.document.querySelector('#in-year').value], [true, '1988']);
+        try { localStorage.clear(); Object.keys(keep).forEach(function (k) { localStorage.setItem(k, keep[k]); }); } catch (e) { /* 무시 */ }
+        fr.remove();
+        finish();
+      });
+    });
+  };
+  fr.src = 'index.html';
+  document.body.appendChild(fr);
 })();
 </script>
 </body>

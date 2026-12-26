@@ -265,6 +265,7 @@
 </div>
 
 <script src="../js/manseryeok.js"></script>
+<script src="../js/kr-clock.js"></script>
 <script src="../js/gunghap.js"></script>
 <script src="../js/en-pillar-slugs.js"></script>
 <script src="../js/en-cards.js"></script>
@@ -409,6 +410,10 @@
   $('#en-no-time').addEventListener('change', function () {
     $('#en-time-wrap').hidden = this.checked;
   });
+
+  if (window.KrClock) window.KrClock($('#en-tz'), ['#en-year', '#en-month', '#en-day', '#en-hour', '#en-min', '#en-no-time'].map(function (q) { return $(q); }), function () {
+    return { y: +$('#en-year').value, m: +$('#en-month').value, d: +$('#en-day').value, h: +$('#en-hour').value, mi: +$('#en-min').value, unknown: $('#en-no-time').checked };
+  }, 'ja');
 
   /* ---------- Cast ---------- */
 

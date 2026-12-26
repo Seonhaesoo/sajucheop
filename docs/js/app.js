@@ -61,7 +61,48 @@
     }
   }
 
+  /* 뒤로 가기 — 화면을 넘길 때마다 방문 기록을 한 칸 쌓는다(2026-12-26). 주소는 그대로 두고, 기록에는 화면 이름과 번호만 담는다.
+   * 생일은 기록에도 주소에도 넣지 않고 이 화면의 메모리(snaps)에만 둔다. 새로고침 뒤 돌아온 칸은 볼 사주가 없으니 첫 화면으로. */
+  var snaps = [], popping = false, started = false, loadId = String(Date.now());
+  function noteView(name) {
+    if (popping) return;
+    var st = history.state, now = st && st.sajuView ? st : null;
+    if (now && now.sajuView === name && snaps[now.n]) { snaps[now.n] = viewSnap(); return; }
+    var push = started && now;
+    var n = push ? snaps.length : now && started ? now.n : snaps.length;
+    snaps[n] = viewSnap();
+    try { history[push ? 'pushState' : 'replaceState']({ sajuView: name, n: n, load: loadId, from: push ? now.sajuView : null }, ''); } catch (e) { /* 무시 */ }
+    started = true;
+  }
+  function viewSnap() { return { p: state.lastInput ? currentProfileSnapshot() : null, other: !!state.other, family: !!state.family }; }
+  window.addEventListener('popstate', function (e) {
+    var st = e.state;
+    if (!st || !st.sajuView) return;
+    var s = st.load === loadId ? snaps[st.n] : null, name = st.sajuView;
+    popping = true;
+    try {
+      if (!s) { if (!/^(home|taegil)$/.test(name)) name = 'home'; }
+      else {
+        if (s.p && (!state.lastInput || bookKeyOf(s.p) !== bookKeyOf(currentProfileSnapshot()))) {   /* 그 칸에서 보던 사람으로 */
+          var mine = mineProfile();
+          fillFormFromProfile(s.p);
+          state.quietCompute = true;
+          try { runCompute(s.other); } finally { state.quietCompute = false; }
+          if (s.other && mine) fillFormFromProfile(mine);
+        }
+        setFamily(s.family);
+      }
+      showView(name);
+    } finally { popping = false; }
+  });
+  /* 화면 안의 뒤로 단추 — 바로 앞 칸이 그 화면이면 방문 기록을 되돌린다 */
+  function goBack(name) {
+    var st = history.state;
+    if (st && st.sajuView && st.from === name) history.back(); else showView(name);
+  }
+
   function showView(name) {
+    noteView(name);
     document.querySelectorAll('.view').forEach(function (v) {
       v.classList.remove('active', 'animate-in');
     });
@@ -154,7 +195,8 @@
     $('#saju-form').addEventListener('submit', function (e) {
       e.preventDefault();
       state.cineNext = true;   /* 직접 '명식 세우기'를 눌렀을 때만 펼침 연출 (js/cinema.js) */
-      try { runCompute(); } finally { state.cineNext = false; }
+      state.quietCompute = !!state.family;     /* 가족·친구 것을 볼 때는 저장된 내 사주를 덮지 않는다 */
+      try { runCompute(!!state.family); } finally { state.cineNext = false; state.quietCompute = false; }
     });
   }
 
@@ -173,7 +215,9 @@
     $('#time-note').hidden = !on;
   }
 
-  function runCompute() {
+  /* other — 내가 아닌 사람의 사주를 보는 중(말만 달라진다) */
+  function runCompute(other) {
+    state.other = !!other;
     var unknown = isUnknownTime();
     var timeVal = $('#in-time').value || '12:00';
     var parts = timeVal.split(':');
@@ -214,7 +258,7 @@
       renderDaeun(result);
       renderToday(result);
       renderCalendar();
-      updateBookAddButton();
+      renderKeep();
       track('saju_compute', { unknown_time: input.unknownTime ? 1 : 0, cal: calInfo ? 'lunar' : 'solar' });
       if (state.invite && !state.quietCompute) {
         var partnerResult = M.compute(state.invite);
@@ -413,13 +457,13 @@
   function openQuickGo(go) {
     var q = quickFromHash();
     try { if (!q) q = JSON.parse(localStorage.getItem('sajucheop.quick.v1') || 'null'); localStorage.removeItem('sajucheop.quick.v1'); } catch (e) { /* 무시 */ }
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
     if (!q || !q.year || Date.now() - (q.ts || 0) > 30 * 60 * 1000) return false;
     /* 2026-12-24 생일첩·꿈첩에서 온 생일은 남의 생일일 수 있다 — 저장된 내 사주가 있으면 덮지 않고 보기만 하고, 입력 폼도 내 정보로 되돌린다 */
     var mine = q.from ? (bookSelf() || loadProfile()) : null;
     fillFormFromProfile(q);
     state.quietCompute = !!mine;
-    runCompute();
+    runCompute(!!mine);
     state.quietCompute = false;
     if (mine) fillFormFromProfile(mine);
     if (!state.result) return false;
@@ -500,37 +544,96 @@
     var idx = bookIndexOf(list, snap);
     if (idx >= 0) {
       if (snap.name) { list[idx].name = snap.name; saveBookList(list); }
-      toast('이미 첩에 있는 명식이에요.');
+      toast('이미 기억하고 있어요.');
     } else {
       if (list.length >= BOOK_MAX) {
         toast('첩이 가득 찼어요 (최대 ' + BOOK_MAX + '명). 홈에서 하나 빼고 다시 끼워주세요.');
         return;
       }
-      if (!list.length) snap.self = true;
+      if (!state.other && !list.some(function (b) { return b.self; })) snap.self = true;
       list.push(snap);
       saveBookList(list);
       track('book_add', { count: list.length });
-      toast((snap.name ? snap.name + ' 님을' : '이 명식을') + ' 첩에 끼웠어요. 홈에서 오늘 흐름을 한눈에 볼 수 있어요.');
+      toast((snap.name ? snap.name + ' 님을' : '이 명식을') + ' 기억해 둘게요.');
     }
     renderBook();
-    updateBookAddButton();
+    renderKeep();
   }
 
   function removeFromBook(id) {
     saveBookList(loadBook().filter(function (b) { return b.id !== id; }));
     renderBook();
-    updateBookAddButton();
+    renderKeep();
     renderResumeChip();
-    toast('첩에서 뺐어요.');
+    toast('이 기기에서 지웠어요.');
   }
 
-  function updateBookAddButton() {
-    var btn = $('#btn-book-add');
+  /* 결과의 '기억하기' 칸 — 누르면 명식첩(이 기기)에 넣고, 다시 누르면 지운다 */
+  function renderKeep() {
+    var btn = $('#r-keep-btn');
     if (!btn) return;
-    var snap = currentProfileSnapshot();
-    var inBook = snap && bookIndexOf(loadBook(), snap) >= 0;
-    btn.textContent = inBook ? '첩에 있어요' : '첩에 끼워 두기';
-    btn.disabled = !!inBook;
+    var snap = currentProfileSnapshot(), list = loadBook();
+    var at = snap ? bookIndexOf(list, snap) : -1;
+    btn.setAttribute('aria-pressed', at >= 0 ? 'true' : 'false');
+    btn.querySelector('span').textContent = at >= 0 ? '기억하는 중' : '기억하기';
+    $('#r-keep-note').textContent = at >= 0 ? '이 기기에만 저장했어요. 다시 누르면 지워요.' : '기억해 두면 이름만 눌러 다시 볼 수 있어요. 이 기기에만 저장돼요.';
+    var others = list.filter(function (b, i) { return i !== at; });
+    $('#r-people').innerHTML = others.map(function (b) {
+      return '<button type="button" data-id="' + G.escapeHtml(b.id) + '">' + G.escapeHtml(b.name || (b.year + '년생')) + (b.self ? '<i>나</i>' : '') + '</button>';
+    }).join('');
+    $('#r-people').hidden = !others.length;
+  }
+
+  function toggleKeep() {
+    var snap = currentProfileSnapshot(), list = loadBook();
+    var at = snap ? bookIndexOf(list, snap) : -1;
+    if (at < 0) { addToBook(); return; }
+    var saved = loadProfile();
+    if (saved && bookKeyOf(saved) === bookKeyOf(snap)) clearProfile();   /* 다음에 열 때 채워 두는 값도 같이 지운다 */
+    removeFromBook(list[at].id);
+    $('#me-today').hidden = true;
+  }
+
+  /* 가족·친구 것도 보기 — 빈 입력 칸으로 돌아가되 내 사주는 그대로 둔다 */
+  function mineProfile() { return bookSelf() || state.mine || loadProfile(); }
+
+  function startFamily() {
+    if (!state.other) state.mine = currentProfileSnapshot();
+    track('family_start');
+    $('#in-name').value = '';
+    $('#me-today').hidden = true;
+    setFamily(true);
+    showView('home');
+    $('#fam-banner').scrollIntoView({ block: 'start' });
+  }
+
+  function setFamily(on) {
+    if (state.invite) return;
+    state.family = !!on;
+    $('#fam-banner').hidden = !on;
+    $('#fam-back').hidden = !mineProfile();
+    if (on) $('#resume-chip').hidden = true; else renderResumeChip();
+    $('#btn-submit-label').textContent = on ? '이 사람 사주 보기' : '내 사주 풀어보기';
+  }
+
+  function openMyResult() {
+    var p = state.mine || mineProfile();
+    setFamily(false);
+    if (!p) return;
+    fillFormFromProfile(p);
+    state.quietCompute = true;
+    runCompute();
+    state.quietCompute = false;
+  }
+
+  /* 가족·친구 결과에서 바로 나와의 궁합 */
+  function gunghapWithMe() {
+    var p = mineProfile();
+    if (!p || !state.result) return;
+    renderGunghap(state.result, M.compute(profileInput(p)), state.name || '상대', p.name || '나');
+    state.gunghapUrl = location.origin + location.pathname + '#g=' + G.encodePair(Object.assign({ name: state.name }, state.lastInput), Object.assign({ name: p.name || '' }, profileInput(p)));
+    updateGunghapButtons('other');
+    showView('gunghap');
   }
 
   function renderBook() {
@@ -580,30 +683,30 @@
     });
   }
 
-  function openBookEntry(b) {
+  function openBookEntry(b, view) {
     track('book_open');
     var my = bookSelf() || loadProfile();
     fillFormFromProfile(b);
     state.quietCompute = true;
-    runCompute();
+    runCompute(!b.self);
     state.quietCompute = false;
     /* 입력 폼은 항상 내 정보로 되돌림 */
     if (my) fillFormFromProfile(my);
-    if (state.result) showView('today');
+    if (state.result) showView(view || 'today');
   }
 
   /* ---------- 결과 렌더 ---------- */
 
   function renderResult(r) {
     var inp = r.input;
-    $('#r-name').textContent = state.name ? state.name + ' 님의 사주' : '나의 사주';
+    $('#r-name').textContent = state.name ? state.name + ' 님의 사주' : state.other ? inp.year + '년생의 사주' : '나의 사주';
 
     var birthBits = [
       birthDateText(inp) + (inp.unknownTime ? '' : ' ' + fmtTime(inp.hour * 60 + inp.minute)),
       state.calInfo ? null : '양력',
       inp.gender === 'F' ? '여성' : '남성'
     ].filter(Boolean);
-    if (!inp.unknownTime && r.time.solarCorrectionMin !== 0) {
+    if (!inp.unknownTime && (r.time.solarCorrectionMin !== 0 || r.time.summerTime)) {
       birthBits.push('보정 ' + fmtTime(r.time.corrected.minOfDay));
     }
     $('#r-birth').textContent = birthBits.join(' · ');
@@ -623,14 +726,10 @@
     /* 알림 */
     var notices = [];
     if (r.jeolipWarning) {
-      var w = r.jeolipWarning;
-      var hrs = Math.max(1, Math.round(w.hours * 10) / 10);
-      notices.push('절기 경계에 가까운 출생이에요. ' + w.term + ' ' +
-        (w.side === 'before' ? '들기 약 ' + hrs + '시간 전' : '든 지 약 ' + hrs + '시간 뒤') +
-        '이라, 출생 시각이 조금만 달라도 월주가 바뀔 수 있어요.');
+      notices.push(I.termNotice(r.jeolipWarning));
     }
-    if (r.time.dstEraWarning) {
-      notices.push('출생 연도에 서머타임이 시행됐어요. 당시 시계가 1시간 빨랐다면 실제 출생 시각은 표기보다 1시간 이른 시각이에요.');
+    if (r.time.summerTime && !inp.unknownTime) {
+      notices.push('그때가 서머타임 기간이라 1시간 당겨 계산했어요.');
     }
     if (r.time.yajasi) {
       notices.push('23시 이후 출생이라 야자시 기준(시주는 다음 날 천간)으로 계산했어요.');
@@ -639,12 +738,12 @@
     if (inp.unknownTime && !r.jeolipWarning) {
       try {
         var MI = M._internals;
-        var jd0 = MI.daysFromCivil(inp.year, inp.month, inp.day) + MI.JDN_EPOCH - 0.5 - 9 / 24;
+        var jd0 = MI.daysFromCivil(inp.year, inp.month, inp.day) + MI.JDN_EPOCH - 0.5 - r.time.offsetMinutes / 1440;
         var n360 = function (x) { return ((x % 360) + 360) % 360; };
         var mIdx0 = Math.floor(n360(MI.solarLongitude(jd0) - 315) / 30);
         var mIdx1 = Math.floor(n360(MI.solarLongitude(jd0 + 1) - 315) / 30);
         if (mIdx0 !== mIdx1) {
-          notices.push('태어난 날은 절기가 바뀌는 날이에요. 출생 시각을 몰라서, 실제 시각이 절기 전이었는지 후였는지에 따라 월주가 달라질 수 있어요.');
+          notices.push('태어난 날은 절기가 바뀌는 날이에요. 출생 시각을 몰라서, 실제 시각이 절기 전이었는지 후였는지에 따라 ' + (mIdx1 === 0 ? '년주와 월주가' : '월주가') + ' 달라질 수 있어요.');
         }
       } catch (e) { /* 무시 */ }
     }
@@ -707,27 +806,31 @@
       '<span>' + (r.season ? r.season.name + '생 · <b>' + { '봄': '나무', '여름': '불', '가을': '쇠', '겨울': '물' }[r.season.name] + ' 기운이 센 철</b>' : '계절 ─') + '</span>' +
       (iljuSlug ? '<a href="ilju/' + iljuSlug + '/">' + iljuName.kor + '일주 사전 →</a>' : '<span>' + iljuName.kor + '일주</span>');
 
-    /* 한눈에 보는 나 — 아래 일간 풀이·오행 균형에 있는 말을 세 줄로 모은 것(새 해석 없음) */
-    var ilganT = I.ilganText(me.han);
+    /* 한눈에 보기 — 아래 일간 풀이·오행 균형에 있는 말을 그림 한 줄과 쉬운 한 문장으로 모은 것(새 해석 없음) */
     var EL_WORD = { '목': '나무', '화': '불', '토': '흙', '금': '쇠', '수': '물' };
-    var elMin = Math.min.apply(null, EL_ORDER.map(function (e) { return r.elements[e]; }));
-    var lowEls = EL_ORDER.filter(function (e) { return r.elements[e] === elMin; });
-    var lowText = lowEls.map(function (e) { return '<strong>' + EL_HAN[e] + ' ' + EL_WORD[e] + '</strong>'; }).join(' · ');
+    var EL_FILL = { '목': '계획을 세우고 꾸준히 배우면', '화': '감정과 성과를 밖으로 꺼내 보이면', '토': '생활을 규칙적으로 하면', '금': '벌인 일을 끝맺고 정리하면', '수': '충분히 쉬고 깊이 공부하면' };
+    var EL_EASE = { '목': '벌인 일을 거두는 데 마음을 쓰면 좋아요.', '화': '속도 조절이 숙제예요.', '토': '변화 앞에서 조금 가볍게 움직여 보세요.', '금': '말을 부드럽게 하면 더 좋아요.', '수': '생각이 길어져 때를 놓치지 않게 하세요.' };
+    var elN = r.elements;
+    var many = EL_ORDER.filter(function (e) { return elN[e] >= 3; }), none = EL_ORDER.filter(function (e) { return elN[e] === 0; });
+    var elWords = function (list, a, b) { var t = list.map(function (e) { return EL_WORD[e]; }).join('·'); return '<strong>' + t + '</strong>' + josa(t, a, b); };
+    var elSay = many.length && none.length ? elWords(many, '이', '가') + ' 많고 ' + elWords(none, '이', '가') + ' 없어요. '
+      : many.length ? elWords(many, '이', '가') + ' 많아요. '
+      : none.length ? elWords(none, '이', '가') + ' 없어요. ' : '다섯 기운이 고르게 있어요. 어디서나 무난하게 적응하는 편이에요.';
+    elSay += none.length ? EL_FILL[none[0]] + ' 빈자리가 채워져요.' : many.length ? EL_EASE[many[0]] : '';
     $('#r-glance').innerHTML =
-      '<div class="lab">한눈에 보는 나</div>' +
-      '<div class="gl-r"><b>나는</b><span><strong>' + ilganT.title + '</strong></span></div>' +
-      '<div class="gl-r"><b>두드러진 기운</b><span>' + I.elementHeadline(r) + '</span></div>' +
-      '<div class="gl-r"><b>' + (elMin === 0 ? '비어 있는 기운' : '가장 적은 기운') + '</b><span>' + lowText + (elMin === 0 ? ' — 하나도 없어요' : ' — ' + elMin + '개') + '</span></div>';
-    /* 2027년 — 한 줄은 10년 운 화면의 해마다 흐름(SEUN_TEXT)과 같은 말. 새해 전에는 남은 날을 센다 */
-    var td = todayDateParts(), left = Math.round((Date.UTC(2027, 0, 1) - Date.UTC(td.y, td.m - 1, td.d)) / 864e5);
-    $('#r-ny').href = iljuSlug ? '2027/ilju/' + iljuSlug + '/' : '2027/';
-    $('#r-ny').innerHTML = '<i aria-hidden="true">未</i><small>' + (left > 0 && left <= 31 ? '새해까지 ' + left + '일 · ' : '') + '2027 신년운세</small>' +
-      '<b>나에게 2027년은 <span>' + SEUN_TEXT[M.sipseongOf(p.day.stem, 3)] + '</span></b>' +
-      '<span>' + (inp.year > td.y - 14 ? '' : '돈·일·배우자와 ') + '좋은 달, 조심할 달 보기 →</span>';
+      '<div class="lab">타고난 모습</div>' +
+      '<p class="gl-t">' + I.ilganText(me.han).title + '</p>' +
+      '<p class="gl-s">' + C.of(me.han).essence + '</p>' +
+      '<div class="gl-el">' + EL_ORDER.map(function (e) {
+        return '<span class="' + (elN[e] ? 'on' : '') + (elN[e] >= 3 ? ' big' : '') + '" style="--c:var(' + EL_VAR[e] + ')"><b>' + elN[e] + '</b><small>' + EL_WORD[e] + '</small></span>';
+      }).join('') + '</div>' +
+      '<p class="gl-n">' + elSay + '</p>';
+    renderYear(r, iljuSlug, iljuName.kor);
     $('#r-go').innerHTML =
       '<a class="go-t" href="tojeong/"><i>卦</i><b>2027 토정비결</b><span>144괘로 보는 새해 신수</span></a>' +
       '<button type="button" class="go-t" data-go="daeun"><i>運</i><b>10년 대운</b><span>지금 어느 운에 있나</span></button>' +
-      '<button type="button" class="go-t" data-go="gunghap"><i>緣</i><b>궁합 보기</b><span>상대에게 링크 보내기</span></button>' +
+      (state.other && mineProfile() ? '<button type="button" class="go-t" data-go="withme"><i>緣</i><b>나와 궁합 보기</b><span>둘이 몇 점인지 바로</span></button>'
+        : '<button type="button" class="go-t" data-go="gunghap"><i>緣</i><b>궁합 보기</b><span>상대에게 링크 보내기</span></button>') +
       '<button type="button" class="go-t" data-go="today"><i id="go-today-han">日</i><b>오늘의 운세</b><span id="go-today-sub">오늘 나와 맞는지</span></button>';
 
     renderWorry(r, iljuSlug, iljuName.kor);
@@ -795,8 +898,40 @@
     }
   }
 
+  /* ---------- 2027년 칸 — 좋은 달·조심할 달, 돈·일·연애 한 줄 (js/year2027.js) ---------- */
+  function renderYear(r, slug, iljuKor) {
+    var box = $('#r-ny');
+    if (!box || !window.Year2027) return;
+    var td = todayDateParts(), left = Math.round((Date.UTC(2027, 0, 1) - Date.UTC(td.y, td.m - 1, td.d)) / 864e5);
+    var Y = window.Year2027.read(r), child = r.input.year > td.y - 14;   /* 어린아이에게 돈·직장·연애 이야기는 맞지 않아 달만 */
+    var pick = function (tone) { return window.Year2027.names(Y.months.filter(function (m) { return m.tone === tone; })); };
+    var rows = child ? [] : [['돈', Y.money], ['일', Y.work], ['연애·가정', Y.love]];
+    /* 큰 한 줄은 10년 운 화면의 해마다 흐름(SEUN_TEXT)과 같은 말. 새해 전에는 남은 날을 센다 */
+    box.innerHTML = '<div class="ry-top"><i aria-hidden="true">未</i><small>' + (left > 0 && left <= 31 ? '새해까지 ' + left + '일 · ' : '') + '2027 신년운세</small>' +
+      '<b>' + (state.other ? '2027년은 ' : '나에게 2027년은 ') + '<span>' + SEUN_TEXT[Y.sip] + '</span></b></div>' +
+      '<div class="ry-sum"><span class="good"><small>좋은 달</small><b>' + (pick('good') || '고르게 무난해요') + '</b></span>' +
+      '<span class="warn"><small>조심할 달</small><b>' + (pick('warn') || '없어요') + '</b></span></div>' +
+      '<div class="wr-months ry-months" role="group" aria-label="2027년 열두 달">' + Y.months.map(function (m, i) {
+        return '<button type="button" class="' + m.tone + '" data-i="' + i + '" aria-pressed="false">' + (m.next ? '<small>28년</small>' : '') + m.m + '월</button>';
+      }).join('') + '</div><p class="ry-month" aria-live="polite"></p>' +
+      (rows.length ? '<dl class="ry-rows">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '') +
+      '<a class="ry-more" href="' + (slug ? '2027/ilju/' + slug + '/' : '2027/') + '">' + (slug ? iljuKor + '일주의 2027년 더 보기' : '2027년 운세 더 보기') + ' →</a>';
+    var show = function (i) {
+      var m = Y.months[i];
+      box.querySelectorAll('.ry-months button').forEach(function (x, k) { x.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      box.querySelector('.ry-month').innerHTML = '<b>' + (m.next ? '2028년 ' : '') + m.m + '월 · ' + m.sip + '</b> <small>' + m.range + '</small><br>' + m.line;
+    };
+    box.querySelector('.ry-months').onclick = function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      show(+b.getAttribute('data-i'));
+      track('result_ny_month');
+    };
+    show(td.y === 2027 && td.m > 1 ? td.m - 2 : td.y === 2028 && td.m === 1 ? 11 : 0);   /* 올해가 아니면 첫 달(2월)부터 */
+  }
+
   /* ---------- 고민별 바로 보기 (2026-12-26) ----------
-   * 연애·돈·일·건강·2027년 단추를 누르면 그 자리에서 답을 편다. 새 풀이는 없다 —
+   * 연애·돈·일·건강 단추를 누르면 그 자리에서 답을 편다. 새 풀이는 없다 —
    * 60일주 사전(ilju/), 일주별 2027(2027/ilju/), 띠별 2027(2027/ddi/) 페이지의 해당 문단을 누를 때만 읽어 온다.
    * 생일·이름은 보내지 않는다(주소에는 일주·띠 이름만). 페이지를 못 읽으면 그 페이지로 가는 링크만 보여 준다. */
   var WORRY_DOC = {};
@@ -822,22 +957,6 @@
     }
     return out;
   }
-  function worryMonths(doc) {
-    var list = [];
-    doc.querySelectorAll('.ny-months > li').forEach(function (li) {
-      var head = li.querySelector('.ny-m-head'), tag = li.querySelector('.ny-tag');
-      var m = head && /(\d+)월/.exec(head.textContent), day = head && head.querySelector('small');
-      var sip = li.querySelector('.ny-sip'), line = li.querySelector('.ny-m-line');
-      if (!m || !tag || !line) return;
-      list.push({
-        m: +m[1], next: /2028/.test(head.textContent), range: day ? day.textContent : '',
-        tone: tag.classList.contains('good') ? 'good' : tag.classList.contains('warn') || /파|원진/.test(tag.textContent) ? 'warn' : 'flat',   /* 파·원진도 그 페이지의 '조심할 달' 기준에 든다 */
-        sip: sip ? sip.textContent.split('·').pop().trim() : '', line: line.textContent.trim()
-      });
-    });
-    return list.length === 12 ? list : [];
-  }
-
   function renderWorry(r, slug, iljuKor) {
     var box = $('#r-worry');
     if (!box) return;
@@ -853,8 +972,7 @@
       { k: 'love', t: '연애·결혼', more: 'year', parts: [[me, 'ilju', /^연애와 배우자/, 1], [yr, 'year', /배우자·가정/, 1]] },
       { k: 'money', t: '돈', more: 'year', parts: [[yr, 'year', /^재물운/, 2]] },
       { k: 'work', t: '일·직장', more: 'year', parts: [[me, 'ilju', /^일과 재물/, 1], [yr, 'year', /^직장·사업운/, 1]] },
-      { k: 'health', t: '건강', more: 'ddi', parts: [[ddi + '의 2027년', 'ddi', /^건강운/, 1]], note: '몸이 불편하면 운세보다 병원이 먼저예요.' },
-      { k: 'year', t: '2027년 열두 달', more: 'year', months: true, parts: [] }
+      { k: 'health', t: '건강', more: 'ddi', parts: [[ddi + '의 2027년', 'ddi', /^건강운/, 1]], note: '몸이 불편하면 운세보다 병원이 먼저예요.' }
     ];
     box.innerHTML = '<div class="lab">요즘 뭐가 제일 궁금하세요?</div><div class="wr-btns">' +
       ITEMS.map(function (it) { return '<button type="button" data-k="' + it.k + '" aria-expanded="false" aria-controls="r-worry-out">' + it.t + '</button>'; }).join('') +
@@ -865,23 +983,6 @@
       return (it.k === 'love' ? '<a class="wr-more" href="gunghap/#g2">두 사람 생일로 궁합 보기 →</a><br>' : '') +
         '<a class="wr-more" href="' + U[it.more] + '">' + (it.more === 'ddi' ? ddi : iljuKor + '일주') + ' 2027년 운세 전체 보기 →</a>';
     }
-    function showMonths(it, list) {
-      out.innerHTML = '<p class="wr-key"><i class="good"></i>좋은 달<i class="warn"></i>조심할 달<i class="flat"></i>무난한 달</p>' +
-        '<div class="wr-months">' + list.map(function (m, i) {
-          return '<button type="button" class="' + m.tone + '" data-i="' + i + '" aria-pressed="false">' + (m.next ? '<small>28년</small>' : '') + m.m + '월</button>';
-        }).join('') + '</div><div class="wr-month"></div>' + moreLink(it);
-      function pick(i) {
-        var m = list[i];
-        out.querySelectorAll('.wr-months button').forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-        out.querySelector('.wr-month').innerHTML = '<b>' + G.escapeHtml((m.next ? '2028년 ' : '') + m.m + '월 · ' + m.sip) + '</b><small>' + G.escapeHtml(m.range) + '</small><p>' + G.escapeHtml(m.line) + '</p>';
-      }
-      out.querySelector('.wr-months').addEventListener('click', function (e) {
-        var b = e.target.closest('button');
-        if (b) pick(+b.getAttribute('data-i'));
-      });
-      pick(0);
-    }
-
     box.querySelector('.wr-btns').addEventListener('click', function (e) {
       var b = e.target.closest('button');
       if (!b) return;
@@ -892,13 +993,10 @@
       if (!open) return;
       track('result_worry', { k: k });
       out.innerHTML = '<p class="wr-wait">불러오는 중이에요…</p>';
-      var jobs = it.months
-        ? worryDoc(U.year).then(function (d) { return worryMonths(d); })
-        : Promise.all(it.parts.map(function (p) { return worryDoc(U[p[1]]).then(function (d) { return { h: p[0], ps: worryParas(d, p[2], p[3]) }; }); }));
+      var jobs = Promise.all(it.parts.map(function (p) { return worryDoc(U[p[1]]).then(function (d) { return { h: p[0], ps: worryParas(d, p[2], p[3]) }; }); }));
       jobs.then(function (got) {
         if (open !== k) return;
-        if (it.months && got.length) { showMonths(it, got); return; }
-        var rows = it.months ? [] : got.filter(function (g) { return g.ps.length; });
+        var rows = got.filter(function (g) { return g.ps.length; });
         if (!rows.length) throw new Error('worry empty');
         out.innerHTML = rows.map(function (g) {
           return '<h3>' + g.h + '</h3>' + g.ps.map(function (t) { return '<p>' + G.escapeHtml(t) + '</p>'; }).join('');
@@ -1086,7 +1184,7 @@
     $('#invite-banner').hidden = true;
     $('#btn-submit-label').textContent = '내 사주 풀어보기';
     document.body.classList.remove('invite-mode');
-    try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
+    try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
   }
 
   function renderGunghap(partnerResult, myResult, partnerName, myName) {
@@ -1139,77 +1237,7 @@
   }
 
   /* 궁합 점수 카드 (1080×1920 · 스토리용) — 링크 바이럴의 이미지 짝꿍 */
-  function buildGunghapCard() {
-    var g = state.gunghapCard;
-    var fonts = ['600 190px ' + SERIF_STACK, '600 280px ' + SERIF_STACK, '600 56px ' + SERIF_STACK,
-      '600 44px ' + SERIF_STACK, '400 34px ' + SANS_STACK, '700 32px ' + SANS_STACK];
-    return Promise.all(fonts.map(function (ff) {
-      return document.fonts.load(ff, '사주첩四柱궁합' + g.aHan + g.bHan);
-    })).catch(function () {}).then(function () {
-      var cv = document.createElement('canvas');
-      cv.width = 1080; cv.height = 1920;
-      var ctx = cv.getContext('2d');
-      ctx.fillStyle = '#F6F1E8'; ctx.fillRect(0, 0, 1080, 1920);
-      ctx.strokeStyle = '#211C15'; ctx.lineWidth = 4; ctx.strokeRect(36, 36, 1008, 1848);
-      ctx.strokeStyle = '#D8CDB9'; ctx.lineWidth = 1.5; ctx.strokeRect(56, 56, 968, 1808);
-      ctx.textAlign = 'center';
-      ctx.fillStyle = '#B8382D';
-      rr(ctx, 498, 110, 84, 84, 14); ctx.fill();
-      ctx.fillStyle = '#F6F1E8';
-      ctx.font = '600 30px ' + SERIF_STACK;
-      ctx.fillText('四', 540, 148); ctx.fillText('柱', 540, 184);
-      ctx.fillStyle = '#B8382D';
-      ctx.font = '700 32px ' + SANS_STACK;
-      try { ctx.letterSpacing = '8px'; } catch (e) { /* 무시 */ }
-      ctx.fillText('두 사람의 궁합', 548, 268);
-      try { ctx.letterSpacing = '0px'; } catch (e) { /* 무시 */ }
-
-      /* 이름 */
-      ctx.fillStyle = '#211C15';
-      ctx.font = '600 56px ' + SERIF_STACK;
-      ctx.fillText(g.bName + '  ×  ' + g.aName, 540, 400);
-
-      /* 두 일간 한자 */
-      ctx.font = '600 190px ' + SERIF_STACK;
-      ctx.fillStyle = CARD_EL_COLOR[g.bEl];
-      ctx.fillText(g.bHan, 330, 660);
-      ctx.fillStyle = '#C9BFAC';
-      ctx.font = '400 90px ' + SANS_STACK;
-      ctx.fillText('×', 540, 630);
-      ctx.font = '600 190px ' + SERIF_STACK;
-      ctx.fillStyle = CARD_EL_COLOR[g.aEl];
-      ctx.fillText(g.aHan, 750, 660);
-
-      /* 점수 */
-      ctx.fillStyle = '#B8382D';
-      ctx.font = '600 280px ' + SERIF_STACK;
-      var sw = ctx.measureText(String(g.score)).width;
-      ctx.fillText(String(g.score), 505, 1070);
-      ctx.fillStyle = '#6E6455';
-      ctx.font = '600 56px ' + SERIF_STACK;
-      ctx.fillText('점', 505 + sw / 2 + 60, 1060);
-      ctx.fillStyle = '#211C15';
-      ctx.font = '600 64px ' + SERIF_STACK;
-      ctx.fillText(g.tier, 540, 1200);
-      ctx.fillStyle = '#6E6455';
-      ctx.font = '400 34px ' + SANS_STACK;
-      ctx.fillText(g.title, 540, 1280);
-
-      ctx.strokeStyle = '#D8CDB9'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(200, 1420); ctx.lineTo(880, 1420); ctx.stroke();
-
-      ctx.fillStyle = '#40372B';
-      ctx.font = '400 36px ' + SANS_STACK;
-      ctx.fillText('생일만 넣으면 우리 궁합도 10초', 540, 1530);
-      ctx.fillStyle = '#B8382D';
-      ctx.font = '700 44px ' + SANS_STACK;
-      ctx.fillText('sajucheop.com', 540, 1610);
-      ctx.fillStyle = '#9A8F7E';
-      ctx.font = '400 30px ' + SANS_STACK;
-      ctx.fillText('@sajucheop', 540, 1680);
-      return cv;
-    });
-  }
+  function buildGunghapCard() { return window.GunghapCard.build(state.gunghapCard); }   /* js/gunghap-card.js — /gunghap/ 와 같이 쓴다 */
 
   function saveGunghapCard() {
     if (!state.gunghapCard) return;
@@ -1376,7 +1404,13 @@
     var retCard = $('#gh-return-card'), mine = $('#btn-my-result'), make = $('#btn-make-gunghap3');
     var note = $('#gh-persona-note');
     if (note) note.hidden = mode !== 'persona';
-    if (mode === 'pair') {
+    if (mode === 'other') {
+      /* 가족·친구 결과에서 온 궁합 — 돌려보낼 링크도, 내 링크도 필요 없다 */
+      retCard.hidden = true;
+      make.hidden = true;
+      mine.className = 'btn-outline';
+      mine.textContent = '사주 결과로 돌아가기';
+    } else if (mode === 'pair') {
       retCard.hidden = true;
       make.hidden = true;
       mine.className = 'btn-primary';
@@ -3257,8 +3291,8 @@
       inp.applySolarTime ? '진태양시 보정(서울 기준 −32분)을 적용했습니다.' : '진태양시 보정 없이 표준시 그대로 계산했습니다.',
       '자시(子時)는 야자시 방식으로 처리했습니다.'
     ];
-    if (r.time.dstEraWarning) basisNotes.push('출생 연도에 서머타임이 시행되어, 실제 출생 시각과 1시간 차이가 있을 수 있습니다.');
-    if (r.jeolipWarning) basisNotes.push('절기 경계에 가까운 출생이라, 출생 시각에 따라 월주가 달라질 수 있습니다.');
+    if (r.time.summerTime && !inp.unknownTime) basisNotes.push('서머타임 기간에 태어나 출생 시각을 1시간 당겨 계산했습니다.');
+    if (r.jeolipWarning) basisNotes.push('절기 경계에 가까운 출생이라, 출생 시각에 따라 ' + (r.jeolipWarning.term === '입춘' ? '년주와 월주가' : '월주가') + ' 달라질 수 있습니다.');
 
     $('#report-body').innerHTML =
       '<div class="rp-cover">' +
@@ -3377,17 +3411,26 @@
 
   function initEvents() {
     document.querySelectorAll('[data-back]').forEach(function (btn) {
-      btn.addEventListener('click', function () { showView(btn.getAttribute('data-back')); });
+      btn.addEventListener('click', function () { goBack(btn.getAttribute('data-back')); });
     });
     $('#btn-to-daeun').addEventListener('click', function () { showView('daeun'); });
     $('#btn-to-today').addEventListener('click', function () { showView('today'); });
-    $('#r-ny').addEventListener('click', function () { track('result_ny_click'); });
+    $('#r-ny').addEventListener('click', function (e) { if (e.target.closest('.ry-more')) track('result_ny_click'); });
+    $('#r-keep-btn').addEventListener('click', toggleKeep);
+    $('#r-other').addEventListener('click', startFamily);
+    $('#fam-back').addEventListener('click', openMyResult);
+    $('#r-people').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-id]');
+      if (!b) return;
+      var hit = loadBook().filter(function (x) { return x.id === b.getAttribute('data-id'); })[0];
+      if (hit) openBookEntry(hit, 'result');
+    });
     $('#r-go').addEventListener('click', function (e) {
       var b = e.target.closest('[data-go]');
       if (!b) return;
       var go = b.getAttribute('data-go');
       track('result_go_' + go);
-      if (go === 'gunghap') makeGunghapLink(); else showView(go);
+      if (go === 'gunghap') makeGunghapLink(); else if (go === 'withme') gunghapWithMe(); else showView(go);
     });
     $('#btn-share-today').addEventListener('click', shareToday);
     $('#btn-share-today2').addEventListener('click', shareToday);
@@ -3430,7 +3473,6 @@
     $('#btn-char-to-today').addEventListener('click', function () { showView('today'); });
     $('#btn-save-card').addEventListener('click', saveCharacterCard);
     $('#btn-share-card').addEventListener('click', shareCharacterCard);
-    $('#btn-book-add').addEventListener('click', addToBook);
     $('#btn-alarm').addEventListener('click', downloadMorningAlarm);
     document.querySelectorAll('#jr-btns .jr-btn').forEach(function (b) {
       b.addEventListener('click', function () { markJournal(+b.getAttribute('data-jr')); });
@@ -3450,7 +3492,7 @@
       if (state.pairView) {
         state.pairView = false;
         state.gunghapUrl = null;
-        try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
+        try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { /* 무시 */ }
         showView('home');
       } else {
         showView('result');
