@@ -14,7 +14,7 @@
     if (document.getElementById('nshop-css')) return;
     var s = document.createElement('style'); s.id = 'nshop-css';
     s.textContent = '.nshop{margin:28px 0;padding:14px;border:1px solid #E7E1D6;border-radius:14px;background:#FBF9F5}' +
-      '.nshop-h{margin:0 0 10px;font-size:14px;font-weight:700;color:#3A332B;display:flex;align-items:center;gap:6px}' +
+      '.nshop .nshop-h{margin:0 0 10px;font-size:14px;font-weight:700;color:#3A332B;display:flex;align-items:center;gap:6px}' +
       '.nshop-ad{font-size:11px;font-weight:700;color:#03A94D;border:1px solid #9BDDB6;background:#EEF9F2;border-radius:5px;padding:1px 6px}' +
       '.nshop-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}' +
       '.nshop-i{display:block;background:#fff;border:1px solid #ECE6DB;border-radius:10px;overflow:hidden;color:#2B2621;text-decoration:none}' +
@@ -24,7 +24,7 @@
       '.nshop-t{padding:7px 8px 8px;font-size:12.5px;line-height:1.4}' +
       '.nshop-n{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;min-height:35px}' +
       '.nshop-p{margin-top:3px;font-weight:700;font-size:13px}' +
-      '.nshop-note{margin:10px 0 0;font-size:11px;color:#8C8173;line-height:1.5}' +
+      '.nshop .nshop-note{margin:10px 0 0;font-size:11px;color:#8C8173;line-height:1.5}' +
       '@media(max-width:380px){.nshop-g{gap:6px}.nshop-t{font-size:12px}}';
     document.head.appendChild(s);
   }
@@ -45,7 +45,7 @@
     L.forEach(function (x) {
       var a = el('a', 'nshop-i'); a.href = x.u; a.target = '_blank'; a.rel = 'sponsored nofollow noopener';
       var im = el('div', 'nshop-im');
-      if (x.img) { var i = new Image(); i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.src = x.img; i.onerror = function () { im.textContent = '🛍'; }; im.appendChild(i); } else im.textContent = '🛍';
+      if (x.img) { var i = new Image(); i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.src = /(^|\/\/)shop-phinf\.pstatic\.net\//.test(x.img) ? x.img.split('?')[0] + '?type=f300' : x.img;   /* 작은 사진(약 18KB) */ i.onerror = function () { im.textContent = '🛍'; }; im.appendChild(i); } else im.textContent = '🛍';
       var t = el('div', 'nshop-t'); t.appendChild(el('div', 'nshop-n', x.n));
       if (x.p) t.appendChild(el('div', 'nshop-p', Number(x.p).toLocaleString('ko-KR') + '원'));
       a.appendChild(im); a.appendChild(t);
