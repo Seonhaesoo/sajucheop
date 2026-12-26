@@ -156,6 +156,7 @@ for (let a = 0; a < 10; a++) {
     const desc = `${A}(${sa.han}) 일간과 ${B}(${sb.han}) 일간의 궁합. ${r.title.replace(/ — .*/, '')} 관계로 ${T.label}. 상대는 나에게 ${sipRecv}, 나는 상대에게 ${sipGive}. 첫인상·연애·일·오래 가는 법까지.`;
     const others = M.STEMS.map((s, k) => `<a href="${rel}gunghap/${SLUG[a]}-${SLUG[k]}/"${k === b ? ' class="cur"' : ''}><b>${s.han}</b>${s.kor}${s.el}<small>${REL[relOf(a, k).key].label}</small></a>`).join('\n        ');
 
+    /* 2026-12-26 맨 아래 있던 버튼을 답 바로 아래로, 첫 화면 대신 두 사람 생일 칸(/gunghap/#g2)으로 */
     const body = `
   <article class="guide-article">
     <div class="ga-overline"><a href="${rel}gunghap/" style="color: inherit; text-decoration: none;">일간 궁합</a> · ${A}의 시점</div>
@@ -166,6 +167,9 @@ for (let a = 0; a < 10; a++) {
     </div>
     <p class="ga-meta">${josa(`${esc(ca.metaphor)}(${A})이 ${esc(cb.metaphor)}(${B})을`)} 만나면</p>
     <p class="ga-lead">${esc(r.title)}. ${esc(r.body)}</p>
+    <div class="ga-cta" style="margin: 18px 0 8px;">
+      <a class="btn-primary" href="${rel}gunghap/#g2"><span class="seal-dot" aria-hidden="true"></span><span>생년월일로 실제 궁합 점수 보기</span></a>
+    </div>
 
     <div class="ga-body">
       <h2>첫인상과 끌림</h2>
@@ -188,6 +192,7 @@ for (let a = 0; a < 10; a++) {
 
       <h2>일주까지 보면 달라집니다</h2>
       <p>일간 궁합은 관계의 첫 줄입니다. 두 사람의 일지(태어난 날의 지지)가 합인지 충인지, 서로의 빈 오행을 채워주는지에 따라 같은 ${A}·${B} 조합도 결과가 크게 달라집니다. <a href="${rel}">생년월일 두 개를 넣으면</a> 점수와 십성 케미, 둘 다 좋은 날까지 나옵니다. ${A} 일간의 여섯 일주는 <a href="${rel}ilju/">60일주 사전</a>에서.</p>
+      <p>상대 생일을 모르면 <a href="${rel}">링크만 보내세요</a>. 상대가 생일을 넣으면 바로 두 사람의 결과가 열립니다.</p>
 
       <h2>${A} 일간이 만나는 열 가지 일간</h2>
       <div class="gp-grid">
@@ -195,11 +200,6 @@ for (let a = 0; a < 10; a++) {
       </div>
 
       <p class="callout"><a href="${rel}gunghap/${SLUG[b]}-${SLUG[a]}/">${B} 입장에서 보기 →</a> · <a href="${rel}guide/${GUIDE[a]}.html">${A} 일간 사전</a> · <a href="${rel}guide/${GUIDE[b]}.html">${B} 일간 사전</a> · <a href="${rel}guide/hapchung.html">합과 충이란</a></p>
-    </div>
-
-    <div class="ga-cta">
-      <a class="btn-primary" href="${rel}"><span class="seal-dot" aria-hidden="true"></span><span>생년월일로 실제 궁합 점수 보기</span></a>
-      <p class="form-microcopy" style="margin-top: 10px;">상대 생일을 모르면 링크만 보내세요. 상대가 생일을 넣으면 바로 두 사람의 결과가 열립니다.</p>
     </div>
   </article>`;
     const url = `/gunghap/${SLUG[a]}-${SLUG[b]}/`;
