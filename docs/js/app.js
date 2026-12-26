@@ -731,8 +731,14 @@
     if (r.time.summerTime && !inp.unknownTime) {
       notices.push('그때가 서머타임 기간이라 1시간 당겨 계산했어요.');
     }
-    if (r.time.yajasi) {
+    if (r.time.yajasi && (r.time.corrected || {}).d === inp.day) {
       notices.push('23시 이후 출생이라 야자시 기준(시주는 다음 날 천간)으로 계산했어요.');
+    }
+    /* 자정을 갓 넘긴 출생 — 보정하면 전날 밤이라 일주도 전날 것이 된다. 말없이 바뀌면 틀린 줄 안다 (2026-12-26) */
+    var cd = r.time.corrected;
+    if (!inp.unknownTime && cd && cd.d !== inp.day) {
+      notices.push('보정한 시각이 ' + (cd.minOfDay >= 720 ? '전날 밤 ' : '') + (Math.floor(cd.minOfDay / 60) % 12 || 12) + '시 ' + (cd.minOfDay % 60) + '분이라 ' + cd.m + '월 ' + cd.d + '일 일주로 봤어요.' +
+        (inp.applySolarTime && !r.time.summerTime ? ' 태어난 날짜 그대로 보려면 입력 화면에서 진태양시 보정을 꺼 보세요.' : ''));
     }
     /* 시간을 모르는데 그날 월 경계 절기(節)가 드는 경우 — 시각에 따라 월주가 달라짐 */
     if (inp.unknownTime && !r.jeolipWarning) {

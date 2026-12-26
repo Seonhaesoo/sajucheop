@@ -46,7 +46,7 @@
     if (!y) return null;
     var h = $('#nc-h').value;
     try {
-      var r = M.compute({ year: y, month: +$('#nc-m').value, day: +$('#nc-d').value, hour: h === '' ? 12 : +h, minute: 0, unknownTime: h === '', gender: 'M', applySolarTime: true });
+      var r = M.compute({ year: y, month: +$('#nc-m').value, day: +$('#nc-d').value, hour: h === '' ? 12 : +h, minute: h === '0' ? 45 : 0, unknownTime: h === '', gender: 'M', applySolarTime: true });
       return ELS.filter(function (e) { return r.elements[e] === 0; });
     } catch (e) { return null; }
   }
@@ -130,7 +130,7 @@
       '<div class="nc-go"><a href="pulyi/" id="nc-pulyi">어떻게 계산했는지 보기</a><a href="../gunghap/name/">이름 궁합 보기</a></div>';
     $('#nc-pulyi').onclick = function () {
       var E = encodeURIComponent, q = 's=' + E(syl[0]) + '&sh=' + E(got[0].h || got[0].s) + '&n=' + E(list.map(function (c) { return c.r; }).join('')) + '&nh=' + E(list.map(function (c) { return c.h || c.s; }).join(','));
-      if ($('#nc-y').value) q += '&b=' + $('#nc-y').value + '-' + $('#nc-m').value + '-' + $('#nc-d').value + ($('#nc-h').value ? 'T' + ('0' + $('#nc-h').value).slice(-2) + ':00' : '');
+      if ($('#nc-y').value) q += '&b=' + $('#nc-y').value + '-' + $('#nc-m').value + '-' + $('#nc-d').value + ($('#nc-h').value ? 'T' + ('0' + $('#nc-h').value).slice(-2) + ($('#nc-h').value === '0' ? ':45' : ':00') : '');
       try { sessionStorage.setItem('sj.hanja.go', q); } catch (e) { /* 무시 */ }
     };
   }
