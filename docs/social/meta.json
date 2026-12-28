@@ -1,12 +1,9 @@
 {
-  "seq": 49,
-  "type": "viral",
-  "date": "2026-12-25",
-  "slug": "demo-lunar",
-  "title": "엄마 음력 생신, 올해도 까먹을 뻔",
+  "seq": 50,
+  "type": "hook",
+  "date": "2026-12-28",
+  "slug": "hook-angry",
+  "title": "일간별 화났을 때 반응 모음",
   "cards": 7,
-  "en": {
-    "title": "Yin or Yang? How your nature moves",
-    "cards": 7
-  }
+  "en": null
 }
