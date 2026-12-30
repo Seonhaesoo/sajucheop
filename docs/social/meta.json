@@ -1,9 +1,12 @@
 {
-  "seq": 50,
-  "type": "hook",
-  "date": "2026-12-28",
-  "slug": "hook-angry",
-  "title": "일간별 화났을 때 반응 모음",
+  "seq": 51,
+  "type": "edu",
+  "date": "2026-12-30",
+  "slug": "yang-ilgan",
+  "title": "양간 5형제, 나는 어느 쪽?",
   "cards": 7,
-  "en": null
+  "en": {
+    "title": "The five Yang Day Masters",
+    "cards": 7
+  }
 }
