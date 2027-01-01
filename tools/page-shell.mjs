@@ -142,7 +142,7 @@ export function shell(o) {
     ? `<a href="${o.rel}en/">Chart</a><a href="${o.rel}en/guide/">Library</a><a href="${o.rel}en/about/">About</a><a href="${o.rel}en/privacy/">Privacy</a><a href="${o.rel}en/terms/">Terms</a>`
     : lang === 'ja'
       ? `<a href="${o.rel}ja/">命式計算</a><a href="${o.rel}ja/2027/">2027年の運勢</a><a href="${o.rel}en/about/">About（英語）</a><a href="${o.rel}en/privacy/">Privacy</a><a href="${o.rel}en/terms/">Terms</a><a href="${o.rel}en/">English</a><a href="${o.rel}">한국어</a>`
-      : `<a href="${o.rel}guide/">서재</a><a href="${o.rel}about/">소개</a><a href="${o.rel}about/method/">계산 방법</a><a href="${o.rel}terms.html">이용약관</a><a href="${o.rel}privacy.html">개인정보</a><a href="https://saengil.sajucheop.com/">생일 사전</a><a href="https://dream.sajucheop.com/">꿈해몽</a><a href="https://tarot.sajucheop.com/">타로</a>${o.footerExtra || ''}`; /* 주제가 다른 돈표·바디집은 소개 페이지에만(footerExtra, 2026-10-24: 사이트 전체 상호 링크가 링크 묶음으로 읽히지 않게). 계산 방법 링크는 2026-11-02 */
+      : `<a href="${o.rel}guide/">서재</a><a href="${o.rel}about/">소개</a><a href="${o.rel}about/method/">계산 방법</a><a href="${o.rel}contact/">문의</a><a href="${o.rel}terms.html">이용약관</a><a href="${o.rel}privacy.html">개인정보</a><a href="https://saengil.sajucheop.com/">생일 사전</a><a href="https://dream.sajucheop.com/">꿈해몽</a><a href="https://tarot.sajucheop.com/">타로</a>${o.footerExtra || ''}`; /* 주제가 다른 돈표·바디집은 소개 페이지에만(footerExtra, 2026-10-24: 사이트 전체 상호 링크가 링크 묶음으로 읽히지 않게). 계산 방법 링크는 2026-11-02 */
   const footerNote = o.footerNote || (lang === 'en'
     ? 'For reflection and entertainment. Important decisions are always yours to make.'
     : lang === 'ja'
@@ -153,7 +153,7 @@ export function shell(o) {
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" media="(min-width: 768px)">`
     : '';
   const jaStyle = lang === 'ja' ? `\n  <style>:root{--serif:'Noto Serif JP','Noto Serif KR',serif;--sans:'Noto Sans JP','Noto Sans KR',sans-serif}</style>` : '';
-  const _dyn = lang === 'ko' && !o.noDyn && !/\/(about|terms|privacy)/.test(String(o.canonical || '')) ? `<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box">${dynBanner('sajucheop')}</div>` : '';
+  const _dyn = lang === 'ko' && !o.noDyn && !/\/(about|contact|terms|privacy)/.test(String(o.canonical || '')) ? `<div style="width:100%;max-width:720px;margin:0 auto;padding:0 16px;box-sizing:border-box">${dynBanner('sajucheop')}</div>` : '';
   const _mid = _dyn && !o.noMid ? midInsert(o.body, _dyn) : null;
   return `<!doctype html>
 <html lang="${lang}">

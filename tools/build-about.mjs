@@ -206,8 +206,35 @@ function methodPage() {
   }));
 }
 
+/* ---------- 문의 (2027-01-02) ---------- */
+function contactPage() {
+  const url = '/contact/', rel = '../', title = '사주첩 문의 — 틀린 계산이나 어색한 풀이 알려 주기', desc = '여덟 글자가 다르게 나오거나 풀이가 어색한가요? 인스타그램 메시지로 알려 주시면 확인하고 고칩니다.';
+  const body = `
+  <article class="ga rise">
+    <div class="ga-overline">문의</div>
+    <h1 class="ga-title">문의</h1>
+    <div class="ga-body">
+      <p>틀린 계산이나 어색한 문장을 알려 주시면 확인하고 고칩니다.</p>
+      <h2>보내는 곳</h2>
+      <p>인스타그램 <a href="${SITE_CONTACT_URL}" target="_blank" rel="noopener">@sajucheop</a> 메시지(DM)로 보내 주세요. 생일첩, 꿈첩, 타로첩도 같은 곳에서 받습니다.</p>
+      <h2>여덟 글자가 다른 곳과 다를 때</h2>
+      <p>태어난 시각이 절기나 밤 11시 가까이면 사이트마다 기준이 달라 글자가 바뀔 수 있습니다. 사주첩의 기준은 <a href="${rel}about/method/">계산 방법</a>에 적어 두었습니다. 그래도 틀린 것 같으면 어느 기둥이 어떻게 다른지 알려 주세요.</p>
+      <h2>유료 리포트 문의</h2>
+      <p>구매 코드가 안 되거나 리포트가 열리지 않으면 어떤 안내가 나왔는지 적어 주세요. 구매 코드는 메시지에 통째로 적지 말고 앞 네 글자만 적어 주세요.</p>
+      <h2>답하기 어려운 것</h2>
+      <p>메시지로 한 분씩 사주를 봐 드리지는 않습니다. 전화번호나 주민등록번호는 보내지 마세요.</p>
+    </div>
+  </article>`;
+  write(url, shell({
+    rel, title, desc, canonical: SITE + url, noDyn: true, nav: [{ href: rel + 'guide/', label: '서재' }, { href: rel + 'about/', label: '소개' }, { href: rel + 'index.html', label: '사주 보기' }],
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'ContactPage', name: '사주첩 문의', url: SITE + url, inLanguage: 'ko', publisher: ORG }, breadcrumb([{ name: '사주첩', url: SITE + '/' }, { name: '문의', url: SITE + url }])],
+    body
+  }));
+}
+
 aboutPage();
 methodPage();
+contactPage();
 
 /* 사이트맵(docs/sitemap.xml) — 없는 주소만 더하고, 계산 방법 페이지의 lastmod 는 점검일로 맞춘다 */
 const smPath = path.join(DOCS, 'sitemap.xml');
@@ -217,5 +244,6 @@ const methodRow = `  <url><loc>${methodLoc}</loc><lastmod>${METHOD_REVIEWED}</la
 if (sm.includes(`<loc>${methodLoc}</loc>`)) sm = sm.replace(/[ \t]*<url><loc>https:\/\/sajucheop\.com\/about\/method\/<\/loc>[\s\S]*?<\/url>/, methodRow);
 else sm = sm.replace(/([ \t]*<url><loc>https:\/\/sajucheop\.com\/about\/<\/loc>[^\n]*\n)/, `$1${methodRow}\n`);
 if (!sm.includes(`<loc>${SITE}/about/</loc>`)) sm = sm.replace('</urlset>', `  <url><loc>${SITE}/about/</loc><priority>0.5</priority></url>\n${methodRow}\n</urlset>`);
+if (!sm.includes(`<loc>${SITE}/contact/</loc>`)) sm = sm.replace('</urlset>', `  <url><loc>${SITE}/contact/</loc><priority>0.3</priority></url>\n</urlset>`);
 fs.writeFileSync(smPath, sm);
 console.log(`소개·계산 방법 — /about/ (${koDate(ABOUT_MODIFIED)}), /about/method/ (점검 ${REVIEWED_KO}, 운영자 '${SITE_OPERATOR}') · 2027 입춘 경계 예시 ${gj(before.pillars.year)}/${gj(before.pillars.month)} → ${gj(after.pillars.year)}/${gj(after.pillars.month)}`);
