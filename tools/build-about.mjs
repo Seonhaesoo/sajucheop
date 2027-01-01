@@ -210,7 +210,7 @@ function methodPage() {
 function contactPage() {
   const url = '/contact/', rel = '../', title = '사주첩 문의 — 틀린 계산이나 어색한 풀이 알려 주기', desc = '여덟 글자가 다르게 나오거나 풀이가 어색한가요? 인스타그램 메시지로 알려 주시면 확인하고 고칩니다.';
   const body = `
-  <article class="ga rise">
+  <article class="guide-article">
     <div class="ga-overline">문의</div>
     <h1 class="ga-title">문의</h1>
     <div class="ga-body">
