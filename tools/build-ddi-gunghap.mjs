@@ -127,7 +127,7 @@ function pairPage(a, b) {
       ${a !== b ? `<h2>${name(b)}의 다른 궁합</h2>
       <div class="gh-chips">${partnersB.map((x) => `<a href="${rel}ddi-gunghap/${pairUrl(b, x.i).split('/')[2]}/">${name(x.i)} ${x.s}점</a>`).join('')}</div>` : ''}
 
-      <p class="callout">띠 궁합은 태어난 해의 지지 한 글자로 보는 약식입니다. 두 사람의 생년월일을 다 넣으면 일간·일지·오행 균형까지 본 <a href="${rel}gunghap/">일간 궁합</a>이 나오고, 각자의 오늘은 <a href="${rel}today/ddi/${A.slug}/">${name(a)}</a>·<a href="${rel}today/ddi/${B.slug}/">${name(b)} 오늘의 운세</a>에서, 내년 흐름은 <a href="${rel}2027/ddi/${A.slug}/">${name(a)} 2027년 운세</a>에서 볼 수 있습니다. 띠의 경계(입춘 전후 출생)는 <a href="${SAENGIL}/ddi/${A.slug}/">생일 사전</a>에서 확인하세요. <a href="${rel}en/zodiac/compatibility/${url.split('/')[2]}/" hreflang="en">English</a></p>
+      <p class="callout">띠 궁합은 태어난 해의 지지 한 글자로 보는 약식입니다. 두 사람의 생년월일을 다 넣으면 일간·일지·오행 균형까지 본 <a href="${rel}gunghap/">일간 궁합</a>이 나오고, 각자의 오늘은 <a href="${rel}today/ddi/${A.slug}/">${name(a)}</a>·<a href="${rel}today/ddi/${B.slug}/">${name(b)} 오늘의 운세</a>에서, 한 해 흐름은 <a href="${rel}2027/ddi/${A.slug}/">${name(a)} 2027년 운세</a>에서 볼 수 있습니다. 띠의 경계(입춘 전후 출생)는 <a href="${SAENGIL}/ddi/${A.slug}/">생일 사전</a>에서 확인하세요. <a href="${rel}en/zodiac/compatibility/${url.split('/')[2]}/" hreflang="en">English</a></p>
     </div>
 
     <div class="ga-cta">

@@ -413,16 +413,22 @@
       var sc = document.createElement('script'); sc.src = 'js/wolun-data.js'; sc.onload = function () { renderMeMonth(r); }; document.head.appendChild(sc);
       return;
     }
-    var W = window.WOLUN, mo = W.months && W.months[W.cur];
+    var W = window.WOLUN, cur = W.cur, t = todayDateParts(), day = t.y * 1e4 + t.m * 100 + t.d;
+    /* 자료는 아침에 새로 올라온다 — 절기가 바뀐 날 새벽에는 다음 달 자료로 (r 의 앞 날짜가 그 달이 시작하는 날, 2027-01-02) */
+    Object.keys(W.months || {}).sort().forEach(function (k) {
+      var s = /^(\d+)월 (\d+)일/.exec(W.months[k].r);
+      if (s && k > cur && day >= +k.slice(0, 4) * 1e4 + s[1] * 100 + +s[2]) cur = k;
+    });
+    var mo = W.months && W.months[cur];
     if (!mo) return;
     var yb = r.pillars.year.branch, ds = r.pillars.day.stem, st = M.STEMS[ds];
     var a = box.querySelector('.mt-month') || document.createElement('a');
     a.className = 'mt-month';
-    a.href = 'wolun/' + W.cur + '/#' + WOL_SLUG[yb];
+    a.href = 'wolun/' + cur + '/#' + WOL_SLUG[yb];
     a.innerHTML = '<span class="mt-m-over">' + mo.m + '월 내 운세 <small>' + mo.r + '</small></span>' +
       '<span class="mt-m-line"><b>' + WOL_DDI[yb] + '띠 ' + mo.s[yb] + '점</b> · ' + st.kor + st.el + ' 일간은 ' + mo.g[ds] + '</span><i aria-hidden="true">→</i>';
     if (!a.parentNode) { var btns = box.querySelector('.mt-btns'); box.insertBefore(a, btns); }
-    a.onclick = function () { track('me_month_click', { m: W.cur }); };
+    a.onclick = function () { track('me_month_click', { m: cur }); };
   }
 
   /* 저장된 나로 계산한 뒤 then() — 결과·오늘·이번 주·궁합 링크 */
